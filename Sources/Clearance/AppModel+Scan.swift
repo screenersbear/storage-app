@@ -140,6 +140,10 @@ extension AppModel {
         root = newRoot
         current = currentPath.flatMap { newRoot.find(path: $0) } ?? newRoot
         selected = selectedPath.flatMap { newRoot.find(path: $0) }
+        // Used only by the CI screenshots, to show a picked folder.
+        if selected == nil, let name = UserDefaults.standard.string(forKey: "pickForScreenshot") {
+            selected = current?.children.first { $0.name == name }
+        }
         hovered = nil
         lastScan = scannedAt
         self.unreadable = unreadable
