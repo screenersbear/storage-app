@@ -9,6 +9,8 @@ on:
 jobs:
   mac:
     runs-on: macos-15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Swift version
@@ -28,6 +30,14 @@ jobs:
         run: swift test
       - name: Bundle, launch and screenshot
         run: bash Scripts/ci-screenshots.sh
+      - name: Publish screenshots to the ci-screens branch
+        if: github.event_name == 'push'
+        run: |
+          cd build/screens
+          git init -q -b ci-screens
+          git add .
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Screenshots for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}" ci-screens
       - uses: actions/upload-artifact@v4
         if: always()
         with:
