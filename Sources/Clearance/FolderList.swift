@@ -26,7 +26,10 @@ struct FolderList: View {
                 .padding(.horizontal, 6)
                 .padding(.bottom, 8)
             }
-            .anchorPreference(key: ConnectorAnchors.self, value: .bounds) { ["list": $0] }
+            // Adds the list's bounds without replacing the picked row's anchor from inside.
+            .transformAnchorPreference(key: ConnectorAnchors.self, value: .bounds) { anchors, bounds in
+                anchors["list"] = bounds
+            }
         }
         .id(model.version)
     }
