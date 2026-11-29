@@ -81,8 +81,14 @@ struct MainView: View {
                             let rowRect = geo[row]
                             let listRect = geo[list]
                             if rowRect.midY > listRect.minY + 6 && rowRect.midY < listRect.maxY - 6 {
-                                Connector(from: CGPoint(x: tileRect.maxX - 15, y: tileRect.minY + 15),
-                                          to: CGPoint(x: rowRect.minX + 9, y: rowRect.midY - 4))
+                                // Leave the tile's right edge level with the row where it can,
+                                // so the curve runs across tile bodies, not their labels.
+                                let target = rowRect.midY - 4
+                                let startY = tileRect.height > 80
+                                    ? min(max(target, tileRect.minY + 56), tileRect.maxY - 14)
+                                    : tileRect.midY
+                                Connector(from: CGPoint(x: tileRect.maxX - 2, y: startY),
+                                          to: CGPoint(x: rowRect.minX + 9, y: target))
                             }
                         }
                     }

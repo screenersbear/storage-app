@@ -71,7 +71,7 @@ struct ConnectorAnchors: PreferenceKey {
     }
 }
 
-/// The dashed curve from a tile's node dot to its row's dot in the list.
+/// The dashed curve from a picked tile's edge to its row's dot in the list.
 struct Connector: View {
     let from: CGPoint
     let to: CGPoint
@@ -85,6 +85,9 @@ struct Connector: View {
                           control2: CGPoint(x: to.x - pull, y: to.y))
             context.stroke(path, with: .color(Theme.phosphor),
                            style: StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [5, 5]))
+            // A node dot where it leaves the tile.
+            context.fill(Path(ellipseIn: CGRect(x: from.x - 3.5, y: from.y - 3.5, width: 7, height: 7)),
+                         with: .color(Theme.phosphor))
         }
         .glow(strength: 0.6)
         .allowsHitTesting(false)
