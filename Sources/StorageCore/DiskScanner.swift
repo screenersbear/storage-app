@@ -5,6 +5,12 @@ public struct ScanProgress: Sendable {
     public var itemsSeen: Int64
     public var bytesSeen: Int64
     public var currentPath: String
+
+    public init(itemsSeen: Int64, bytesSeen: Int64, currentPath: String) {
+        self.itemsSeen = itemsSeen
+        self.bytesSeen = bytesSeen
+        self.currentPath = currentPath
+    }
 }
 
 /// What a finished scan hands back.
