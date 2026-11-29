@@ -32,6 +32,10 @@ defaults write app.clearance.storage menuBarOn -bool false
 open "$APP" --args -scanRoot "$SAMPLE"
 sleep 20
 screencapture -x build/screens/1-map.png
+# Pick a tile, to show the picked look and the connector to its row.
+osascript -e 'tell application "System Events" to tell process "Clearance" to click at {360, 420}' || true
+sleep 2
+screencapture -x build/screens/1b-map-picked.png
 osascript -e 'tell application "System Events" to keystroke "2" using command down' || true
 osascript -e 'tell application "System Events" to keystroke "d" using {command down, shift down}' || true
 sleep 10
