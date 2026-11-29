@@ -34,61 +34,23 @@ struct HeaderBar: View {
     }
 }
 
-/// CLEARANCE, set heavy and condensed, with the price-tag mark.
+/// "clearance" in rounded lowercase, with the cleared-disc mark.
 struct Wordmark: View {
     var body: some View {
-        HStack(spacing: 8) {
-            TagMark()
-                .frame(width: 22, height: 22)
-            Text("CLEARANCE")
-                .font(Theme.display(24))
-                .tracking(0.5)
+        HStack(spacing: 9) {
+            ClearMark()
+                .frame(width: 26, height: 26)
+            Text("clearance")
+                .font(.system(size: 23, weight: .medium, design: .rounded))
+                .tracking(0.4)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Clearance")
     }
 }
 
-/// A notched tag built from flat shapes: mango body, ink hole, ink edge.
-struct TagMark: View {
-    var body: some View {
-        GeometryReader { geo in
-            let side = min(geo.size.width, geo.size.height)
-            ZStack {
-                TagShape()
-                    .fill(Theme.mango)
-                TagShape()
-                    .stroke(Theme.ink, lineWidth: max(side * 0.06, 1))
-                Circle()
-                    .fill(Theme.ink)
-                    .frame(width: side * 0.2, height: side * 0.2)
-                    .offset(x: -side * 0.22)
-            }
-            .rotationEffect(.degrees(-12))
-            .frame(width: side, height: side)
-        }
-    }
-}
-
-/// A rectangle with its left end cut to a point, like a shop tag.
-struct TagShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        let h = rect.height * 0.6
-        let top = rect.midY - h / 2
-        let notch = rect.width * 0.28
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX + notch, y: top))
-        path.addLine(to: CGPoint(x: rect.maxX, y: top))
-        path.addLine(to: CGPoint(x: rect.maxX, y: top + h))
-        path.addLine(to: CGPoint(x: rect.minX + notch, y: top + h))
-        path.addLine(to: CGPoint(x: rect.minX, y: rect.midY))
-        path.closeSubpath()
-        return path
-    }
-}
-
 /// Free space in words, with a thin gauge. When space is low the used
-/// part turns mango and a word says so, so it's never colour alone.
+/// part turns aqua and a word says so, so it's never colour alone.
 struct CapacityMeter: View {
     let status: CapacityStatus?
 
@@ -99,8 +61,10 @@ struct CapacityMeter: View {
                     Text(status.level == .critical ? "ALMOST FULL" : "LOW ON SPACE")
                         .font(Theme.caption(10, weight: .demiBold))
                         .tracking(1)
-                        .padding(.horizontal, 5)
-                        .background(Theme.mango)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 1)
+                        .background(Capsule().fill(status.level == .critical ? Theme.ink : Theme.aqua))
+                        .foregroundStyle(status.level == .critical ? Theme.paper : Theme.ink)
                 }
                 Text(status?.summary ?? "Checking space")
                     .font(Theme.caption(12, weight: .medium))
@@ -108,16 +72,15 @@ struct CapacityMeter: View {
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Rectangle().fill(Theme.ink(0.12))
-                    Rectangle()
-                        .fill(status.map { $0.level == .fine ? Theme.ink : Theme.mango } ?? Theme.ink(0.3))
+                    Capsule().fill(Color.white.opacity(0.8))
+                    Capsule()
+                        .fill(status.map { $0.level == .fine ? Theme.deepAqua : Theme.aqua } ?? Theme.ink(0.3))
                         .frame(width: geo.size.width * (status?.usedFraction ?? 0))
-                    if let status, status.level != .fine {
-                        Rectangle().strokeBorder(Theme.ink, lineWidth: 1)
-                    }
+                    Capsule().strokeBorder(status.map { $0.level == .fine ? Theme.hairline : Theme.ink }
+                                           ?? Theme.hairline, lineWidth: 1)
                 }
             }
-            .frame(height: 5)
+            .frame(height: 7)
         }
         .accessibilityElement(children: .combine)
     }

@@ -46,7 +46,7 @@ struct FolderList: View {
                 .font(Theme.caption(15, weight: .demiBold))
                 .lineLimit(1)
                 .truncationMode(.middle)
-            Text(SizeFormat.string(model.current?.allocated ?? 0).uppercased())
+            Text(SizeFormat.string(model.current?.allocated ?? 0))
                 .font(Theme.display(40))
                 .monospacedDigit()
             Text(SizeFormat.items(model.current?.itemCount ?? 0))
@@ -92,7 +92,7 @@ struct FolderRow: View {
         .padding(.leading, 14)
         .padding(.trailing, 4)
         .frame(minHeight: 48)
-        .background(isSelected ? Theme.mango.opacity(0.35) : (node === model.hovered ? Theme.ink(0.05) : Color.clear))
+        .background(isSelected ? Theme.aqua.opacity(0.35) : (node === model.hovered ? Theme.ink(0.05) : Color.clear))
         .contentShape(Rectangle())
         .onTapGesture {
             let isDouble = (NSApp.currentEvent?.clickCount ?? 1) >= 2
@@ -113,11 +113,11 @@ struct FolderRow: View {
     @ViewBuilder private var kindMark: some View {
         switch node.kind {
         case .folder:
-            Rectangle().fill(Theme.ink(0.35)).frame(width: 9, height: 9)
+            RoundedRectangle(cornerRadius: 2.5).fill(Theme.aqua.opacity(0.7)).frame(width: 9, height: 9)
         case .file:
             Circle().fill(Theme.ink(0.5)).frame(width: 8, height: 8)
         case .smallFiles:
-            Rectangle().strokeBorder(Theme.ink(0.5), lineWidth: 1).frame(width: 9, height: 9)
+            RoundedRectangle(cornerRadius: 2.5).strokeBorder(Theme.ink(0.5), lineWidth: 1).frame(width: 9, height: 9)
         }
     }
 }
@@ -130,9 +130,9 @@ struct ShareBar: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Rectangle().fill(Theme.ink(0.08))
-                Rectangle()
-                    .fill(isSelected ? Theme.ink : Theme.ink(0.45))
+                Capsule().fill(Theme.ink(0.07))
+                Capsule()
+                    .fill(isSelected ? Theme.deepAqua : Theme.aqua)
                     .frame(width: max(geo.size.width * share, share > 0 ? 1 : 0))
             }
         }

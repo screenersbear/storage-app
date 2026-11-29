@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The house button: a thin ring with a line icon and a small word under it.
-/// It fills with mango while pressed, so every click shows. A disabled ring
+/// It fills with aqua while pressed, so every click shows. A disabled ring
 /// keeps its place, so rows of buttons never shift.
 struct RingButton: View {
     let icon: String
@@ -39,7 +39,7 @@ struct RingStyle: ButtonStyle {
             .foregroundStyle(Theme.ink.opacity(isEnabled ? 1 : 0.3))
             .background(alignment: .top) {
                 Circle()
-                    .fill(configuration.isPressed || isOn ? Theme.mango : Color.clear)
+                    .fill(configuration.isPressed || isOn ? Theme.aqua : Color.white.opacity(isEnabled ? 0.85 : 0.4))
                     .overlay(Circle().strokeBorder(Theme.ink.opacity(isEnabled ? 1 : 0.3), lineWidth: 1.25))
                     .frame(width: Theme.ringSize, height: Theme.ringSize)
             }
@@ -73,14 +73,14 @@ struct SmallRingStyle: ButtonStyle {
             .foregroundStyle(Theme.ink)
             .background {
                 Circle()
-                    .fill(configuration.isPressed ? Theme.mango : Color.clear)
+                    .fill(configuration.isPressed ? Theme.aqua : Color.white.opacity(0.85))
                     .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 1))
                     .frame(width: 26, height: 26)
             }
     }
 }
 
-/// A plain text button with a mango underline while pressed.
+/// A plain text button with a aqua underline while pressed.
 struct WordButton: View {
     let title: String
     var isEnabled = true
@@ -106,7 +106,7 @@ struct WordStyle: ButtonStyle {
             .foregroundStyle(Theme.ink.opacity(isEnabled ? 1 : 0.35))
             .overlay(alignment: .bottom) {
                 Rectangle()
-                    .fill(configuration.isPressed ? Theme.mango : Theme.ink.opacity(isEnabled ? 0.8 : 0.2))
+                    .fill(configuration.isPressed ? Theme.aqua : Theme.ink.opacity(isEnabled ? 0.8 : 0.2))
                     .frame(height: configuration.isPressed ? 3 : 1)
             }
     }

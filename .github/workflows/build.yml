@@ -26,6 +26,8 @@ jobs:
           BIN="$(swift build -c release --show-bin-path)"
           "$BIN/IconMaker" build/Clearance.iconset
           iconutil -c icns build/Clearance.iconset -o build/Clearance.icns
+          mkdir -p build/screens
+          cp build/Clearance.iconset/icon_512x512.png build/screens/0-icon.png
       - name: Run the tests
         run: swift test
       - name: Bundle, launch and screenshot

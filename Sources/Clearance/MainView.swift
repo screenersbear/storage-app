@@ -10,13 +10,14 @@ struct MainView: View {
     var body: some View {
         VStack(spacing: 0) {
             HeaderBar()
-            Rule()
             switch model.phase {
             case .starting:
                 Spacer()
             case .needsAccess:
+                Rule()
                 AccessView()
             case .scanning:
+                Rule()
                 ScanningView()
             case .ready:
                 TabsRow()
@@ -26,7 +27,12 @@ struct MainView: View {
                 InfoBar()
             }
         }
-        .background(Theme.paper)
+        .background(alignment: .top) {
+            ZStack(alignment: .top) {
+                Theme.paper
+                WaveBands().frame(height: 124)
+            }
+        }
         .foregroundStyle(Theme.ink)
         .onAppear { OpenWindowBridge.open = { openWindow(id: "main") } }
         .alert(
@@ -48,13 +54,14 @@ struct MainView: View {
             if model.root == nil {
                 EmptyScanView()
             } else {
-                HStack(spacing: 0) {
+                HStack(spacing: Theme.gap) {
                     TreemapView()
-                        .padding(Theme.gap)
-                    Rule(vertical: true)
                     FolderList()
                         .frame(width: 320)
+                        .background(PanelBackground())
+                        .clipShape(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
                 }
+                .padding(Theme.gap)
             }
         case .duplicates:
             DuplicatesView()
@@ -81,7 +88,7 @@ struct EmptyScanView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Spacer()
-            Text("NOTHING ON THE RACK YET.")
+            Text("Nothing on the rack yet.")
                 .font(Theme.display(44))
             Text("Scan to see what's taking up the room.")
                 .font(Theme.caption(14))

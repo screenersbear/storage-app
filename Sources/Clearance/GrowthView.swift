@@ -7,10 +7,10 @@ struct GrowthView: View {
 
     var body: some View {
         if !model.isStartupDisk {
-            message("GROWTH IS WATCHED ON THE STARTUP DISK.",
+            message("Growth is watched on the startup disk.",
                     "Switch back to the startup disk to see folders that are filling up.")
         } else if model.growthFlags.isEmpty {
-            message(model.history.snapshots.count < 2 ? "GIVE IT A FEW DAYS." : "NOTHING IS BALLOONING.",
+            message(model.history.snapshots.count < 2 ? "Give it a few days." : "Nothing is ballooning.",
                     model.history.snapshots.count < 2
                     ? "Clearance notes folder sizes each time it checks. After a couple of checks it can spot folders that grow by a gigabyte or more in a week."
                     : "No folder grew by more than a gigabyte (and a fifth of its size) this week.")
@@ -47,7 +47,7 @@ struct GrowthRow: View {
 
     var body: some View {
         HStack(spacing: Theme.gap) {
-            Text(SizeFormat.growth(flag.growth).uppercased())
+            Text(SizeFormat.growth(flag.growth))
                 .font(Theme.display(30))
                 .monospacedDigit()
                 .frame(width: 150, alignment: .leading)

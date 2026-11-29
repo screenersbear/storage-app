@@ -64,7 +64,7 @@ struct InfoBar: View {
     }
 }
 
-/// The confirmation after an action: ink on a mango ground, or a ring
+/// The confirmation after an action: ink on an aqua ground, or a ring
 /// around it when something went wrong. It clears itself after a moment.
 struct FeedbackText: View {
     let feedback: Feedback?
@@ -80,8 +80,9 @@ struct FeedbackText: View {
             }
             .padding(.horizontal, 7)
             .padding(.vertical, 2)
-            .background(feedback.isProblem ? Color.clear : Theme.mango)
-            .overlay(Rectangle().strokeBorder(feedback.isProblem ? Theme.ink : Color.clear, lineWidth: 1))
+            .padding(.horizontal, 2)
+            .background(Capsule().fill(feedback.isProblem ? Color.clear : Theme.aqua))
+            .overlay(Capsule().strokeBorder(feedback.isProblem ? Theme.ink : Color.clear, lineWidth: 1))
             .transition(.opacity)
             .id(feedback.id)
             .accessibilityAddTraits(.updatesFrequently)

@@ -8,7 +8,7 @@ struct AccessView: View {
     var body: some View {
         HStack(alignment: .top, spacing: 56) {
             VStack(alignment: .leading, spacing: 18) {
-                Text("EVERYTHING MUST GO?")
+                Text("Everything must go?")
                     .font(Theme.display(52))
                 Text("Only what you pick.")
                     .font(Theme.display(28))
@@ -61,7 +61,7 @@ struct ScanningView: View {
         VStack(alignment: .leading, spacing: 14) {
             Spacer()
             Theme.label("Taking stock")
-            Text(SizeFormat.string(model.scanProgress?.bytesSeen ?? 0).uppercased())
+            Text(SizeFormat.string(model.scanProgress?.bytesSeen ?? 0))
                 .font(Theme.display(72))
                 .monospacedDigit()
             Text("\(SizeFormat.items(model.scanProgress?.itemsSeen ?? 0)) counted so far")
@@ -92,11 +92,11 @@ struct ScanBar: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Rectangle().fill(Theme.ink(0.12))
-                Rectangle()
-                    .fill(Theme.mango)
+                Capsule().fill(Color.white.opacity(0.85))
+                Capsule()
+                    .fill(Theme.aqua)
                     .frame(width: geo.size.width * min(max(fraction, 0.03), 1))
-                Rectangle().strokeBorder(Theme.ink, lineWidth: 1)
+                Capsule().strokeBorder(Theme.ink, lineWidth: 1)
             }
         }
         .frame(height: 10)

@@ -6,7 +6,7 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 ## 0. It builds and opens
 
 - [ ] `bash Setup.command` finishes and opens Clearance from /Applications.
-- [ ] The Dock and Finder show the tag icon.
+- [ ] The Dock and Finder show the cleared-disc icon.
 - [ ] First run shows the Full Disk Access screen. After turning access on in System
       Settings and coming back, the scan starts by itself.
 
@@ -38,12 +38,12 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 - [ ] Every big folder is one click from Finder: the ring at the end of each list row,
       and Reveal in the info bar.
 - [ ] No paths on the map. Hovering or picking a tile shows the full path in the info bar.
-- [ ] Every click shows something: rings fill with mango while pressed and a confirmation
+- [ ] Every click shows something: rings fill aqua while pressed and a confirmation
       appears in the info bar.
 - [ ] Nothing overlaps: tabs, map, list and info bar each keep their own row. The four
       info-bar rings stay in place when some are dimmed.
-- [ ] The look matches docs/DESIGN.md: paper, ink and mango only; Futura for big type,
-      Avenir Next for captions; halftone for files, hatching for small-file bundles.
+- [ ] The look matches docs/DESIGN.md: icy paper, slate ink and aqua, with ice and lavender
+      only in the wave bands; rounded type; halftone for files, hatching for small-file bundles.
 
 ## 4. Safety
 
@@ -57,7 +57,7 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 ## 5. Notifications and the menu bar
 
 - [ ] macOS asks once to allow notifications.
-- [ ] The tag shows in the menu bar with free space; closing the window keeps it running.
+- [ ] The pie shows in the menu bar with free space; closing the window keeps it running.
 - [ ] Click a notification: Clearance opens on that folder (or on Duplicates).
 - [ ] Settings can turn off notifications and the menu-bar helper.
 

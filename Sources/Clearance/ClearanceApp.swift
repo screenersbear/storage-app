@@ -49,7 +49,7 @@ struct ClearanceApp: App {
         MenuBarExtra(isInserted: $menuBarOn) {
             MenuBarContent().environmentObject(model)
         } label: {
-            Image(systemName: "tag")
+            Image(systemName: "chart.pie")
         }
     }
 }
@@ -103,7 +103,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     static var open: (() -> Void)?
 }
 
-/// The menu under the tag in the menu bar.
+/// The menu under the pie in the menu bar.
 struct MenuBarContent: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.openWindow) private var openWindow

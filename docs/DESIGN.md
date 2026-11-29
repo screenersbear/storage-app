@@ -2,10 +2,14 @@
 
 ## The idea
 
-A clearance sale makes room. So does this app. The name carries both meanings, and the
-mark is a shop tag: a flat mango tag with an ink edge and a punched hole, tilted like it
-was just hung on the rack. Empty states keep the joke going quietly ("Nothing on the rack
-yet", "No doubles on the shelf", "Everything must go? Only what you pick.").
+A clearance sale makes room. So does this app. The name keeps that pun, but the look is
+its own world: the clean menu of a Y2K handheld (wave bands drifting behind a cross-bar of
+line icons), drawn flat and quiet, in cool colours only.
+
+The mark is a disc with one quarter cleared out and pulled away: a disk, and the space you
+get back. It is built from one circle cut into parts, like a split-circle specimen. Empty
+states keep the sale joke going quietly ("Nothing on the rack yet", "Everything must go?
+Only what you pick.").
 
 ## One big idea per screen
 
@@ -17,24 +21,31 @@ yet", "No doubles on the shelf", "Everything must go? Only what you pick.").
 
 ## The frame
 
-- **Paper** `#FAFAF7` ground, **ink** `#313D45` for text and marks, **mango** `#FFD100`
-  leading. No other colours. Mango means "picked" or "just happened".
-- **Type**, picked for this project: Futura Condensed ExtraBold for the wordmark and big
-  numbers (the price-tag voice); Avenir Next for quiet, small, left-aligned captions;
-  the system monospaced face for paths, so long paths read cleanly. All three ship with macOS,
-  so the app stays small.
-- **Buttons** are thin rings with line icons and a small word underneath. They fill with
-  mango while pressed. Disabled rings dim but keep their place, so rows never shift.
-- **Print texture on big areas only**: folders are flat ink tint, files are halftone dots,
-  bundles of small items are hatched. Shape and pattern tell kinds apart, never colour alone.
+- **Colours, all cool**: icy paper `#F3F7FA`, slate ink `#313D45` for text and marks,
+  **aqua** `#3CC4D8` leading (picked, pressed, just happened), deep aqua `#0E7C8C` for small
+  marks and thin bars, silver `#C3CDD5` for the icon's shadow. Ice `#CFE9F3` and lavender
+  `#C8C6F0` appear only in the wave bands. No blue and pink pairs, no warm colours.
+- **Type**, picked for this project: SF Pro Rounded, the system's rounded face, for the
+  wordmark (lowercase), big numbers and captions, which gives the soft handheld-menu voice;
+  the system monospaced face for paths. Both ship with macOS, so the app stays small.
+- **Wave bands**: three flat, overlapping translucent ribbons behind the header and tabs
+  only, so they never sit under the map or the lists. Overprint, not gloss: no gradients,
+  glows or soft shadows.
+- **Tabs** are a cross-bar: a line icon over a small word. The picked tab grows, its icon
+  turns deep aqua and a short aqua bar sits under it.
+- **Panels and tiles** are rounded white sheets with hairline edges. Folder tiles are tinted
+  aqua, deeper for bigger folders; files are a deep aqua halftone; bundles of small items
+  are hatched. Shape and pattern tell kinds apart, never colour alone.
+- **Buttons** are thin ink rings with line icons and a small word underneath, white at rest
+  and aqua while pressed. Disabled rings dim but keep their place, so rows never shift.
 - **No paths on the map.** The full path, size, item count and the last action's
   confirmation live in the info bar along the bottom.
-- **Every click answers**: buttons flash mango, and a short confirmation appears in the
-  info bar ("Revealed in Finder", "Moved 2 items to the Trash, 4.2 GB").
+- **Every click answers**: rings fill aqua, and a short confirmation appears in an aqua
+  capsule in the info bar ("Revealed in Finder", "Moved 2 items to the Trash, 4.2 GB").
 - **Controls never overlap content.** Tabs, the info bar and action rows are their own
   rows with hairlines between them.
-- Hairline rules, plenty of empty ground, no boxes around headings, no gradients or soft
-  shadows. The app icon's only depth is a hard-edged flat shadow, like print.
+- Plenty of empty ground and no boxes around headings. The app icon's only depth is a
+  hard-edged flat silver shadow under the disc.
 
 ## Safety
 

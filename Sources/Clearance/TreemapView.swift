@@ -97,24 +97,31 @@ struct TreemapView: View {
         let node = tile.node
         let isSelected = node != nil && node === model.selected
         let isHovered = node != nil && node === model.hovered
-        let shape = Path(rect)
+        // Tiles are rounded sheets with a small gap, like menu cards.
+        let card = rect.insetBy(dx: min(1.5, rect.width / 4), dy: min(1.5, rect.height / 4))
+        let radius = min(6, card.width / 3, card.height / 3)
+        let shape = Path(roundedRect: card, cornerRadius: radius, style: .continuous)
 
-        context.fill(shape, with: .color(isSelected ? Theme.mango : Theme.paper))
+        context.fill(shape, with: .color(isSelected ? Theme.aqua : Color.white))
         if !isSelected {
+            var inside = context
+            inside.clip(to: shape)
             switch node?.kind {
             case .folder:
-                // Bigger folders read darker, so the map ranks at a glance.
+                // Bigger folders read deeper, so the map ranks at a glance.
                 let share = largest > 0 ? Double(tile.size) / Double(largest) : 0
-                context.fill(shape, with: .color(Theme.ink(0.07 + 0.17 * share.squareRoot())))
-            case .file: Patterns.halftone(in: rect, context: &context)
-            case .smallFiles, .none: Patterns.hatch(in: rect, context: &context)
+                inside.fill(shape, with: .color(Theme.aqua.opacity(0.14 + 0.36 * share.squareRoot())))
+            case .file: Patterns.halftone(in: card, context: &inside)
+            case .smallFiles, .none: Patterns.hatch(in: card, context: &inside)
             }
         }
+        context.stroke(shape, with: .color(Theme.hairline), lineWidth: 1)
         if let node, !node.isReadable {
             context.stroke(shape, with: .color(Theme.ink(0.6)), style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
         }
         if isHovered || isSelected {
-            context.stroke(Path(rect.insetBy(dx: 0.75, dy: 0.75)), with: .color(Theme.ink), lineWidth: 1.5)
+            context.stroke(Path(roundedRect: card.insetBy(dx: 0.75, dy: 0.75), cornerRadius: radius, style: .continuous),
+                           with: .color(Theme.ink), lineWidth: 1.5)
         }
         if let node, model.growingPaths.contains(node.path), rect.width > 18, rect.height > 18 {
             Patterns.growthMark(at: CGPoint(x: rect.maxX - 14, y: rect.minY + 8), context: &context)

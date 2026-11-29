@@ -21,7 +21,7 @@ enum Patterns {
             y += step
             row += 1
         }
-        context.fill(dots, with: .color(Theme.ink(0.26)))
+        context.fill(dots, with: .color(Theme.deepAqua.opacity(0.32)))
     }
 
     /// Thin diagonal lines, for bundles of small items.
@@ -36,7 +36,7 @@ enum Patterns {
             lines.addLine(to: CGPoint(x: start + rect.height, y: rect.minY))
             start += step
         }
-        layer.stroke(lines, with: .color(Theme.ink(0.2)), lineWidth: 1)
+        layer.stroke(lines, with: .color(Theme.ink(0.16)), lineWidth: 1)
     }
 
     /// A small solid triangle pointing up: "this folder is growing fast".

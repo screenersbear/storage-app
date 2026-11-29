@@ -34,7 +34,7 @@ struct DuplicatesView: View {
     private var actionRow: some View {
         HStack(spacing: Theme.gap) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(summary.uppercased())
+                Text(summary)
                     .font(Theme.display(26))
                     .monospacedDigit()
                 Text(subline)
@@ -136,7 +136,7 @@ struct CopyRow: View {
                 ZStack {
                     Circle().strokeBorder(Theme.ink, lineWidth: 1.25)
                     if isPicked {
-                        Circle().fill(Theme.mango).padding(2)
+                        Circle().fill(Theme.aqua).padding(2)
                         Image(systemName: "checkmark").font(.system(size: 9, weight: .semibold))
                     }
                 }
@@ -158,6 +158,6 @@ struct CopyRow: View {
             Spacer(minLength: 8)
             SmallRing(icon: "arrow.up.forward", help: "Reveal in Finder") { model.reveal(path) }
         }
-        .background(isPicked ? Theme.mango.opacity(0.18) : Color.clear)
+        .background(isPicked ? Theme.aqua.opacity(0.18) : Color.clear)
     }
 }

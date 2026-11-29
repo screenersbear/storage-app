@@ -1,17 +1,56 @@
 // Draws Clearance's app icon at every size macOS wants, into an .iconset
 // folder. Setup.command then turns that folder into an .icns file.
 //
-// The icon: a mango shop tag with an ink edge and hole, tilted, on
-// near-white paper, with a thin ink string. Flat shapes only.
+// The icon: the cleared-disc mark (an aqua disc with one quarter pulled
+// out as an outline) over flat ice, lavender and aqua wave bands, on an
+// icy tile. Flat shapes only, with a hard-edged silver shadow for depth.
 
 import CoreGraphics
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-let paper = CGColor(red: 0xFA / 255, green: 0xFA / 255, blue: 0xF7 / 255, alpha: 1)
-let ink = CGColor(red: 0x31 / 255, green: 0x3D / 255, blue: 0x45 / 255, alpha: 1)
-let mango = CGColor(red: 1, green: 0xD1 / 255, blue: 0, alpha: 1)
+func rgb(_ hex: Int, _ alpha: CGFloat = 1) -> CGColor {
+    CGColor(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
+}
+
+let paper = rgb(0xF3F7FA)
+let ink = rgb(0x313D45)
+let aqua = rgb(0x3CC4D8)
+let silver = rgb(0xC3CDD5)
+
+/// A ribbon across the tile with two gentle sine edges (y grows upward here).
+func band(in tile: CGRect, middle: CGFloat, thickness: CGFloat, phase: CGFloat) -> CGPath {
+    let steps = 64
+    func y(_ x: CGFloat, _ edge: CGFloat) -> CGFloat {
+        let t = (x - tile.minX) / tile.width * .pi * 2
+        let wave = sin(t * 0.9 + phase) * tile.height * 0.06
+        let swell = (0.55 + 0.45 * sin(t * 0.6 + phase * 1.3)) * tile.height * thickness / 2
+        return tile.minY + tile.height * middle + wave + edge * swell
+    }
+    let path = CGMutablePath()
+    for i in 0...steps {
+        let x = tile.minX + tile.width * CGFloat(i) / CGFloat(steps)
+        let point = CGPoint(x: x, y: y(x, -1))
+        if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
+    }
+    for i in stride(from: steps, through: 0, by: -1) {
+        let x = tile.minX + tile.width * CGFloat(i) / CGFloat(steps)
+        path.addLine(to: CGPoint(x: x, y: y(x, 1)))
+    }
+    path.closeSubpath()
+    return path
+}
+
+/// A pie wedge, angles in radians counter-clockwise from three o'clock.
+func wedge(center: CGPoint, radius: CGFloat, from start: CGFloat, to end: CGFloat) -> CGPath {
+    let path = CGMutablePath()
+    path.move(to: center)
+    path.addArc(center: center, radius: radius, startAngle: start, endAngle: end, clockwise: false)
+    path.closeSubpath()
+    return path
+}
 
 func drawIcon(size: Int) -> CGImage? {
     let s = CGFloat(size)
@@ -19,66 +58,61 @@ func drawIcon(size: Int) -> CGImage? {
                                   space: CGColorSpaceCreateDeviceRGB(),
                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
     let unit = s / 1024
-    // Paper tile on the standard macOS icon grid.
+    // Icy tile on the standard macOS icon grid.
     let tile = CGRect(x: 100 * unit, y: 100 * unit, width: 824 * unit, height: 824 * unit)
-    context.addPath(CGPath(roundedRect: tile, cornerWidth: 185 * unit, cornerHeight: 185 * unit, transform: nil))
+    let tilePath = CGPath(roundedRect: tile, cornerWidth: 185 * unit, cornerHeight: 185 * unit, transform: nil)
+    context.addPath(tilePath)
     context.setFillColor(paper)
     context.fillPath()
+
+    // Wave bands, low across the tile.
+    context.saveGState()
+    context.addPath(tilePath)
+    context.clip()
+    for (colour, middle, thickness, phase) in [(rgb(0xCFE9F3), 0.30, 0.34, 0.0) as (CGColor, CGFloat, CGFloat, CGFloat),
+                                               (rgb(0xC8C6F0, 0.55), 0.24, 0.24, 1.9),
+                                               (rgb(0x3CC4D8, 0.35), 0.18, 0.16, 3.6)] {
+        context.addPath(band(in: tile, middle: middle, thickness: thickness, phase: phase))
+        context.setFillColor(colour)
+        context.fillPath()
+    }
+    context.restoreGState()
+
     context.addPath(CGPath(roundedRect: tile.insetBy(dx: 2 * unit, dy: 2 * unit),
                            cornerWidth: 183 * unit, cornerHeight: 183 * unit, transform: nil))
-    context.setStrokeColor(CGColor(red: 0x31 / 255, green: 0x3D / 255, blue: 0x45 / 255, alpha: 0.14))
+    context.setStrokeColor(rgb(0x313D45, 0.14))
     context.setLineWidth(4 * unit)
     context.strokePath()
 
-    // String from the hole up to the top left.
+    // The mark: three quarters of a disc, and the cleared quarter pulled out.
+    let center = CGPoint(x: 482 * unit, y: 520 * unit)
+    let radius: CGFloat = 250 * unit
+    let line: CGFloat = max(20 * unit, 1)
+    let body = wedge(center: center, radius: radius, from: .pi / 2, to: .pi * 2)
     context.saveGState()
-    context.translateBy(x: 512 * unit, y: 500 * unit)
-    context.rotate(by: 12 * .pi / 180)
-    let holeX: CGFloat = -175 * unit
-    context.setStrokeColor(ink)
-    context.setLineWidth(10 * unit)
-    context.setLineCap(.round)
-    context.move(to: CGPoint(x: holeX, y: 0))
-    context.addCurve(to: CGPoint(x: -330 * unit, y: 300 * unit),
-                     control1: CGPoint(x: -260 * unit, y: 60 * unit),
-                     control2: CGPoint(x: -230 * unit, y: 240 * unit))
-    context.strokePath()
-
-    // The tag: a rectangle with a pointed left end.
-    let w: CGFloat = 560 * unit, h: CGFloat = 330 * unit, notch: CGFloat = 150 * unit
-    let tag = CGMutablePath()
-    tag.move(to: CGPoint(x: -w / 2 + notch, y: h / 2))
-    tag.addLine(to: CGPoint(x: w / 2, y: h / 2))
-    tag.addLine(to: CGPoint(x: w / 2, y: -h / 2))
-    tag.addLine(to: CGPoint(x: -w / 2 + notch, y: -h / 2))
-    tag.addLine(to: CGPoint(x: -w / 2, y: 0))
-    tag.closeSubpath()
-    // A hard-edged flat shadow, offset down and right, for print depth.
-    context.saveGState()
-    context.translateBy(x: 22 * unit, y: -22 * unit)
-    context.addPath(tag)
-    context.setFillColor(ink)
+    context.translateBy(x: 18 * unit, y: -18 * unit)
+    context.addPath(body)
+    context.setFillColor(silver)
     context.fillPath()
     context.restoreGState()
-    context.addPath(tag)
-    context.setFillColor(mango)
+    context.addPath(body)
+    context.setFillColor(aqua)
     context.fillPath()
-    context.addPath(tag)
+    context.setLineJoin(.round)
+    context.addPath(body)
     context.setStrokeColor(ink)
-    context.setLineWidth(14 * unit)
-    context.setLineJoin(.miter)
+    context.setLineWidth(line)
     context.strokePath()
-    // Hole.
-    let hole: CGFloat = 70 * unit
-    context.setFillColor(ink)
-    context.fillEllipse(in: CGRect(x: holeX - hole / 2, y: -hole / 2, width: hole, height: hole))
-    // Three bars on the tag, like a price line.
-    context.setFillColor(ink)
-    for (index, length) in [220.0, 160.0, 100.0].enumerated() {
-        let y = (60 - CGFloat(index) * 60) * unit
-        context.fill(CGRect(x: -40 * unit, y: y - 14 * unit, width: CGFloat(length) * unit, height: 28 * unit))
-    }
-    context.restoreGState()
+    let shift: CGFloat = 62 * unit
+    let slice = wedge(center: CGPoint(x: center.x + shift, y: center.y + shift), radius: radius,
+                      from: 0, to: .pi / 2)
+    context.addPath(slice)
+    context.setFillColor(rgb(0xFFFFFF, 0.9))
+    context.fillPath()
+    context.addPath(slice)
+    context.setStrokeColor(ink)
+    context.setLineWidth(line)
+    context.strokePath()
     return context.makeImage()
 }
 
