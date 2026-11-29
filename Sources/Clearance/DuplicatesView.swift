@@ -73,7 +73,8 @@ struct DuplicatesView: View {
         case .notRun: return "Files over \(SizeFormat.string(Prefs.duplicateMinimum)) with the same content"
         case .running: return "Comparing files of the same size, then their content"
         case .finished(let date):
-            return "\(model.duplicates.count) sets. Checked \(date.formatted(.relative(presentation: .named)))"
+            let n = model.duplicates.count
+            return "\(n) \(n == 1 ? "set" : "sets"). Checked \(date.formatted(.relative(presentation: .named)))"
         }
     }
 

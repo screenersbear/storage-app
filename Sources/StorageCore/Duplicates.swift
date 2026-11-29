@@ -78,7 +78,7 @@ public enum DuplicateFinder {
                         key: String(format: "%016llx%016llx-%lld", digest.high, digest.low, first.size),
                         fileSize: first.size,
                         allocatedEach: match.map(\.allocated).max() ?? first.allocated,
-                        paths: match.map(\.path)))
+                        paths: keeperFirst(match.map(\.path))))
                 }
             }
         }
@@ -89,6 +89,23 @@ public enum DuplicateFinder {
     /// Biggest savings first.
     public static func sort(_ sets: [DuplicateSet]) -> [DuplicateSet] {
         sets.sorted { $0.wasted != $1.wasted ? $0.wasted > $1.wasted : $0.key < $1.key }
+    }
+
+    /// Orders copies so the one that looks like the original comes first:
+    /// names without "copy" or a trailing number, then shorter paths.
+    public static func keeperFirst(_ paths: [String]) -> [String] {
+        func looksLikeACopy(_ path: String) -> Bool {
+            let name = ((path as NSString).lastPathComponent as NSString).deletingPathExtension.lowercased()
+            if name.hasSuffix(" copy") || name.contains(" copy ") { return true }
+            if name.range(of: #"(\(\d+\)| \d{1,2})$"#, options: .regularExpression) != nil { return true }
+            return false
+        }
+        return paths.sorted { a, b in
+            let ca = looksLikeACopy(a), cb = looksLikeACopy(b)
+            if ca != cb { return !ca }
+            if a.count != b.count { return a.count < b.count }
+            return a < b
+        }
     }
 
     /// Splits a group by a fingerprint, keeping only sub-groups of two or more.

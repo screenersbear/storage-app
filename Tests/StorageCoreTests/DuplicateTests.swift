@@ -69,3 +69,17 @@ final class DuplicateTests: XCTestCase {
         XCTAssertNil(ContentHash.full(path: disk.path("missing")))
     }
 }
+
+final class KeeperOrderTests: XCTestCase {
+    func testOriginalLookingCopyComesFirst() {
+        let paths = ["/a/Archive/Portrait set copy.zip",
+                     "/a/Photos/2025 Shoots/Portrait set.zip",
+                     "/a/Downloads/Portrait set.zip",
+                     "/a/Portrait set (1).zip"]
+        XCTAssertEqual(DuplicateFinder.keeperFirst(paths), [
+            "/a/Downloads/Portrait set.zip",
+            "/a/Photos/2025 Shoots/Portrait set.zip",
+            "/a/Portrait set (1).zip",
+            "/a/Archive/Portrait set copy.zip"])
+    }
+}

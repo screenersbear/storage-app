@@ -3,7 +3,8 @@
 Clearance was written in the cloud, where macOS code can't be run. Its engine
 (`Sources/StorageCore`) is tested on Linux and macOS; the app (`Sources/Clearance`) is
 compiled and screenshotted on a GitHub macOS runner on every push (see
-`.github/workflows/build.yml` and `Scripts/ci-screenshots.sh`).
+`.github/workflows/build.yml` and `Scripts/ci-screenshots.sh`). The latest screenshots land on the
+`ci-screens` branch (`git fetch origin ci-screens`).
 
 ## Where things are
 

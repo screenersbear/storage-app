@@ -22,7 +22,8 @@ struct TreemapView: View {
         GeometryReader { geo in
             let tiles = layout(in: CGRect(origin: .zero, size: geo.size))
             Canvas { context, _ in
-                for tile in tiles { draw(tile, in: &context) }
+                let largest = tiles.map(\.size).max() ?? 1
+                for tile in tiles { draw(tile, largest: largest, in: &context) }
             }
             .contentShape(Rectangle())
             .onContinuousHover { phase in
@@ -90,7 +91,7 @@ struct TreemapView: View {
 
     // MARK: Drawing
 
-    private func draw(_ tile: Tile, in context: inout GraphicsContext) {
+    private func draw(_ tile: Tile, largest: Int64, in context: inout GraphicsContext) {
         let rect = tile.rect
         guard rect.width > 0.5, rect.height > 0.5 else { return }
         let node = tile.node
@@ -101,7 +102,10 @@ struct TreemapView: View {
         context.fill(shape, with: .color(isSelected ? Theme.mango : Theme.paper))
         if !isSelected {
             switch node?.kind {
-            case .folder: context.fill(shape, with: .color(Theme.ink(0.11)))
+            case .folder:
+                // Bigger folders read darker, so the map ranks at a glance.
+                let share = largest > 0 ? Double(tile.size) / Double(largest) : 0
+                context.fill(shape, with: .color(Theme.ink(0.07 + 0.17 * share.squareRoot())))
             case .file: Patterns.halftone(in: rect, context: &context)
             case .smallFiles, .none: Patterns.hatch(in: rect, context: &context)
             }
