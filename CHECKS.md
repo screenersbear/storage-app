@@ -38,12 +38,15 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 - [ ] Every big folder is one click from Finder: the ring at the end of each list row,
       and Reveal in the info bar.
 - [ ] No paths on the map. Hovering or picking a tile shows the full path in the info bar.
-- [ ] Every click shows something: rings fill aqua while pressed and a confirmation
+- [ ] Every click shows something: rings fill phosphor while pressed and a confirmation
       appears in the info bar.
 - [ ] Nothing overlaps: tabs, map, list and info bar each keep their own row. The four
       info-bar rings stay in place when some are dimmed.
-- [ ] The look matches docs/DESIGN.md: icy paper, slate ink and aqua, with ice and lavender
-      only in the wave bands; rounded type; halftone for files, hatching for small-file bundles.
+- [ ] The look matches docs/DESIGN.md: phosphor green glowing on deep green, contour lines
+      in the folder tiles (more for bigger folders), a dot screen for files, hatching for
+      small-file bundles, and a dashed curve from the picked tile to its row in the list.
+- [ ] After updating, the Dock and Finder show the new green ring icon (Setup.command
+      restarts the Dock). If the old icon lingers, log out and back in once.
 
 ## 4. Safety
 

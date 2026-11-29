@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Print textures for big areas: halftone dots, hatching, and the small
-/// "growing" mark. Never used on text.
+/// Textures for big areas: dot screens for files, hatching for bundles of
+/// small things, and the small "growing" mark. Never used on text.
 enum Patterns {
-    /// Dots on an even grid, like a halftone screen.
-    static func halftone(in rect: CGRect, context: inout GraphicsContext) {
-        let step: CGFloat = 6
+    /// Dots on an even grid, like a radar screen.
+    static func halftone(in rect: CGRect, context: inout GraphicsContext, lit: Bool = false) {
+        let step: CGFloat = 7
         let radius: CGFloat = 1.1
         var dots = Path()
         var y = rect.minY + step / 2
@@ -21,7 +21,7 @@ enum Patterns {
             y += step
             row += 1
         }
-        context.fill(dots, with: .color(Theme.deepAqua.opacity(0.32)))
+        context.fill(dots, with: .color(lit ? Theme.phosphor.opacity(0.8) : Theme.dim))
     }
 
     /// Thin diagonal lines, for bundles of small items.
@@ -36,7 +36,7 @@ enum Patterns {
             lines.addLine(to: CGPoint(x: start + rect.height, y: rect.minY))
             start += step
         }
-        layer.stroke(lines, with: .color(Theme.ink(0.16)), lineWidth: 1)
+        layer.stroke(lines, with: .color(Theme.faint), lineWidth: 1)
     }
 
     /// A small solid triangle pointing up: "this folder is growing fast".
@@ -46,7 +46,7 @@ enum Patterns {
         mark.addLine(to: CGPoint(x: point.x + 6, y: point.y + 9))
         mark.addLine(to: CGPoint(x: point.x - 6, y: point.y + 9))
         mark.closeSubpath()
-        context.fill(mark, with: .color(Theme.ink))
+        context.fill(mark, with: .color(Theme.phosphor))
     }
 }
 
@@ -57,6 +57,37 @@ struct GrowthMark: View {
             Patterns.growthMark(at: CGPoint(x: size.width / 2, y: 1), context: &context)
         }
         .frame(width: 14, height: 12)
+        .glow(strength: 0.6)
         .accessibilityLabel("Growing fast")
+    }
+}
+
+/// Where the picked tile and the picked row sit, so a dashed curve can
+/// join them across the map and the list.
+struct ConnectorAnchors: PreferenceKey {
+    static var defaultValue: [String: Anchor<CGRect>] = [:]
+    static func reduce(value: inout [String: Anchor<CGRect>], nextValue: () -> [String: Anchor<CGRect>]) {
+        value.merge(nextValue()) { _, new in new }
+    }
+}
+
+/// The dashed curve from a tile's node dot to its row's dot in the list.
+struct Connector: View {
+    let from: CGPoint
+    let to: CGPoint
+
+    var body: some View {
+        Canvas { context, _ in
+            var path = Path()
+            path.move(to: from)
+            let pull = max(abs(to.x - from.x) * 0.45, 30)
+            path.addCurve(to: to, control1: CGPoint(x: from.x + pull, y: from.y),
+                          control2: CGPoint(x: to.x - pull, y: to.y))
+            context.stroke(path, with: .color(Theme.phosphor),
+                           style: StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [5, 5]))
+        }
+        .glow(strength: 0.6)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }

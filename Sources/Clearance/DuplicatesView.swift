@@ -35,10 +35,11 @@ struct DuplicatesView: View {
         HStack(spacing: Theme.gap) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(summary)
-                    .font(Theme.display(26))
+                    .font(Theme.display(24))
                     .monospacedDigit()
+                    .foregroundStyle(Theme.pale)
                 Text(subline)
-                    .font(Theme.caption(12))
+                    .font(Theme.mono(11))
                     .foregroundStyle(Theme.quietText)
             }
             Spacer()
@@ -53,8 +54,8 @@ struct DuplicatesView: View {
                 }
             }
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 10)
+        .padding(.horizontal, 22)
+        .padding(.vertical, 12)
     }
 
     private var summary: String {
@@ -81,8 +82,8 @@ struct DuplicatesView: View {
     private var empty: some View {
         VStack(alignment: .leading, spacing: 10) {
             Spacer()
-            Text(model.duplicateState == .notRun ? "TWO OF EVERYTHING?" : "NO DOUBLES ON THE SHELF.")
-                .font(Theme.display(40))
+            Text(model.duplicateState == .notRun ? "Two of everything?" : "No doubles on the shelf.")
+                .font(Theme.display(34))
             Text(model.duplicateState == .notRun
                  ? "Find looks for files with the same content anywhere on the disk."
                  : "No duplicate files above the size limit. You can change the limit in Settings.")
@@ -107,7 +108,7 @@ struct DuplicateSetView: View {
                     .font(Theme.caption(14, weight: .demiBold))
                     .lineLimit(1)
                 Text("\(set.paths.count) copies of \(SizeFormat.string(set.fileSize)), \(SizeFormat.string(set.wasted)) extra")
-                    .font(Theme.caption(12))
+                    .font(Theme.mono(11))
                     .foregroundStyle(Theme.quietText)
                 Spacer()
                 WordButton(title: "Pick all but the first") { model.pickExtraCopies(in: set) }
@@ -134,13 +135,16 @@ struct CopyRow: View {
                 model.togglePick(path)
             } label: {
                 ZStack {
-                    Circle().strokeBorder(Theme.ink, lineWidth: 1.25)
+                    Circle().strokeBorder(Theme.phosphor, lineWidth: 1.3)
                     if isPicked {
-                        Circle().fill(Theme.aqua).padding(2)
-                        Image(systemName: "checkmark").font(.system(size: 9, weight: .semibold))
+                        Circle().fill(Theme.phosphor).padding(2)
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(Theme.onPhosphor)
                     }
                 }
                 .frame(width: 20, height: 20)
+                .glow(strength: isPicked ? 0.8 : 0.4)
                 .frame(width: 44, height: 36)
                 .contentShape(Rectangle())
             }
@@ -150,7 +154,7 @@ struct CopyRow: View {
                 .font(Theme.mono(12))
                 .lineLimit(1)
                 .truncationMode(.middle)
-                .strikethrough(isPicked, color: Theme.ink(0.6))
+                .strikethrough(isPicked, color: Theme.muted)
                 .textSelection(.enabled)
             if isFirst {
                 Theme.label("First")
@@ -158,6 +162,7 @@ struct CopyRow: View {
             Spacer(minLength: 8)
             SmallRing(icon: "arrow.up.forward", help: "Reveal in Finder") { model.reveal(path) }
         }
-        .background(isPicked ? Theme.aqua.opacity(0.18) : Color.clear)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous)
+            .fill(isPicked ? Theme.litTile : Color.clear))
     }
 }

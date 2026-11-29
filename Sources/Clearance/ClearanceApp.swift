@@ -49,7 +49,7 @@ struct ClearanceApp: App {
         MenuBarExtra(isInserted: $menuBarOn) {
             MenuBarContent().environmentObject(model)
         } label: {
-            Image(systemName: "opticaldisc")
+            Image(nsImage: MenuBarIcon.image)
         }
     }
 }
@@ -96,6 +96,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             OpenWindowBridge.open?()
         }
     }
+}
+
+/// The ring mark as a menu-bar template image, so macOS tints it to match
+/// the menu bar.
+enum MenuBarIcon {
+    @MainActor static let image: NSImage = {
+        let mark = ClearMark(rings: 3, color: .black, glows: false).frame(width: 18, height: 18)
+        let renderer = ImageRenderer(content: mark)
+        renderer.scale = 2
+        let image = renderer.nsImage
+            ?? NSImage(systemSymbolName: "opticaldisc", accessibilityDescription: "Clearance")
+            ?? NSImage()
+        image.size = NSSize(width: 18, height: 18)
+        image.isTemplate = true
+        image.accessibilityDescription = "Clearance"
+        return image
+    }()
 }
 
 /// Lets code outside SwiftUI open the main window.

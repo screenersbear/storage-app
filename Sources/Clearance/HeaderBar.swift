@@ -13,11 +13,10 @@ struct HeaderBar: View {
             if !model.hasAccess && model.isStartupDisk && model.phase == .ready {
                 WordButton(title: "Full Disk Access is off. Turn on") { model.openAccessSettings() }
             }
-            CapacityMeter(status: model.capacity)
-                .frame(width: 220)
+            CapacityGauge(status: model.capacity)
         }
-        .padding(.horizontal, 20)
-        .frame(height: 64)
+        .padding(.horizontal, 22)
+        .frame(height: 78)
     }
 
     private var targetMenu: some View {
@@ -25,63 +24,86 @@ struct HeaderBar: View {
             Button("Startup disk") { model.scanStartupDisk() }
             Button("A folder or drive…") { model.chooseFolder() }
         } label: {
-            Text(model.isStartupDisk ? "Startup disk" : (model.scanRoot as NSString).lastPathComponent)
-                .font(Theme.caption(12, weight: .demiBold))
+            HStack(spacing: 10) {
+                Text(model.isStartupDisk ? "Startup disk" : (model.scanRoot as NSString).lastPathComponent)
+                    .font(Theme.caption(12, weight: .medium))
+                    .lineLimit(1)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 10, weight: .semibold))
+            }
         }
         .menuStyle(.borderlessButton)
+        .menuIndicator(.hidden)
         .fixedSize()
+        .padding(.horizontal, 14)
+        .padding(.vertical, 6)
+        .overlay(Capsule().strokeBorder(Theme.dim, lineWidth: 1.2).allowsHitTesting(false))
         .help("Choose what to scan")
     }
 }
 
-/// "clearance" in rounded lowercase, with the cleared-disc mark.
+/// "clearance" in wide lowercase, with the cleared-disc mark.
 struct Wordmark: View {
     var body: some View {
-        HStack(spacing: 9) {
-            ClearMark()
-                .frame(width: 28, height: 28)
+        HStack(spacing: 11) {
+            ClearMark(rings: 5)
+                .frame(width: 34, height: 34)
             Text("clearance")
-                .font(.system(size: 23, weight: .medium, design: .rounded))
-                .tracking(0.4)
+                .font(Theme.display(24, weight: .regular))
+                .tracking(0.3)
+                .foregroundStyle(Theme.text)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Clearance")
     }
 }
 
-/// Free space in words, with a thin gauge. When space is low the used
-/// part turns aqua and a word says so, so it's never colour alone.
-struct CapacityMeter: View {
+/// Free space in words beside a ring gauge. When space is low a filled pill
+/// says so in words, so it's never colour alone.
+struct CapacityGauge: View {
     let status: CapacityStatus?
 
     var body: some View {
-        VStack(alignment: .trailing, spacing: 5) {
-            HStack(spacing: 6) {
-                if let status, status.level != .fine {
-                    Text(status.level == .critical ? "ALMOST FULL" : "LOW ON SPACE")
-                        .font(Theme.caption(10, weight: .demiBold))
-                        .tracking(1)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 1)
-                        .background(Capsule().fill(status.level == .critical ? Theme.ink : Theme.aqua))
-                        .foregroundStyle(status.level == .critical ? Theme.paper : Theme.ink)
-                }
-                Text(status?.summary ?? "Checking space")
-                    .font(Theme.caption(12, weight: .medium))
+        HStack(spacing: 14) {
+            if let status, status.level != .fine {
+                Pill(text: status.level == .critical ? "Almost full" : "Low space", filled: true)
+            }
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(status.map { "\(SizeFormat.string($0.free)) free" } ?? "Checking space")
+                    .font(Theme.caption(14, weight: .demiBold))
                     .monospacedDigit()
-            }
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.8))
-                    Capsule()
-                        .fill(status.map { $0.level == .fine ? Theme.deepAqua : Theme.aqua } ?? Theme.ink(0.3))
-                        .frame(width: geo.size.width * (status?.usedFraction ?? 0))
-                    Capsule().strokeBorder(status.map { $0.level == .fine ? Theme.hairline : Theme.ink }
-                                           ?? Theme.hairline, lineWidth: 1)
+                    .foregroundStyle(Theme.text)
+                if let status {
+                    Text("of \(SizeFormat.string(status.total))")
+                        .font(Theme.mono(11))
+                        .foregroundStyle(Theme.muted)
                 }
             }
-            .frame(height: 7)
+            RingGauge(usedFraction: status?.usedFraction ?? 0)
+                .frame(width: 52, height: 52)
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(status?.summary ?? "Checking space")
+    }
+}
+
+/// Used space as an arc, with a few quiet rings inside it and a dot in the
+/// middle, like the round badge on a HUD.
+struct RingGauge: View {
+    let usedFraction: Double
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(Theme.faint, lineWidth: 4)
+            Circle()
+                .trim(from: 0, to: max(min(usedFraction, 1), 0.01))
+                .stroke(Theme.phosphor, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .glow()
+            Circle().stroke(Theme.dim, lineWidth: 1).padding(10)
+            Circle().stroke(Theme.faint, lineWidth: 1).padding(16)
+            Circle().fill(Theme.phosphor).frame(width: 5, height: 5).glow()
+        }
+        .padding(2)
     }
 }

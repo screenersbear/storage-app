@@ -38,6 +38,12 @@ if [ ! -w "$DEST" ]; then
 fi
 rm -rf "$DEST/Clearance.app"
 cp -R "$APP" "$DEST/"
+# Make macOS pick up a new icon: mark the app as changed, re-register it,
+# and restart the Dock (it redraws in a second; nothing else is touched).
+touch "$DEST/Clearance.app"
+LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+[ -x "$LSREGISTER" ] && "$LSREGISTER" -f "$DEST/Clearance.app" >/dev/null 2>&1 || true
+killall Dock 2>/dev/null || true
 
 say "4/4  Opening Clearance"
 open "$DEST/Clearance.app"

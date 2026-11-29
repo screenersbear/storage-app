@@ -9,9 +9,9 @@ struct AccessView: View {
         HStack(alignment: .top, spacing: 56) {
             VStack(alignment: .leading, spacing: 18) {
                 Text("Everything must go?")
-                    .font(Theme.display(52))
+                    .font(Theme.display(42))
                 Text("Only what you pick.")
-                    .font(Theme.display(28))
+                    .font(Theme.display(24, weight: .regular))
                     .foregroundStyle(Theme.quietText)
                 Text("Clearance maps every folder on your Mac by size, so you can see what's filling it and send clutter to the Trash. To see inside every folder, macOS asks for Full Disk Access once. Clearance only reads sizes. Nothing leaves your Mac, and nothing is ever deleted for good.")
                     .font(Theme.caption(14))
@@ -43,9 +43,11 @@ struct Step: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text("\(number)")
-                .font(Theme.display(22))
+                .font(Theme.mono(14, weight: .bold))
+                .foregroundStyle(Theme.phosphor)
                 .frame(width: 30, height: 30)
-                .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 1.25))
+                .overlay(Circle().strokeBorder(Theme.phosphor, lineWidth: 1.3))
+                .glow(strength: 0.5)
             Text(text)
                 .font(Theme.caption(13))
                 .fixedSize(horizontal: false, vertical: true)
@@ -62,7 +64,8 @@ struct ScanningView: View {
             Spacer()
             Theme.label("Taking stock")
             Text(SizeFormat.string(model.scanProgress?.bytesSeen ?? 0))
-                .font(Theme.display(72))
+                .font(Theme.display(64))
+                .foregroundStyle(Theme.pale)
                 .monospacedDigit()
             Text("\(SizeFormat.items(model.scanProgress?.itemsSeen ?? 0)) counted so far")
                 .font(Theme.caption(14))
@@ -92,11 +95,12 @@ struct ScanBar: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.85))
+                Capsule().fill(Theme.panelFill)
                 Capsule()
-                    .fill(Theme.aqua)
+                    .fill(Theme.phosphor)
                     .frame(width: geo.size.width * min(max(fraction, 0.03), 1))
-                Capsule().strokeBorder(Theme.ink, lineWidth: 1)
+                    .glow()
+                Capsule().strokeBorder(Theme.dim, lineWidth: 1)
             }
         }
         .frame(height: 10)

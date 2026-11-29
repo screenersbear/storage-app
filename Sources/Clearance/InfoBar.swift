@@ -12,13 +12,14 @@ struct InfoBar: View {
         HStack(alignment: .center, spacing: Theme.gap) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(node.map { $0.kind == .smallFiles ? $0.path + "  (small files)" : $0.path } ?? "Nothing picked")
-                    .font(Theme.mono(12))
+                    .font(Theme.mono(13))
+                    .foregroundStyle(Theme.text)
                     .lineLimit(1)
                     .truncationMode(.middle)
                     .textSelection(.enabled)
                 HStack(spacing: 14) {
                     Text(details(node))
-                        .font(Theme.caption(12))
+                        .font(Theme.mono(11))
                         .foregroundStyle(Theme.quietText)
                         .monospacedDigit()
                         .lineLimit(1)
@@ -43,8 +44,9 @@ struct InfoBar: View {
                 }
             }
         }
-        .padding(.horizontal, 20)
-        .frame(height: 76)
+        .padding(.leading, 22)
+        .padding(.trailing, 14)
+        .frame(height: 80)
     }
 
     private func details(_ node: Node?) -> String {
@@ -64,8 +66,8 @@ struct InfoBar: View {
     }
 }
 
-/// The confirmation after an action: ink on an aqua ground, or a ring
-/// around it when something went wrong. It clears itself after a moment.
+/// The confirmation after an action: a filled phosphor pill, or an
+/// outlined one when something went wrong. It clears itself after a moment.
 struct FeedbackText: View {
     let feedback: Feedback?
 
@@ -78,11 +80,12 @@ struct FeedbackText: View {
                     .font(Theme.caption(12, weight: .demiBold))
                     .lineLimit(1)
             }
-            .padding(.horizontal, 7)
-            .padding(.vertical, 2)
-            .padding(.horizontal, 2)
-            .background(Capsule().fill(feedback.isProblem ? Color.clear : Theme.aqua))
-            .overlay(Capsule().strokeBorder(feedback.isProblem ? Theme.ink : Color.clear, lineWidth: 1))
+            .foregroundStyle(feedback.isProblem ? Theme.phosphor : Theme.onPhosphor)
+            .padding(.horizontal, 11)
+            .padding(.vertical, 3)
+            .background(Capsule().fill(feedback.isProblem ? Color.clear : Theme.phosphor))
+            .overlay(Capsule().strokeBorder(Theme.phosphor, lineWidth: 1.2))
+            .glow(strength: 0.5)
             .transition(.opacity)
             .id(feedback.id)
             .accessibilityAddTraits(.updatesFrequently)

@@ -7,7 +7,7 @@ struct TabsRow: View {
     @EnvironmentObject var model: AppModel
 
     var body: some View {
-        HStack(alignment: .center, spacing: 18) {
+        HStack(alignment: .center, spacing: 12) {
             ForEach(AppModel.Tab.allCases) { tab in
                 TabButton(title: tab.rawValue, count: count(for: tab), isOn: model.tab == tab) {
                     model.tab = tab
@@ -16,8 +16,8 @@ struct TabsRow: View {
             Spacer(minLength: Theme.gap)
             statusText
         }
-        .padding(.horizontal, 20)
-        .frame(height: 60)
+        .padding(.horizontal, 22)
+        .frame(height: 52)
     }
 
     private func count(for tab: AppModel.Tab) -> Int? {
@@ -32,63 +32,49 @@ struct TabsRow: View {
         if let progress = model.scanProgress {
             HStack(spacing: 10) {
                 Text("Rescanning, \(SizeFormat.items(progress.itemsSeen)) read")
-                    .font(Theme.caption(12))
+                    .font(Theme.mono(11))
                     .monospacedDigit()
                 WordButton(title: "Stop") { model.cancelScan() }
             }
         } else if model.isRefreshing {
             Text("Checking for changes")
-                .font(Theme.caption(12))
+                .font(Theme.mono(11))
+                .foregroundStyle(Theme.muted)
         } else if let date = model.lastScan {
-            Text("Scanned \(date.formatted(.relative(presentation: .named)))")
-                .font(Theme.caption(12))
+            Text("scanned \(date.formatted(.relative(presentation: .named)))")
+                .font(Theme.mono(11))
                 .foregroundStyle(Theme.quietText)
         }
     }
 }
 
-/// A tab in the style of a handheld's cross menu: a line icon over a
-/// small word. The picked one grows, its icon turns aqua, and a short
-/// aqua bar sits under it, so it never relies on colour alone.
+/// A tab as a rounded pill: outlined, or filled phosphor with dark text
+/// when picked, so the picked one reads by shape as well as colour.
 struct TabButton: View {
     let title: String
     let count: Int?
     let isOn: Bool
     let action: () -> Void
 
-    private var icon: String {
-        switch title {
-        case AppModel.Tab.map.rawValue: return "square.split.2x2"
-        case AppModel.Tab.duplicates.rawValue: return "square.on.square"
-        default: return "chart.line.uptrend.xyaxis"
-        }
-    }
-
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 4) {
-                Image(systemName: icon)
-                    .font(.system(size: isOn ? 19 : 15, weight: .light))
-                    .foregroundStyle(isOn ? Theme.deepAqua : Theme.ink.opacity(0.6))
-                    .frame(height: 22)
-                HStack(spacing: 5) {
-                    Text(title)
-                        .font(Theme.caption(12, weight: isOn ? .demiBold : .medium))
-                    if let count {
-                        Text("\(count)")
-                            .font(Theme.caption(10, weight: .demiBold))
-                            .monospacedDigit()
-                            .padding(.horizontal, 5)
-                            .background(Capsule().fill(Theme.aqua.opacity(0.55)))
-                    }
+            HStack(spacing: 8) {
+                Text(title.uppercased())
+                    .font(Theme.mono(11, weight: .bold))
+                    .tracking(1.8)
+                if let count {
+                    Text("\(count)")
+                        .font(Theme.mono(11, weight: .bold))
+                        .monospacedDigit()
                 }
-                Capsule()
-                    .fill(isOn ? Theme.aqua : Color.clear)
-                    .frame(width: 22, height: 3)
             }
-            .padding(.top, 6)
-            .frame(minWidth: 64)
-            .contentShape(Rectangle())
+            .foregroundStyle(isOn ? Theme.onPhosphor : Theme.phosphor)
+            .padding(.horizontal, 18)
+            .frame(height: 30)
+            .background(Capsule().fill(isOn ? Theme.phosphor : Color.clear))
+            .overlay(Capsule().strokeBorder(Theme.phosphor, lineWidth: 1.3))
+            .glow(strength: isOn ? 0.8 : 0.45)
+            .contentShape(Capsule())
         }
         .buttonStyle(PressFlash())
         .animation(.easeOut(duration: 0.15), value: isOn)
@@ -100,7 +86,6 @@ struct TabButton: View {
 struct PressFlash: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(Theme.ink)
             .opacity(configuration.isPressed ? 0.55 : 1)
     }
 }

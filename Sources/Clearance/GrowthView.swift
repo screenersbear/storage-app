@@ -29,7 +29,7 @@ struct GrowthView: View {
     private func message(_ title: String, _ body: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Spacer()
-            Text(title).font(Theme.display(40))
+            Text(title).font(Theme.display(34))
             Text(body)
                 .font(Theme.caption(14))
                 .foregroundStyle(Theme.quietText)
@@ -48,8 +48,9 @@ struct GrowthRow: View {
     var body: some View {
         HStack(spacing: Theme.gap) {
             Text(SizeFormat.growth(flag.growth))
-                .font(Theme.display(30))
+                .font(Theme.display(26))
                 .monospacedDigit()
+                .foregroundStyle(Theme.pale)
                 .frame(width: 150, alignment: .leading)
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
@@ -58,7 +59,7 @@ struct GrowthRow: View {
                         .font(Theme.caption(14, weight: .demiBold))
                 }
                 Text("Since \(flag.since.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())), from \(SizeFormat.string(flag.oldSize)) to \(SizeFormat.string(flag.newSize))")
-                    .font(Theme.caption(12))
+                    .font(Theme.mono(11))
                     .foregroundStyle(Theme.quietText)
                 Text(flag.path)
                     .font(Theme.mono(11))

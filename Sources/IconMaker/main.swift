@@ -1,9 +1,10 @@
 // Draws Clearance's app icon at every size macOS wants, into an .iconset
 // folder. Setup.command then turns that folder into an .icns file.
 //
-// The icon: the cleared-disc mark (an aqua disc with a centre hole with one quarter pulled
-// out as an outline) over flat ice, lavender and aqua wave bands, on an
-// icy tile. Flat shapes only, with a hard-edged silver shadow for depth.
+// The icon: the ring mark (a disc's grooves as eccentric rings, with the
+// top-right quarter cleared out and pulled away as a dashed ghost) glowing
+// phosphor green over a wire grid that bends up into a wave, on a
+// near-black green tile.
 
 import CoreGraphics
 import Foundation
@@ -15,41 +16,83 @@ func rgb(_ hex: Int, _ alpha: CGFloat = 1) -> CGColor {
             blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
 }
 
-let paper = rgb(0xF3F7FA)
-let ink = rgb(0x313D45)
-let aqua = rgb(0x3CC4D8)
-let silver = rgb(0xC3CDD5)
+let ground = rgb(0x06120C)
+let faint = rgb(0x1E4128)
+let dim = rgb(0x3F7A47)
+let phosphor = rgb(0xB8F36B)
 
-/// A ribbon across the tile with two gentle sine edges (y grows upward here).
-func band(in tile: CGRect, middle: CGFloat, thickness: CGFloat, phase: CGFloat) -> CGPath {
-    let steps = 64
-    func y(_ x: CGFloat, _ edge: CGFloat) -> CGFloat {
-        let t = (x - tile.minX) / tile.width * .pi * 2
-        let wave = sin(t * 0.9 + phase) * tile.height * 0.06
-        let swell = (0.55 + 0.45 * sin(t * 0.6 + phase * 1.3)) * tile.height * thickness / 2
-        return tile.minY + tile.height * middle + wave + edge * swell
+/// The wire floor grid, in a y-down space (the context is flipped).
+func warpedGrid(in rect: CGRect, columns: Int, rows: Int, lift: CGFloat) -> CGPath {
+    func point(_ u: CGFloat, _ v: CGFloat) -> CGPoint {
+        let perspective = 0.35 + 0.65 * v
+        let x = rect.minX + rect.width / 2 + (u - 0.5) * rect.width * perspective * 1.15
+        var y = rect.minY + rect.height * (0.25 + 0.75 * pow(v, 1.6))
+        let crest = (u - 0.78) / 0.16
+        y -= exp(-crest * crest) * (0.6 + 0.4 * v) * rect.height * lift
+        return CGPoint(x: x, y: y)
     }
     let path = CGMutablePath()
-    for i in 0...steps {
-        let x = tile.minX + tile.width * CGFloat(i) / CGFloat(steps)
-        let point = CGPoint(x: x, y: y(x, -1))
-        if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
+    for i in 0...columns {
+        let u = CGFloat(i) / CGFloat(columns)
+        path.move(to: point(u, 0))
+        for j in 1...40 { path.addLine(to: point(u, CGFloat(j) / 40)) }
     }
-    for i in stride(from: steps, through: 0, by: -1) {
-        let x = tile.minX + tile.width * CGFloat(i) / CGFloat(steps)
-        path.addLine(to: CGPoint(x: x, y: y(x, 1)))
+    for j in 0...rows {
+        let v = CGFloat(j) / CGFloat(rows)
+        path.move(to: point(0, v))
+        for i in 1...80 { path.addLine(to: point(CGFloat(i) / 80, v)) }
     }
-    path.closeSubpath()
     return path
 }
 
-/// A ring sector, angles in radians counter-clockwise from three o'clock.
-func sector(center: CGPoint, outer: CGFloat, inner: CGFloat, from start: CGFloat, to end: CGFloat) -> CGPath {
+/// Rings shrinking toward the lower left, all inside the outer one.
+func grooves(center c: CGPoint, radius r: CGFloat, rings: Int) -> CGPath {
     let path = CGMutablePath()
-    path.addArc(center: center, radius: outer, startAngle: start, endAngle: end, clockwise: false)
-    path.addArc(center: center, radius: inner, startAngle: end, endAngle: start, clockwise: true)
-    path.closeSubpath()
+    for i in 0..<rings {
+        let rr = r * (1 - CGFloat(i) / CGFloat(rings))
+        let o = CGPoint(x: c.x - (r - rr) * 0.45, y: c.y + (r - rr) * 0.45)
+        path.addEllipse(in: CGRect(x: o.x - rr, y: o.y - rr, width: rr * 2, height: rr * 2))
+    }
     return path
+}
+
+/// The mark, drawn once; called twice for the glow and the crisp line.
+func drawMark(_ context: CGContext, center c: CGPoint, radius r: CGFloat, rings: Int, line: CGFloat) {
+    context.setStrokeColor(phosphor)
+    context.setLineWidth(line)
+    // Three quarters: everything but the top-right quadrant.
+    context.saveGState()
+    let keep = CGMutablePath()
+    keep.move(to: CGPoint(x: c.x - r - line, y: c.y - r - line))
+    keep.addLine(to: CGPoint(x: c.x, y: c.y - r - line))
+    keep.addLine(to: c)
+    keep.addLine(to: CGPoint(x: c.x + r + line, y: c.y))
+    keep.addLine(to: CGPoint(x: c.x + r + line, y: c.y + r + line))
+    keep.addLine(to: CGPoint(x: c.x - r - line, y: c.y + r + line))
+    keep.closeSubpath()
+    context.addPath(keep)
+    context.clip()
+    context.addPath(grooves(center: c, radius: r, rings: rings))
+    context.strokePath()
+    context.restoreGState()
+    // The cleared quarter, pulled up and right, dashed.
+    context.saveGState()
+    let shift = r * 0.16
+    context.translateBy(x: shift, y: -shift)
+    context.clip(to: CGRect(x: c.x, y: c.y - r - line, width: r + line, height: r + line))
+    context.setAlpha(0.8)
+    context.setLineDash(phase: 0, lengths: [line * 2, line * 1.8])
+    context.addPath(grooves(center: c, radius: r, rings: rings))
+    context.strokePath()
+    context.restoreGState()
+    // The edges of the cut.
+    context.saveGState()
+    context.setLineCap(.square)
+    context.move(to: CGPoint(x: c.x, y: c.y - r))
+    context.addLine(to: c)
+    context.addLine(to: CGPoint(x: c.x + r, y: c.y))
+    context.strokePath()
+    context.restoreGState()
 }
 
 func drawIcon(size: Int) -> CGImage? {
@@ -57,63 +100,49 @@ func drawIcon(size: Int) -> CGImage? {
     guard let context = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
                                   space: CGColorSpaceCreateDeviceRGB(),
                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+    // Work top-down, like the screen.
+    context.translateBy(x: 0, y: s)
+    context.scaleBy(x: 1, y: -1)
     let unit = s / 1024
-    // Icy tile on the standard macOS icon grid.
+    // The tile, on the standard macOS icon grid.
     let tile = CGRect(x: 100 * unit, y: 100 * unit, width: 824 * unit, height: 824 * unit)
     let tilePath = CGPath(roundedRect: tile, cornerWidth: 185 * unit, cornerHeight: 185 * unit, transform: nil)
     context.addPath(tilePath)
-    context.setFillColor(paper)
+    context.setFillColor(ground)
     context.fillPath()
 
-    // Wave bands, low across the tile.
-    context.saveGState()
-    context.addPath(tilePath)
-    context.clip()
-    for (colour, middle, thickness, phase) in [(rgb(0xCFE9F3), 0.30, 0.34, 0.0) as (CGColor, CGFloat, CGFloat, CGFloat),
-                                               (rgb(0xC8C6F0, 0.55), 0.24, 0.24, 1.9),
-                                               (rgb(0x3CC4D8, 0.35), 0.18, 0.16, 3.6)] {
-        context.addPath(band(in: tile, middle: middle, thickness: thickness, phase: phase))
-        context.setFillColor(colour)
-        context.fillPath()
+    // The wire wave, low across the tile.
+    if size >= 64 {
+        context.saveGState()
+        context.addPath(tilePath)
+        context.clip()
+        let grid = CGRect(x: tile.minX - 55 * unit, y: tile.minY + tile.height * 0.52,
+                          width: tile.width + 110 * unit, height: tile.height * 0.5)
+        context.addPath(warpedGrid(in: grid, columns: 18, rows: 7, lift: 0.5))
+        context.setStrokeColor(dim)
+        context.setLineWidth(max(1.6 * unit, 0.6))
+        context.strokePath()
+        context.restoreGState()
     }
-    context.restoreGState()
 
     context.addPath(CGPath(roundedRect: tile.insetBy(dx: 2 * unit, dy: 2 * unit),
                            cornerWidth: 183 * unit, cornerHeight: 183 * unit, transform: nil))
-    context.setStrokeColor(rgb(0x313D45, 0.14))
-    context.setLineWidth(4 * unit)
+    context.setStrokeColor(faint)
+    context.setLineWidth(max(4 * unit, 1))
     context.strokePath()
 
-    // The mark: three quarters of a disc, and the cleared quarter pulled out.
-    let center = CGPoint(x: 482 * unit, y: 520 * unit)
-    let radius: CGFloat = 250 * unit
-    let line: CGFloat = max(20 * unit, 1)
-    let hole: CGFloat = radius * 0.3
-    let body = sector(center: center, outer: radius, inner: hole, from: .pi / 2, to: .pi * 2)
+    // The mark, with a phosphor glow under the crisp line.
+    let center = CGPoint(x: tile.minX + tile.width * 0.47, y: tile.minY + tile.height * 0.45)
+    let radius = tile.width * 0.27
+    let rings = size >= 256 ? 7 : (size >= 64 ? 5 : 3)
+    let line = max(tile.width * 7 / 600, size <= 32 ? 1.3 : 1)
     context.saveGState()
-    context.translateBy(x: 18 * unit, y: -18 * unit)
-    context.addPath(body)
-    context.setFillColor(silver)
-    context.fillPath()
+    context.setShadow(offset: .zero, blur: max(28 * unit, 2), color: rgb(0xB8F36B, 0.75))
+    drawMark(context, center: center, radius: radius, rings: rings, line: line)
+    context.setShadow(offset: .zero, blur: max(8 * unit, 1), color: rgb(0xB8F36B, 0.8))
+    drawMark(context, center: center, radius: radius, rings: rings, line: line)
     context.restoreGState()
-    context.addPath(body)
-    context.setFillColor(aqua)
-    context.fillPath()
-    context.setLineJoin(.round)
-    context.addPath(body)
-    context.setStrokeColor(ink)
-    context.setLineWidth(line)
-    context.strokePath()
-    let shift: CGFloat = 62 * unit
-    let slice = sector(center: CGPoint(x: center.x + shift, y: center.y + shift), outer: radius, inner: hole,
-                       from: 0, to: .pi / 2)
-    context.addPath(slice)
-    context.setFillColor(rgb(0xFFFFFF))
-    context.fillPath()
-    context.addPath(slice)
-    context.setStrokeColor(ink)
-    context.setLineWidth(line)
-    context.strokePath()
+    drawMark(context, center: center, radius: radius, rings: rings, line: line)
     return context.makeImage()
 }
 

@@ -3,50 +3,57 @@
 ## The idea
 
 A clearance sale makes room. So does this app. The name keeps that pun, but the look is
-its own world: the clean menu of a Y2K handheld (wave bands drifting behind a cross-bar of
-line icons), drawn flat and quiet, in cool colours only.
+its own world: a glowing phosphor-green readout on deep green, like the HUD in a late-90s
+anime, drawn with curves instead of boxes. Contour lines, eccentric rings, a wire grid
+that bends up into a wave, dashed connectors running to node dots, rounded panels and
+pill labels.
 
-The mark is a disc with a centre hole (Y2K optical media) and one quarter cleared out and
-pulled away: a disk, and the space you
-get back. It is built from one ring cut into parts, like a split-circle specimen. Empty
-states keep the sale joke going quietly ("Nothing on the rack yet", "Everything must go?
-Only what you pick.").
+The mark is a disc's grooves drawn as eccentric rings (all leaning toward the lower left,
+like a record or an old acoustics textbook cover), with the top-right quarter cleared out
+and pulled away as a dashed ghost: a disk, and the space you get back. Empty states keep
+the sale joke going quietly ("Nothing on the rack yet", "Everything must go? Only what you
+pick.").
 
 ## One big idea per screen
 
-- **Map**: a squarified treemap of the folder you're in. Tiles keep close to square so
-  sizes compare by eye. Next to it, the same items as a list from biggest to smallest,
-  each with a one-click Reveal in Finder ring.
+- **Map**: a squarified treemap of the folder you're in, drawn as a contour map: each
+  folder tile is filled with concentric rounded lines, and bigger folders get more of
+  them, so the map ranks at a glance without colour. Next to it, the same items as a list
+  from biggest to smallest, each with a one-click Reveal in Finder ring. When a folder is
+  picked, a dashed curve joins its tile's node dot to its row in the list.
 - **Duplicates**: sets of identical files, biggest savings first. Nothing is picked for you.
 - **Growing**: folders that grew fast this week, with how much and since when.
 
 ## The frame
 
-- **Colours, all cool**: icy paper `#F3F7FA`, slate ink `#313D45` for text and marks,
-  **aqua** `#3CC4D8` leading (picked, pressed, just happened), deep aqua `#0E7C8C` for small
-  marks and thin bars, silver `#C3CDD5` for the icon's shadow. Ice `#CFE9F3` and lavender
-  `#C8C6F0` appear only in the wave bands. No blue and pink pairs, no warm colours.
-- **Type**, picked for this project: SF Pro Rounded, the system's rounded face, for the
-  wordmark (lowercase), big numbers and captions, which gives the soft handheld-menu voice;
-  the system monospaced face for paths. Both ship with macOS, so the app stays small.
-- **Wave bands**: three flat, overlapping translucent ribbons behind the header and tabs
-  only, so they never sit under the map or the lists. Overprint, not gloss: no gradients,
-  glows or soft shadows.
-- **Tabs** are a cross-bar: a line icon over a small word. The picked tab grows, its icon
-  turns deep aqua and a short aqua bar sits under it.
-- **Panels and tiles** are rounded white sheets with hairline edges. Folder tiles are tinted
-  aqua, deeper for bigger folders; files are a deep aqua halftone; bundles of small items
-  are hatched. Shape and pattern tell kinds apart, never colour alone.
-- **Buttons** are thin ink rings with line icons and a small word underneath, white at rest
-  and aqua while pressed. Disabled rings dim but keep their place, so rows never shift.
+- **Colours, one green family**: ground `#06120C`, panels `#0A1C13`, tiles `#0B1F15`,
+  **phosphor** `#B8F36B` leading (lines, marks, what's picked or pressed), dim `#3F7A47`
+  for contours and quiet lines, faint `#1E4128` for hairlines and the backdrop grid, text
+  `#DDFFC2`, quiet text `#86AE88`, pale `#C4EEA0` for big numbers and a picked tile's
+  label, and dark `#0B2A16` for text on a phosphor fill. No blue and pink, no warm colours.
+- **Glow** stays on lines and marks only (outlines, rings, the mark, the gauge), never
+  behind body text, so everything stays readable.
+- **Type**, picked for this project: SF Pro Expanded for the wordmark and big numbers (the
+  wide, technical HUD voice), SF Pro for names, and the system monospaced face for paths,
+  sizes and the small spaced-out capitals. All ship with macOS, so the app stays small.
+- **Warped grid**: a faint wire floor that bends up into a wave, behind the header and tabs
+  only, so it never sits under the map or the lists.
+- **Tabs** are rounded pills in monospaced capitals: outlined at rest, filled phosphor with
+  dark text when picked.
+- **Free space** is a ring gauge with quiet rings inside, like a HUD badge, with the free
+  space in words beside it and a filled "Low space" pill when it's tight.
+- **Panels and tiles** are rounded, with phosphor outlines on the tiles. Files are a dot
+  screen; bundles of small items are hatched with a dashed edge. Shape and pattern tell
+  kinds apart, never colour alone. A picked tile lights up from inside with a thick outline.
+- **Buttons** are glowing phosphor rings with line icons and a small word underneath,
+  filling phosphor while pressed. Disabled rings dim but keep their place.
 - **No paths on the map.** The full path, size, item count and the last action's
   confirmation live in the info bar along the bottom.
-- **Every click answers**: rings fill aqua, and a short confirmation appears in an aqua
-  capsule in the info bar ("Revealed in Finder", "Moved 2 items to the Trash, 4.2 GB").
-- **Controls never overlap content.** Tabs, the info bar and action rows are their own
-  rows with hairlines between them.
-- Plenty of empty ground and no boxes around headings. The app icon's only depth is a
-  hard-edged flat silver shadow under the disc.
+- **Every click answers**: rings fill while pressed, and a short confirmation appears in a
+  phosphor pill in the info bar ("Revealed in Finder", "Moved 2 items to the Trash, 4.2 GB").
+- **Controls never overlap content.** Tabs, the info bar and action rows are their own rows.
+- The app icon is the ring mark glowing over the wire wave on a near-black green tile; the
+  menu-bar icon is the same mark as a template image, so macOS tints it.
 
 ## Safety
 

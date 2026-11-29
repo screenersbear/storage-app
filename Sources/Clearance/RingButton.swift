@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The house button: a thin ring with a line icon and a small word under it.
-/// It fills with aqua while pressed, so every click shows. A disabled ring
-/// keeps its place, so rows of buttons never shift.
+/// The house button: a glowing phosphor ring with a line icon and a small
+/// word under it. It fills with phosphor while pressed, so every click
+/// shows. A disabled ring keeps its place, so rows of buttons never shift.
 struct RingButton: View {
     let icon: String
     let title: String
@@ -12,15 +12,16 @@ struct RingButton: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 4) {
+            VStack(spacing: 5) {
                 Image(systemName: icon)
-                    .font(.system(size: 15, weight: .light))
+                    .font(.system(size: 15, weight: .regular))
                     .frame(width: Theme.ringSize, height: Theme.ringSize)
                 Text(title)
                     .font(Theme.caption(10, weight: .medium))
+                    .foregroundStyle(Theme.muted)
                     .lineLimit(1)
             }
-            .frame(width: 64)
+            .frame(width: 66)
             .contentShape(Rectangle())
         }
         .buttonStyle(RingStyle(isOn: isOn))
@@ -35,14 +36,17 @@ struct RingStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .foregroundStyle(Theme.ink.opacity(isEnabled ? 1 : 0.3))
+        let lit = configuration.isPressed || isOn
+        return configuration.label
+            .foregroundStyle(lit ? Theme.onPhosphor : Theme.phosphor)
             .background(alignment: .top) {
                 Circle()
-                    .fill(configuration.isPressed || isOn ? Theme.aqua : Color.white.opacity(isEnabled ? 0.85 : 0.4))
-                    .overlay(Circle().strokeBorder(Theme.ink.opacity(isEnabled ? 1 : 0.3), lineWidth: 1.25))
+                    .fill(lit ? Theme.phosphor : Color.clear)
+                    .overlay(Circle().strokeBorder(Theme.phosphor, lineWidth: 1.4))
                     .frame(width: Theme.ringSize, height: Theme.ringSize)
+                    .glow(isEnabled, strength: lit ? 1 : 0.6)
             }
+            .opacity(isEnabled ? 1 : 0.32)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
@@ -56,8 +60,8 @@ struct SmallRing: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 11, weight: .light))
-                .frame(width: 26, height: 26)
+                .font(.system(size: 11, weight: .medium))
+                .frame(width: 28, height: 28)
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }
@@ -70,17 +74,19 @@ struct SmallRing: View {
 struct SmallRingStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(Theme.ink)
+            .foregroundStyle(configuration.isPressed ? Theme.onPhosphor : Theme.phosphor)
             .background {
                 Circle()
-                    .fill(configuration.isPressed ? Theme.aqua : Color.white.opacity(0.85))
-                    .overlay(Circle().strokeBorder(Theme.ink, lineWidth: 1))
-                    .frame(width: 26, height: 26)
+                    .fill(configuration.isPressed ? Theme.phosphor : Color.clear)
+                    .overlay(Circle().strokeBorder(Theme.phosphor, lineWidth: 1.2))
+                    .frame(width: 28, height: 28)
+                    .glow(strength: 0.5)
             }
     }
 }
 
-/// A plain text button with a aqua underline while pressed.
+/// A plain text button in phosphor, with an underline that thickens
+/// while pressed.
 struct WordButton: View {
     let title: String
     var isEnabled = true
@@ -103,10 +109,10 @@ struct WordStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(Theme.ink.opacity(isEnabled ? 1 : 0.35))
+            .foregroundStyle(Theme.phosphor.opacity(isEnabled ? 1 : 0.35))
             .overlay(alignment: .bottom) {
                 Rectangle()
-                    .fill(configuration.isPressed ? Theme.aqua : Theme.ink.opacity(isEnabled ? 0.8 : 0.2))
+                    .fill(configuration.isPressed ? Theme.phosphor : Theme.dim.opacity(isEnabled ? 1 : 0.4))
                     .frame(height: configuration.isPressed ? 3 : 1)
             }
     }

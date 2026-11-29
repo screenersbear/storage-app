@@ -14,26 +14,30 @@ struct MainView: View {
             case .starting:
                 Spacer()
             case .needsAccess:
-                Rule()
                 AccessView()
             case .scanning:
-                Rule()
                 ScanningView()
             case .ready:
                 TabsRow()
-                Rule()
                 page
-                Rule()
                 InfoBar()
+                    .background(PanelBackground())
+                    .padding([.horizontal, .bottom], Theme.gap)
             }
         }
         .background(alignment: .top) {
-            ZStack(alignment: .top) {
-                Theme.paper
-                WaveBands().frame(height: 124)
+            GeometryReader { geo in
+                ZStack(alignment: .topLeading) {
+                    Theme.ground
+                    WarpedGrid(color: Theme.faint)
+                        .frame(width: geo.size.width * 0.66, height: 150)
+                        .offset(x: geo.size.width * 0.36, y: 4)
+                }
             }
         }
-        .foregroundStyle(Theme.ink)
+        .foregroundStyle(Theme.text)
+        .tint(Theme.phosphor)
+        .preferredColorScheme(.dark)
         .onAppear { OpenWindowBridge.open = { openWindow(id: "main") } }
         .alert(
             model.pendingTrash.map { model.trashQuestion($0) } ?? "",
@@ -55,23 +59,53 @@ struct MainView: View {
                 EmptyScanView()
             } else {
                 HStack(spacing: Theme.gap) {
-                    TreemapView()
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack {
+                            Theme.label("Size map")
+                            Spacer()
+                            Theme.label("Bigger = more contours")
+                        }
+                        TreemapView()
+                    }
+                    .padding(14)
+                    .background(PanelBackground())
                     FolderList()
-                        .frame(width: 320)
+                        .frame(width: 330)
                         .background(PanelBackground())
                         .clipShape(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
                 }
-                .padding(Theme.gap)
+                .overlayPreferenceValue(ConnectorAnchors.self) { anchors in
+                    GeometryReader { geo in
+                        if let tile = anchors["tile"], let row = anchors["row"], let list = anchors["list"] {
+                            let tileRect = geo[tile]
+                            let rowRect = geo[row]
+                            let listRect = geo[list]
+                            if rowRect.midY > listRect.minY + 6 && rowRect.midY < listRect.maxY - 6 {
+                                Connector(from: CGPoint(x: tileRect.maxX - 15, y: tileRect.minY + 15),
+                                          to: CGPoint(x: rowRect.minX + 9, y: rowRect.midY - 4))
+                            }
+                        }
+                    }
+                }
+                .padding(.horizontal, Theme.gap)
+                .padding(.bottom, Theme.gap)
             }
         case .duplicates:
             DuplicatesView()
+                .background(PanelBackground())
+                .clipShape(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+                .padding([.horizontal, .bottom], Theme.gap)
         case .growing:
             GrowthView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(PanelBackground())
+                .clipShape(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+                .padding([.horizontal, .bottom], Theme.gap)
         }
     }
 }
 
-/// A hairline in ink.
+/// A faint green hairline.
 struct Rule: View {
     var vertical = false
     var body: some View {
@@ -89,7 +123,7 @@ struct EmptyScanView: View {
         VStack(alignment: .leading, spacing: 14) {
             Spacer()
             Text("Nothing on the rack yet.")
-                .font(Theme.display(44))
+                .font(Theme.display(40))
             Text("Scan to see what's taking up the room.")
                 .font(Theme.caption(14))
                 .foregroundStyle(Theme.quietText)
