@@ -1,0 +1,30 @@
+# Handoff for Claude Code on the Mac
+
+Clearance was written in the cloud, where macOS code can't be run. Its engine
+(`Sources/StorageCore`) is tested on Linux and macOS; the app (`Sources/Clearance`) is
+compiled and screenshotted on a GitHub macOS runner on every push (see
+`.github/workflows/build.yml` and `Scripts/ci-screenshots.sh`).
+
+## Where things are
+
+- `Sources/StorageCore`: scanning (`DiskScanner`), partial refresh (`Refresh.swift`), the
+  saved scan (`TreeCache`), treemap maths, duplicates, growth history, capacity, Trash plans.
+- `Sources/Clearance`: the SwiftUI app. `AppModel*.swift` hold state and actions; one view
+  per file. `ChangeTracker` reads the FSEvents log to refresh only changed folders.
+- `Sources/IconMaker`: draws the app icon; `Setup.command` turns it into an .icns.
+- `docs/DESIGN.md`: the look and why.
+
+## What to do first
+
+1. Run `bash Setup.command` and go through `CHECKS.md`.
+2. Fix what fails, keeping files under 300 lines and one job per file.
+3. Run `swift test` before pushing. Keep logic in StorageCore with tests where possible.
+
+## Rules the app must keep
+
+- Nothing is ever deleted for good: removal only moves items to the Trash, after a
+  confirmation that shows the total size.
+- Every click gives visible feedback. Controls never overlap content; control rows stay
+  aligned even when a button is dimmed.
+- Paths never go on the map; they go in the bottom info bar.
+- Free tools only, small app, no outside packages.

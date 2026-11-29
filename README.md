@@ -1,0 +1,26 @@
+# Clearance
+
+A small, clean Mac app that shows what's filling your disk.
+
+- A map of every folder by size, one click from Finder.
+- Duplicate files found by content, so you can keep one copy.
+- A heads-up when a folder grows fast or space runs low.
+- Removal only ever moves things to the Trash, after you confirm.
+
+## Install or update
+
+```bash
+[ -d ~/Developer/storage-app ] || git clone https://github.com/screenersbear/storage-app ~/Developer/storage-app; cd ~/Developer/storage-app && git pull && bash Setup.command
+```
+
+Needs macOS 13 or later and Apple's free Command Line Tools (`xcode-select --install`).
+
+## Develop
+
+```bash
+swift test        # engine tests (also run on Linux)
+swift build       # the app
+```
+
+See `docs/DESIGN.md` for the look, `CHECKS.md` for checks on a real Mac, and
+`HANDOFF.md` for where things are.

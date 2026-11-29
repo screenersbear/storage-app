@@ -1,0 +1,68 @@
+# Checks to run on the Mac
+
+The engine's tests run anywhere (`swift test`). These checks need the real app on a real
+Mac. Claude Code on the Mac can run them and fix anything that fails.
+
+## 0. It builds and opens
+
+- [ ] `bash Setup.command` finishes and opens Clearance from /Applications.
+- [ ] The Dock and Finder show the tag icon.
+- [ ] First run shows the Full Disk Access screen. After turning access on in System
+      Settings and coming back, the scan starts by itself.
+
+## 1. Accuracy (sizes match Finder)
+
+- [ ] Pick three folders of different kinds (for example Pictures, Downloads, one app in
+      /Applications). In Finder, Get Info on each and note "on disk" and the item count.
+- [ ] In Clearance, pick the same folder: the info bar's "on disk" figure matches Finder's
+      within 1%, and the item count matches.
+- [ ] Known differences to expect (and not "fix"): hard-linked files count once in
+      Clearance; APFS clones and iCloud files that aren't downloaded show what they take
+      on disk, which can be less than their size.
+- [ ] The startup disk's total looks right next to "used" in the header (the gap is
+      system space macOS doesn't let apps read).
+
+## 2. Speed
+
+- [ ] A full scan of the startup disk finishes in a couple of minutes (note the time the
+      info bar shows when it's done).
+- [ ] Quit and reopen: the last scan shows at once ("Opened your last scan"), then only
+      changed folders are looked at again. Reopen to map should feel instant.
+- [ ] Make a change (copy a 1 GB file into Downloads), choose Scan > Check for Changes:
+      Downloads grows by about 1 GB without a full rescan.
+- [ ] While the menu-bar helper runs in the background, Activity Monitor shows Clearance
+      near 0% CPU between checks.
+
+## 3. Feel
+
+- [ ] Every big folder is one click from Finder: the ring at the end of each list row,
+      and Reveal in the info bar.
+- [ ] No paths on the map. Hovering or picking a tile shows the full path in the info bar.
+- [ ] Every click shows something: rings fill with mango while pressed and a confirmation
+      appears in the info bar.
+- [ ] Nothing overlaps: tabs, map, list and info bar each keep their own row. The four
+      info-bar rings stay in place when some are dimmed.
+- [ ] The look matches docs/DESIGN.md: paper, ink and mango only; Futura for big type,
+      Avenir Next for captions; halftone for files, hatching for small-file bundles.
+
+## 4. Safety
+
+- [ ] Move to Trash always asks first and shows the total. The item lands in the Trash
+      and can be put back.
+- [ ] The Trash ring is dimmed for /Applications, /Users, the home folder, ~/Library and
+      anything under /System.
+- [ ] In Duplicates, picking every copy of a file and pressing Trash picked refuses
+      ("Keep at least one copy").
+
+## 5. Notifications and the menu bar
+
+- [ ] macOS asks once to allow notifications.
+- [ ] The tag shows in the menu bar with free space; closing the window keeps it running.
+- [ ] Click a notification: Clearance opens on that folder (or on Duplicates).
+- [ ] Settings can turn off notifications and the menu-bar helper.
+
+## Known quirk
+
+The app is signed locally on each build, so macOS may treat each update as a new app and
+switch Full Disk Access off. Clearance notices and shows the access screen again; turning it
+off and on in System Settings fixes it.
