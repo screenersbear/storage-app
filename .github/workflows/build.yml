@@ -1,0 +1,41 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift version
+        run: swift --version
+      - name: Build the app
+        run: |
+          swift build -c release --product Clearance
+          swift build -c release --product IconMaker
+      - name: Make the icon
+        run: |
+          BIN="$(swift build -c release --show-bin-path)"
+          "$BIN/IconMaker" build/Clearance.iconset
+          iconutil -c icns build/Clearance.iconset -o build/Clearance.icns
+      - name: Run the tests
+        run: swift test
+      - name: Bundle, launch and screenshot
+        run: bash Scripts/ci-screenshots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: build/screens/
+
+  linux:
+    runs-on: ubuntu-24.04
+    container: swift:6.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the tests
+        run: swift test

@@ -1,13 +1,17 @@
 import Foundation
 
 /// Files with the same content, found in more than one place.
-public struct DuplicateSet: Identifiable, Equatable {
+public struct DuplicateSet: Identifiable, Equatable, Codable {
     public var id: String { key }
     /// A stable key for the content, used to remember sets already reported.
     public var key: String
     public var fileSize: Int64
     public var allocatedEach: Int64
     public var paths: [String]
+
+    public init(key: String, fileSize: Int64, allocatedEach: Int64, paths: [String]) {
+        self.key = key; self.fileSize = fileSize; self.allocatedEach = allocatedEach; self.paths = paths
+    }
 
     /// Space that could be freed by keeping only one copy.
     public var wasted: Int64 { allocatedEach * Int64(max(paths.count - 1, 0)) }
