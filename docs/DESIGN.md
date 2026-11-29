@@ -6,8 +6,9 @@ A clearance sale makes room. So does this app. The name keeps that pun, but the 
 its own world: the clean menu of a Y2K handheld (wave bands drifting behind a cross-bar of
 line icons), drawn flat and quiet, in cool colours only.
 
-The mark is a disc with one quarter cleared out and pulled away: a disk, and the space you
-get back. It is built from one circle cut into parts, like a split-circle specimen. Empty
+The mark is a disc with a centre hole (Y2K optical media) and one quarter cleared out and
+pulled away: a disk, and the space you
+get back. It is built from one ring cut into parts, like a split-circle specimen. Empty
 states keep the sale joke going quietly ("Nothing on the rack yet", "Everything must go?
 Only what you pick.").
 

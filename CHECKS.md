@@ -57,7 +57,7 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 ## 5. Notifications and the menu bar
 
 - [ ] macOS asks once to allow notifications.
-- [ ] The pie shows in the menu bar with free space; closing the window keeps it running.
+- [ ] The disc shows in the menu bar with free space; closing the window keeps it running.
 - [ ] Click a notification: Clearance opens on that folder (or on Duplicates).
 - [ ] Settings can turn off notifications and the menu-bar helper.
 

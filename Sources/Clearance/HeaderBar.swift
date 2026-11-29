@@ -39,7 +39,7 @@ struct Wordmark: View {
     var body: some View {
         HStack(spacing: 9) {
             ClearMark()
-                .frame(width: 26, height: 26)
+                .frame(width: 28, height: 28)
             Text("clearance")
                 .font(.system(size: 23, weight: .medium, design: .rounded))
                 .tracking(0.4)

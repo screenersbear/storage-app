@@ -1,7 +1,7 @@
 // Draws Clearance's app icon at every size macOS wants, into an .iconset
 // folder. Setup.command then turns that folder into an .icns file.
 //
-// The icon: the cleared-disc mark (an aqua disc with one quarter pulled
+// The icon: the cleared-disc mark (an aqua disc with a centre hole with one quarter pulled
 // out as an outline) over flat ice, lavender and aqua wave bands, on an
 // icy tile. Flat shapes only, with a hard-edged silver shadow for depth.
 
@@ -43,11 +43,11 @@ func band(in tile: CGRect, middle: CGFloat, thickness: CGFloat, phase: CGFloat) 
     return path
 }
 
-/// A pie wedge, angles in radians counter-clockwise from three o'clock.
-func wedge(center: CGPoint, radius: CGFloat, from start: CGFloat, to end: CGFloat) -> CGPath {
+/// A ring sector, angles in radians counter-clockwise from three o'clock.
+func sector(center: CGPoint, outer: CGFloat, inner: CGFloat, from start: CGFloat, to end: CGFloat) -> CGPath {
     let path = CGMutablePath()
-    path.move(to: center)
-    path.addArc(center: center, radius: radius, startAngle: start, endAngle: end, clockwise: false)
+    path.addArc(center: center, radius: outer, startAngle: start, endAngle: end, clockwise: false)
+    path.addArc(center: center, radius: inner, startAngle: end, endAngle: start, clockwise: true)
     path.closeSubpath()
     return path
 }
@@ -88,7 +88,8 @@ func drawIcon(size: Int) -> CGImage? {
     let center = CGPoint(x: 482 * unit, y: 520 * unit)
     let radius: CGFloat = 250 * unit
     let line: CGFloat = max(20 * unit, 1)
-    let body = wedge(center: center, radius: radius, from: .pi / 2, to: .pi * 2)
+    let hole: CGFloat = radius * 0.3
+    let body = sector(center: center, outer: radius, inner: hole, from: .pi / 2, to: .pi * 2)
     context.saveGState()
     context.translateBy(x: 18 * unit, y: -18 * unit)
     context.addPath(body)
@@ -104,10 +105,10 @@ func drawIcon(size: Int) -> CGImage? {
     context.setLineWidth(line)
     context.strokePath()
     let shift: CGFloat = 62 * unit
-    let slice = wedge(center: CGPoint(x: center.x + shift, y: center.y + shift), radius: radius,
-                      from: 0, to: .pi / 2)
+    let slice = sector(center: CGPoint(x: center.x + shift, y: center.y + shift), outer: radius, inner: hole,
+                       from: 0, to: .pi / 2)
     context.addPath(slice)
-    context.setFillColor(rgb(0xFFFFFF, 0.9))
+    context.setFillColor(rgb(0xFFFFFF))
     context.fillPath()
     context.addPath(slice)
     context.setStrokeColor(ink)

@@ -1,36 +1,40 @@
 import SwiftUI
 
-/// Clearance's mark: a disc with one quarter cleared out and pulled away,
-/// so it reads both as a disk and as the space you get back.
-/// Built from one circle cut into parts, like a split-circle specimen.
+/// Clearance's mark: a disc (think Y2K optical media) with one quarter
+/// cleared out and pulled away, so it reads both as a disk and as the space
+/// you get back. Built from one ring cut into parts, like a split-circle
+/// specimen.
 struct ClearMark: View {
     var body: some View {
         Canvas { context, size in
             let side = min(size.width, size.height)
-            let line = max(side * 0.07, 1)
+            let line = max(side * 0.065, 1)
             let radius = side * 0.40
+            let hole = radius * 0.3
             let center = CGPoint(x: size.width / 2 - side * 0.04, y: size.height / 2 + side * 0.04)
-            // Three quarters, filled aqua with an ink edge.
-            let body = Self.wedge(center: center, radius: radius, from: -0, to: 270)
+            let style = StrokeStyle(lineWidth: line, lineJoin: .round)
+            // Three quarters of the disc, filled aqua with an ink edge.
+            let body = Self.sector(center: center, outer: radius, inner: hole, from: 0, to: 270)
             context.fill(body, with: .color(Theme.aqua))
-            context.stroke(body, with: .color(Theme.ink), style: StrokeStyle(lineWidth: line, lineJoin: .round))
-            // The cleared quarter: an outline only, pulled up and right.
-            let shift = side * 0.09
-            let slice = Self.wedge(center: CGPoint(x: center.x + shift, y: center.y - shift),
-                                   radius: radius, from: 270, to: 360)
-            context.stroke(slice, with: .color(Theme.ink),
-                           style: StrokeStyle(lineWidth: line, lineJoin: .round, dash: [line * 1.6, line * 1.4]))
+            context.stroke(body, with: .color(Theme.ink), style: style)
+            // The cleared quarter: white with an ink edge, pulled up and right.
+            let shift = side * 0.08
+            let slice = Self.sector(center: CGPoint(x: center.x + shift, y: center.y - shift),
+                                    outer: radius, inner: hole, from: 270, to: 360)
+            context.fill(slice, with: .color(.white))
+            context.stroke(slice, with: .color(Theme.ink), style: style)
         }
         .accessibilityHidden(true)
     }
 
-    /// A pie wedge. Angles in degrees, 0 at three o'clock, growing clockwise
-    /// on screen.
-    static func wedge(center: CGPoint, radius: CGFloat, from start: Double, to end: Double) -> Path {
+    /// A ring sector. Angles in degrees, 0 at three o'clock, growing
+    /// clockwise on screen.
+    static func sector(center: CGPoint, outer: CGFloat, inner: CGFloat, from start: Double, to end: Double) -> Path {
         var path = Path()
-        path.move(to: center)
-        path.addArc(center: center, radius: radius, startAngle: .degrees(start), endAngle: .degrees(end),
+        path.addArc(center: center, radius: outer, startAngle: .degrees(start), endAngle: .degrees(end),
                     clockwise: false)
+        path.addArc(center: center, radius: inner, startAngle: .degrees(end), endAngle: .degrees(start),
+                    clockwise: true)
         path.closeSubpath()
         return path
     }
