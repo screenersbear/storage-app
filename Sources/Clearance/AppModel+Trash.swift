@@ -64,6 +64,9 @@ extension AppModel {
         guard let plan = pendingTrash else { return }
         pendingTrash = nil
         let outcome = FinderActions.moveToTrash(plan)
+        // For the brain: what was cleared out (AppModel+Brain.swift). Copies picked on the Duplicates tab are only counted.
+        let copies = Set(duplicates.flatMap(\.paths))
+        noteTrashed(outcome.moved, bytes: plan.totalAllocated, copies: !outcome.moved.isEmpty && outcome.moved.allSatisfy(copies.contains))
         removeFromTree(outcome.moved)
         removeFromDuplicates(outcome.moved)
         capacity = StartupDisk.capacity(for: scanRoot)

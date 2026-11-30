@@ -12,6 +12,10 @@ compiled and screenshotted on a GitHub macOS runner on every push (see
   saved scan (`TreeCache`), treemap maths, duplicates, growth history, capacity, Trash plans.
 - `Sources/Clearance`: the SwiftUI app. `AppModel*.swift` hold state and actions; one view
   per file. `ChangeTracker` reads the FSEvents log to refresh only changed folders.
+- For the brain: `StorageCore/BrainNotes.swift` writes what he clears out, the duplicate copies he removes and
+  the reports he exports as short lines for shakusky's mother (`connected/clearance/`, her
+  `docs/lesson-format.md`), only on a Mac where she is. `AppModel+Brain.swift` calls it; Settings has a
+  switch for each kind. Never a path or what's inside a folder.
 - `Sources/IconMaker`: draws the app icon; `Setup.command` turns it into an .icns.
 - `docs/DESIGN.md`: the look and why.
 

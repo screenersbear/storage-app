@@ -40,7 +40,7 @@ extension AppModel {
         panel.nameFieldStringValue = SpaceReport.fileName(for: report.madeAt) + "." + format.fileExtension
         panel.begin { [weak self] response in
             guard response == .OK, let url = panel.url else { return }
-            Task { @MainActor in self?.write(report, as: format, to: url) }
+            Task { @MainActor in if self?.write(report, as: format, to: url) == true { self?.noteExported(format) } }
         }
     }
 

@@ -12,6 +12,8 @@ struct SettingsView: View {
     @AppStorage(Prefs.duplicateMinimumMB) private var duplicateMinimumMB = 10
     @State private var openAtLogin = SMAppService.mainApp.status == .enabled
     @State private var note = ""
+    @State private var brainKinds = AppModel.brain.kinds
+    @State private var brainRecent = AppModel.brain.recent().map(BrainLines.words)
 
     var body: some View {
         Form {
@@ -42,6 +44,29 @@ struct SettingsView: View {
                     Text("10 MB").tag(10)
                     Text("50 MB").tag(50)
                     Text("100 MB").tag(100)
+                }
+            }
+            // For the brain, only on a Mac where shakusky's mother is: a switch for each kind and the newest notes.
+            if AppModel.brain.present {
+                Section("For the brain") {
+                    Text("Short notes on your choices here, for shakusky\u{2019}s mother to learn from. They stay on this Mac. A kind switched off writes nothing.")
+                        .font(Theme.caption(11))
+                        .foregroundStyle(Theme.quietText)
+                    ForEach(brainKinds, id: \.id) { kind in
+                        Toggle(kind.name, isOn: Binding(
+                            get: { kind.on },
+                            set: { on in
+                                AppModel.brain.flip(kind.id, on: on)
+                                brainKinds = AppModel.brain.kinds
+                                note = "\(kind.name) notes are \(on ? "on" : "off")."
+                            }))
+                        Text(kind.says)
+                            .font(Theme.caption(11))
+                            .foregroundStyle(Theme.quietText)
+                    }
+                    Text(brainRecent.isEmpty ? "Nothing written yet." : "Newest: " + brainRecent.joined(separator: " · "))
+                        .font(Theme.caption(11))
+                        .foregroundStyle(Theme.quietText)
                 }
             }
             if !note.isEmpty {
