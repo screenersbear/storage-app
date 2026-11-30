@@ -151,6 +151,7 @@ extension AppModel {
         isRefreshing = false
         phase = .ready
         version += 1
+        exportReportForScreenshotsOnce()
     }
 
     private func finishWithoutTree(_ message: String) {

@@ -24,6 +24,13 @@ struct ClearanceApp: App {
                 Button("Map") { model.tab = .map }.keyboardShortcut("1")
                 Button("Duplicates") { model.tab = .duplicates }.keyboardShortcut("2")
                 Button("Growing") { model.tab = .growing }.keyboardShortcut("3")
+                Button("Report") { model.tab = .report }.keyboardShortcut("4")
+            }
+            CommandGroup(after: .saveItem) {
+                Button("Export Report as PDF…") { model.exportReport(.pdf) }
+                    .keyboardShortcut("e")
+                Button("Export Report as CSV…") { model.exportReport(.csv) }
+                    .keyboardShortcut("e", modifiers: [.command, .shift])
             }
             CommandMenu("Scan") {
                 Button("Rescan") { model.startScan() }.keyboardShortcut("r")

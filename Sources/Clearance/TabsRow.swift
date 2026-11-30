@@ -1,7 +1,7 @@
 import StorageCore
 import SwiftUI
 
-/// Map, Duplicates, Growing, then where you are in the folder trail.
+/// Map, Duplicates, Growing, Report, then where you are in the folder trail.
 /// The picked tab grows and gets an aqua bar under it.
 struct TabsRow: View {
     @EnvironmentObject var model: AppModel
@@ -22,7 +22,7 @@ struct TabsRow: View {
 
     private func count(for tab: AppModel.Tab) -> Int? {
         switch tab {
-        case .map: return nil
+        case .map, .report: return nil
         case .duplicates: return model.duplicates.isEmpty ? nil : model.duplicates.count
         case .growing: return model.growthFlags.isEmpty ? nil : model.growthFlags.count
         }

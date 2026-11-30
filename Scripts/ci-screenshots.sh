@@ -45,5 +45,15 @@ screencapture -x build/screens/2-duplicates.png
 osascript -e 'tell application "System Events" to keystroke "3" using command down' || true
 sleep 3
 screencapture -x build/screens/3-growing.png
+osascript -e 'tell application "System Events" to keystroke "4" using command down' || true
+sleep 3
+screencapture -x build/screens/4-report.png
+# Once more, saving a sample report (PDF and CSV) beside the screenshots.
+pkill -x Clearance || true
+sleep 2
+open "$APP" --args -scanRoot "$SAMPLE" -exportReportTo "$PWD/build/screens"
+sleep 20
 ls -la build/screens
+test -s build/screens/clearance-report-sample.pdf
+test -s build/screens/clearance-report-sample.csv
 pkill -x Clearance || true

@@ -23,7 +23,7 @@ final class AppModel: ObservableObject {
     static let shared = AppModel()
 
     enum Tab: String, CaseIterable, Identifiable {
-        case map = "Map", duplicates = "Duplicates", growing = "Growing"
+        case map = "Map", duplicates = "Duplicates", growing = "Growing", report = "Report"
         var id: String { rawValue }
     }
 

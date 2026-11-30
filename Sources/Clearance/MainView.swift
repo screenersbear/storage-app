@@ -101,6 +101,12 @@ struct MainView: View {
                 .background(PanelBackground())
                 .clipShape(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
                 .padding([.horizontal, .bottom], Theme.gap)
+        case .report:
+            ReportView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(PanelBackground())
+                .clipShape(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+                .padding([.horizontal, .bottom], Theme.gap)
         case .growing:
             GrowthView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
