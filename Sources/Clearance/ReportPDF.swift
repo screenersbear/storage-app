@@ -132,7 +132,7 @@ private struct PrintSummary: View {
                 Text("SPACE REPORT  ·  \(report.madeAt.formatted(date: .abbreviated, time: .shortened).uppercased())")
                     .font(Theme.mono(7.5, weight: .semibold)).tracking(1.5).foregroundStyle(Paper.muted)
             }
-            Text("\(SizeFormat.string(report.scannedTotal)) scanned")
+            Text("\(SizeFormat.string(report.scannedTotal)) used")
                 .font(Theme.display(30))
                 .monospacedDigit()
                 .padding(.top, 18)

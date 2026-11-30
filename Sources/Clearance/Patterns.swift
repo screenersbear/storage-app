@@ -72,25 +72,53 @@ struct ConnectorAnchors: PreferenceKey {
 }
 
 /// The dashed curve from a picked tile's edge to its row's dot in the list.
+/// It draws itself along its path, once, each time a different tile is picked.
 struct Connector: View {
     let from: CGPoint
     let to: CGPoint
+    var key = ""
+    @State private var progress: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        Canvas { context, _ in
-            var path = Path()
-            path.move(to: from)
-            let pull = max(abs(to.x - from.x) * 0.45, 30)
-            path.addCurve(to: to, control1: CGPoint(x: from.x + pull, y: from.y),
-                          control2: CGPoint(x: to.x - pull, y: to.y))
-            context.stroke(path, with: .color(Theme.phosphor),
-                           style: StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [5, 5]))
+        ZStack(alignment: .topLeading) {
+            ConnectorCurve(from: from, to: to)
+                .trim(from: 0, to: progress)
+                .stroke(Theme.phosphor, style: StrokeStyle(lineWidth: 1.4, lineCap: .round, dash: [5, 5]))
             // A node dot where it leaves the tile.
-            context.fill(Path(ellipseIn: CGRect(x: from.x - 3.5, y: from.y - 3.5, width: 7, height: 7)),
-                         with: .color(Theme.phosphor))
+            Circle()
+                .fill(Theme.phosphor)
+                .frame(width: 7, height: 7)
+                .position(from)
         }
         .glow(strength: 0.6)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+        .onAppear(perform: drawIn)
+        .onChange(of: key) { _ in drawIn() }
+    }
+
+    private func drawIn() {
+        guard !reduceMotion else { progress = 1; return }
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { progress = 0 }
+        DispatchQueue.main.async {
+            withAnimation(.easeOut(duration: 0.55)) { progress = 1 }
+        }
+    }
+}
+
+struct ConnectorCurve: Shape {
+    var from: CGPoint
+    var to: CGPoint
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: from)
+        let pull = max(abs(to.x - from.x) * 0.45, 30)
+        path.addCurve(to: to, control1: CGPoint(x: from.x + pull, y: from.y),
+                      control2: CGPoint(x: to.x - pull, y: to.y))
+        return path
     }
 }

@@ -154,9 +154,6 @@ public struct SpaceReport {
 
     /// A file name like "Clearance report 2026-11-30".
     public static func fileName(for date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd"
-        return "Clearance report " + formatter.string(from: date)
+        "Clearance report " + day(date)
     }
 }

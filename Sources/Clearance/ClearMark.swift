@@ -76,24 +76,36 @@ struct WarpedGrid: View {
     var columns = 26
     var rows = 9
     var lift: CGFloat = 0.55
+    /// Seconds; the wave drifts slowly as this grows. Zero is the still wave.
+    var time: Double = 0
 
     var body: some View {
         Canvas { context, size in
-            context.stroke(Self.path(in: CGRect(origin: .zero, size: size), columns: columns, rows: rows, lift: lift),
+            context.stroke(Self.path(in: CGRect(origin: .zero, size: size), columns: columns, rows: rows,
+                                     lift: lift, time: time),
                            with: .color(color), lineWidth: 1)
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 
-    static func path(in rect: CGRect, columns: Int, rows: Int, lift: CGFloat) -> Path {
+    static func path(in rect: CGRect, columns: Int, rows: Int, lift: CGFloat, time: Double = 0) -> Path {
+        // Three slow motions with periods of 14 s, 9 s and about 10 s, so the
+        // swell never visibly repeats: the crest sways, breathes, and a low
+        // ripple rolls toward you.
+        let t = CGFloat(time)
+        let sway = 0.035 * sin(t * .pi * 2 / 14)
+        let breathe = 1 + 0.12 * sin(t * .pi * 2 / 9)
+        let ripplePhase = t * 0.6
+        let rippleSize: CGFloat = time == 0 ? 0 : 0.03
         func point(_ u: CGFloat, _ v: CGFloat) -> CGPoint {
             // u runs across (0...1), v runs from far (0) to near (1).
             let perspective = 0.35 + 0.65 * v
             let x = rect.minX + rect.width / 2 + (u - 0.5) * rect.width * perspective * 1.15
             var y = rect.minY + rect.height * (0.25 + 0.75 * pow(v, 1.6))
-            let crest = (u - 0.78) / 0.16
-            y -= exp(-crest * crest) * (0.6 + 0.4 * v) * rect.height * lift
+            let crest = (u - 0.78 - sway) / 0.16
+            y -= exp(-crest * crest) * (0.6 + 0.4 * v) * rect.height * lift * breathe
+            y += sin(u * .pi * 2.4 + v * 2 - ripplePhase) * rect.height * rippleSize * (0.3 + 0.7 * v)
             return CGPoint(x: x, y: y)
         }
         var path = Path()
@@ -127,6 +139,23 @@ struct EchoRings: View {
                 path.addEllipse(in: CGRect(x: o.x - rr, y: o.y - rr, width: rr * 2, height: rr * 2))
             }
             context.stroke(path, with: .color(color), lineWidth: 1)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// The header's wire wave, moving slowly. It holds still with Reduce Motion
+/// on, and pauses while Clearance isn't the app in front, so it costs nothing
+/// in the background.
+struct LiveWave: View {
+    var color = Theme.faint
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.controlActiveState) private var activeState
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: reduceMotion || activeState == .inactive)) { timeline in
+            WarpedGrid(color: color, time: reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate)
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)

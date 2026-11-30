@@ -87,6 +87,33 @@ final class SpaceReportTests: XCTestCase {
         XCTAssertEqual(SpaceReport.csvField("-5"), "-5")
     }
 
+    func testCopyTextListsOneSectionWithSizesAndPaths() {
+        let report = SpaceReport.make(root: tree(), scannedAt: nil, capacity: nil)
+        let lines = report.copyText(for: .biggestFiles).components(separatedBy: "\n")
+        XCTAssertTrue(lines[0].hasPrefix("Biggest files in /root (Clearance, 20"))
+        XCTAssertEqual(lines[1], "")
+        XCTAssertEqual(Array(lines[2...5]), ["1. reel.mov, 500 bytes", "   /root/Users/sam/Movies/reel.mov",
+                                            "2. a.zip, 150 bytes", "   /root/Users/sam/Photos/a.zip"])
+        // Header, blank, two lines for each of 7 files, and the final newline.
+        XCTAssertEqual(lines.count, 2 + 14 + 1)
+        XCTAssertFalse(report.copyText(for: .biggestFiles).contains("Library\n"))
+        XCTAssertTrue(report.copyText(for: .topLevel).contains("3. Smaller files, 5 bytes\n"))
+    }
+
+    func testCopyTextForDuplicatesGrowthAndEmptySections() {
+        let set = DuplicateSet(key: "d", fileSize: 50, allocatedEach: 50, paths: ["/a/one.zip", "/b/one.zip", "/c/one.zip"])
+        let flag = GrowthFlag(path: "/x/Cache", oldSize: 1_000_000_000, newSize: 3_000_000_000,
+                              since: Date(timeIntervalSince1970: 1_796_000_000))
+        let report = SpaceReport.make(root: tree(), scannedAt: nil, capacity: nil, duplicates: [set], growth: [flag])
+        let dupes = report.copyText(for: .duplicates)
+        XCTAssertTrue(dupes.contains("): 100 bytes in extra copies\n\n1. one.zip, 3 copies of 50 bytes each, 100 bytes extra\n   /a/one.zip\n   /b/one.zip\n   /c/one.zip\n"))
+        XCTAssertTrue(report.copyText(for: .growth).contains("1. Cache, +2 GB since 20"))
+        XCTAssertTrue(report.copyText(for: .growth).hasSuffix("(now 3 GB)\n   /x/Cache\n"))
+        let empty = SpaceReport.make(root: tree(), scannedAt: nil, capacity: nil)
+        XCTAssertTrue(empty.copyText(for: .duplicates).hasSuffix("\n\nNone found.\n"))
+        XCTAssertTrue(empty.copyText(for: .growth).hasSuffix("\n\nNone found.\n"))
+    }
+
     func testFileNameUsesTheDate() {
         let date = Date(timeIntervalSince1970: 1_796_000_000)
         XCTAssertTrue(SpaceReport.fileName(for: date).hasPrefix("Clearance report 20"))

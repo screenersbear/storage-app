@@ -29,6 +29,21 @@ pick.").
   duplicate and growth highlights. Export PDF saves a print version of the look (dark
   green ink on pale paper, Letter pages); Export CSV saves the raw list for a spreadsheet.
   Both go through the standard save panel (File > Export Report, cmd-E / cmd-shift-E).
+  Each section has a Copy button that puts just that section on the clipboard as plain
+  text: a header, then each item's name and size with its full path under it.
+
+## Motion
+
+Calm and small, never in the way of reading:
+
+- The wire wave behind the header drifts slowly (three gentle motions of 9 to 14 seconds,
+  so it never visibly loops). It pauses when Clearance isn't the app in front.
+- The free-space ring sweeps round to its figure on launch and when free space changes.
+- Picking a tile sends one soft ring of light off its edge, and the dashed line to its
+  row draws itself along its path. Both play once per pick.
+- While scanning, a pale band slides slowly along the progress bar.
+
+With Reduce Motion on (System Settings > Accessibility > Display) all of it holds still.
 
 ## The frame
 

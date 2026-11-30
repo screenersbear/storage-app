@@ -55,6 +55,10 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 - [ ] Export PDF opens the save panel; the PDF opens in Preview, reads well and prints
       cleanly in black and white.
 - [ ] Export CSV opens in Numbers or Excel with one row per item and sizes in bytes.
+- [ ] Copy on a section (for example Biggest files) and paste into Notes: only that
+      section, each line a name and size with its full path under it.
+- [ ] The header wave drifts slowly and stops when another app is in front; with Reduce
+      Motion on, nothing moves. Activity Monitor shows little CPU while it drifts.
 
 ## 4. Safety
 

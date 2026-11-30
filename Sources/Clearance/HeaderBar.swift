@@ -68,19 +68,28 @@ struct CapacityGauge: View {
             if let status, status.level != .fine {
                 Pill(text: status.level == .critical ? "Almost full" : "Low space", filled: true)
             }
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(status.map { "\(SizeFormat.string($0.free)) free" } ?? "Checking space")
-                    .font(Theme.caption(14, weight: .demiBold))
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.text)
+            VStack(alignment: .trailing, spacing: 1) {
                 if let status {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(SizeFormat.string(status.free))
+                            .font(Theme.display(26, weight: .bold))
+                            .monospacedDigit()
+                            .foregroundStyle(Theme.pale)
+                        Text("free")
+                            .font(Theme.caption(15, weight: .demiBold))
+                            .foregroundStyle(Theme.text)
+                    }
                     Text("of \(SizeFormat.string(status.total))")
                         .font(Theme.mono(11))
                         .foregroundStyle(Theme.muted)
+                } else {
+                    Text("Checking space")
+                        .font(Theme.caption(14, weight: .demiBold))
+                        .foregroundStyle(Theme.text)
                 }
             }
             RingGauge(usedFraction: status?.usedFraction ?? 0)
-                .frame(width: 52, height: 52)
+                .frame(width: 58, height: 58)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(status?.summary ?? "Checking space")
@@ -91,12 +100,16 @@ struct CapacityGauge: View {
 /// middle, like the round badge on a HUD.
 struct RingGauge: View {
     let usedFraction: Double
+    /// What the arc shows now; it sweeps to the real figure on launch and
+    /// whenever free space changes.
+    @State private var shown: Double = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
             Circle().stroke(Theme.faint, lineWidth: 4)
             Circle()
-                .trim(from: 0, to: max(min(usedFraction, 1), 0.01))
+                .trim(from: 0, to: max(min(shown, 1), 0.01))
                 .stroke(Theme.phosphor, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .glow()
@@ -105,5 +118,12 @@ struct RingGauge: View {
             Circle().fill(Theme.phosphor).frame(width: 5, height: 5).glow()
         }
         .padding(2)
+        .onAppear { sweep(to: usedFraction, duration: 1.4) }
+        .onChange(of: usedFraction) { sweep(to: $0, duration: 0.8) }
+    }
+
+    private func sweep(to value: Double, duration: Double) {
+        if reduceMotion { shown = value; return }
+        withAnimation(.easeOut(duration: duration)) { shown = value }
     }
 }

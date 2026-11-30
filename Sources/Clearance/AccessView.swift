@@ -99,11 +99,36 @@ struct ScanBar: View {
                 Capsule()
                     .fill(Theme.phosphor)
                     .frame(width: geo.size.width * min(max(fraction, 0.03), 1))
+                    .overlay(ScanShimmer().clipShape(Capsule()))
                     .glow()
                 Capsule().strokeBorder(Theme.dim, lineWidth: 1)
             }
         }
         .frame(height: 10)
         .animation(.easeOut(duration: 0.3), value: fraction)
+    }
+}
+
+/// A pale band that slides slowly along the scan bar while it reads, so a
+/// long scan never looks frozen. Still with Reduce Motion on.
+struct ScanShimmer: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        if reduceMotion {
+            Color.clear
+        } else {
+            TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
+                GeometryReader { geo in
+                    let cycle = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 2.6) / 2.6
+                    let band = max(geo.size.width * 0.35, 40)
+                    LinearGradient(colors: [.clear, Color.white.opacity(0.45), .clear],
+                                   startPoint: .leading, endPoint: .trailing)
+                        .frame(width: band)
+                        .offset(x: -band + (geo.size.width + band) * cycle)
+                }
+            }
+            .allowsHitTesting(false)
+        }
     }
 }

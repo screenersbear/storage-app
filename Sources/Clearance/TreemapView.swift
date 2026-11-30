@@ -45,6 +45,11 @@ struct TreemapView: View {
             .accessibilityLabel("Map of \(model.current?.name ?? "folder")")
             .overlay(alignment: .topLeading) {
                 if let rect = Self.selectedRect(in: tiles, selected: model.selected) {
+                    let card = cardShape(for: rect)
+                    PickBloom(radius: card.radius, key: model.selected?.path ?? "")
+                        .frame(width: card.rect.width, height: card.rect.height)
+                        .padding(.leading, card.rect.minX)
+                        .padding(.top, card.rect.minY)
                     Color.clear
                         .frame(width: rect.width, height: rect.height)
                         .anchorPreference(key: ConnectorAnchors.self, value: .bounds) { ["tile": $0] }
@@ -237,6 +242,37 @@ struct TileMenu: View {
             Divider()
             Button("Move to Trash…") { model.askToTrash(node) }
                 .disabled(node.kind == .smallFiles || model.protection.isProtected(node.path))
+        }
+    }
+}
+
+/// A soft ring of light that swells off a tile once when it's picked, then
+/// fades. Nothing repeats, and Reduce Motion turns it off.
+struct PickBloom: View {
+    let radius: CGFloat
+    let key: String
+    @State private var bloom: CGFloat = 1
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: radius, style: .continuous)
+            .strokeBorder(Theme.phosphor, lineWidth: 2)
+            .glow(strength: 1.2)
+            .scaleEffect(1 + 0.05 * bloom)
+            .opacity(Double(1 - bloom) * 0.9)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .onAppear(perform: play)
+            .onChange(of: key) { _ in play() }
+    }
+
+    private func play() {
+        guard !reduceMotion else { bloom = 1; return }
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { bloom = 0 }
+        DispatchQueue.main.async {
+            withAnimation(.easeOut(duration: 0.8)) { bloom = 1 }
         }
     }
 }

@@ -18,6 +18,14 @@ extension AppModel {
                                 unreadable: unreadable)
     }
 
+    /// Puts one section of the report on the clipboard as plain text.
+    func copyReportSection(_ section: SpaceReport.Section, from report: SpaceReport) {
+        let board = NSPasteboard.general
+        board.clearContents()
+        board.setString(report.copyText(for: section), forType: .string)
+        flash("Copied \(section.rawValue.lowercased()) to the clipboard")
+    }
+
     /// Asks where to save, with the standard save panel, then writes the file.
     func exportReport(_ format: ReportFormat) {
         guard let report = makeReport() else {
@@ -65,6 +73,9 @@ extension AppModel {
             let base = URL(fileURLWithPath: folder).appendingPathComponent("clearance-report-sample")
             self.write(report, as: .pdf, to: base.appendingPathExtension("pdf"))
             self.write(report, as: .csv, to: base.appendingPathExtension("csv"))
+            try? report.copyText(for: .biggestFiles)
+                .write(to: URL(fileURLWithPath: folder).appendingPathComponent("clearance-copy-biggest-files.txt"),
+                       atomically: true, encoding: .utf8)
         }
     }
 

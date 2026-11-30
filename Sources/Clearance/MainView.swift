@@ -29,7 +29,7 @@ struct MainView: View {
             GeometryReader { geo in
                 ZStack(alignment: .topLeading) {
                     Theme.ground
-                    WarpedGrid(color: Theme.faint)
+                    LiveWave(color: Theme.faint)
                         .frame(width: geo.size.width * 0.66, height: 150)
                         .offset(x: geo.size.width * 0.36, y: 4)
                 }
@@ -88,7 +88,8 @@ struct MainView: View {
                                     ? min(max(target, tileRect.minY + 56), tileRect.maxY - 14)
                                     : tileRect.midY
                                 Connector(from: CGPoint(x: tileRect.maxX - 2, y: startY),
-                                          to: CGPoint(x: rowRect.minX + 9, y: target))
+                                          to: CGPoint(x: rowRect.minX + 9, y: target),
+                                          key: model.selected?.path ?? "")
                             }
                         }
                     }

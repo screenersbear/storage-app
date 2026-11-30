@@ -21,14 +21,14 @@ struct ReportView: View {
                     ScrollView {
                         HStack(alignment: .top, spacing: Theme.gap + 8) {
                             VStack(alignment: .leading, spacing: 22) {
-                                ReportList(title: "Top level", note: "Inside \(report.scanRoot)",
-                                           entries: report.topLevel)
-                                ReportList(title: "Biggest folders", note: "At any depth",
-                                           entries: report.biggestFolders)
+                                ReportList(section: .topLevel, note: "Inside \(report.scanRoot)",
+                                           entries: report.topLevel, report: report)
+                                ReportList(section: .biggestFolders, note: "At any depth",
+                                           entries: report.biggestFolders, report: report)
                             }
                             VStack(alignment: .leading, spacing: 22) {
-                                ReportList(title: "Biggest files", note: "Single files anywhere",
-                                           entries: report.biggestFiles)
+                                ReportList(section: .biggestFiles, note: "Single files anywhere",
+                                           entries: report.biggestFiles, report: report)
                                 ReportHighlights(report: report)
                             }
                         }
@@ -58,7 +58,7 @@ private struct ReportSummary: View {
         HStack(alignment: .center, spacing: 28) {
             VStack(alignment: .leading, spacing: 4) {
                 Theme.label("Space report")
-                Text("\(SizeFormat.string(report.scannedTotal)) scanned")
+                Text("\(SizeFormat.string(report.scannedTotal)) used")
                     .font(Theme.display(28))
                     .monospacedDigit()
                     .foregroundStyle(Theme.pale)
@@ -115,19 +115,22 @@ private struct ReportSummary: View {
 
 /// A titled list of the biggest things, ranked.
 private struct ReportList: View {
-    let title: String
+    let section: SpaceReport.Section
     let note: String
     let entries: [SpaceReport.Entry]
+    let report: SpaceReport
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .center, spacing: 10) {
-                Pill(text: title)
+                Pill(text: section.rawValue)
                 Text(note)
                     .font(Theme.mono(10))
                     .foregroundStyle(Theme.muted)
                     .lineLimit(1)
                     .truncationMode(.middle)
+                Spacer(minLength: 6)
+                CopyButton(report: report, section: section)
             }
             .padding(.bottom, 8)
             if entries.isEmpty {
@@ -199,7 +202,7 @@ private struct ReportHighlights: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            header("Duplicates", report.duplicates.isEmpty ? "None found yet"
+            header(.duplicates, report.duplicates.isEmpty ? "None found yet"
                    : "\(SizeFormat.string(report.duplicateWaste)) in extra copies", tab: .duplicates)
             ForEach(report.duplicates.prefix(4)) { set in
                 line(name: ((set.paths.first ?? "") as NSString).lastPathComponent,
@@ -207,7 +210,7 @@ private struct ReportHighlights: View {
                      value: "+" + SizeFormat.string(set.wasted))
                 Rule()
             }
-            header("Growing fast", report.growth.isEmpty ? "Nothing ballooning this week"
+            header(.growth, report.growth.isEmpty ? "Nothing ballooning this week"
                    : "Up a gigabyte or more this week", tab: .growing)
                 .padding(.top, 18)
             ForEach(report.growth.prefix(4)) { flag in
@@ -219,14 +222,16 @@ private struct ReportHighlights: View {
         }
     }
 
-    private func header(_ title: String, _ note: String, tab: AppModel.Tab) -> some View {
+    private func header(_ section: SpaceReport.Section, _ note: String, tab: AppModel.Tab) -> some View {
         HStack(spacing: 10) {
-            Pill(text: title)
+            Pill(text: section.rawValue)
             Text(note)
                 .font(Theme.mono(10))
                 .foregroundStyle(Theme.muted)
-            Spacer()
+                .lineLimit(1)
+            Spacer(minLength: 6)
             WordButton(title: "Open \(tab.rawValue)") { model.tab = tab }
+            CopyButton(report: report, section: section)
         }
         .padding(.bottom, 4)
     }
@@ -244,5 +249,49 @@ private struct ReportHighlights: View {
                 .foregroundStyle(Theme.pale)
         }
         .padding(.vertical, 8)
+    }
+}
+
+/// Copies one section (names, sizes and full paths) to the clipboard, and
+/// says "Copied" for a moment so the click shows.
+private struct CopyButton: View {
+    @EnvironmentObject var model: AppModel
+    let report: SpaceReport
+    let section: SpaceReport.Section
+    @State private var copied = false
+
+    var body: some View {
+        Button {
+            model.copyReportSection(section, from: report)
+            copied = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { copied = false }
+        } label: {
+            HStack(spacing: 5) {
+                Image(systemName: copied ? "checkmark" : "doc.on.clipboard")
+                    .font(.system(size: 10, weight: .semibold))
+                Text(copied ? "COPIED" : "COPY")
+                    .font(Theme.mono(9, weight: .semibold))
+                    .tracking(1.4)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .contentShape(Capsule())
+        }
+        .buttonStyle(CopyStyle(isDone: copied))
+        .help("Copy \(section.rawValue.lowercased()) with their locations")
+        .accessibilityLabel("Copy \(section.rawValue)")
+    }
+}
+
+private struct CopyStyle: ButtonStyle {
+    let isDone: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        let lit = configuration.isPressed || isDone
+        return configuration.label
+            .foregroundStyle(lit ? Theme.onPhosphor : Theme.phosphor)
+            .background(Capsule().fill(lit ? Theme.phosphor : Color.clear))
+            .overlay(Capsule().strokeBorder(Theme.dim, lineWidth: 1))
+            .animation(.easeOut(duration: 0.15), value: lit)
     }
 }
