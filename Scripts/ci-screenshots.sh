@@ -32,6 +32,9 @@ defaults write app.clearance.storage menuBarOn -bool false
 open "$APP" --args -scanRoot "$SAMPLE"
 sleep 20
 screencapture -x build/screens/1-map.png
+# A second frame, to check the header wave moves.
+sleep 2
+screencapture -x build/screens/1-map-later.png
 # Again with a folder picked, to show the lit tile and the connector to its row.
 pkill -x Clearance || true
 sleep 2
