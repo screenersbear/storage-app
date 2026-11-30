@@ -1,0 +1,26 @@
+﻿Section,Name,Path,Bytes on disk,Size,Share of scan (%),Items
+Scanned,/Users/runner/ClearanceSample,/Users/runner/ClearanceSample,838074368,838 MB,100.0,57
+Free space,Disk,,47163783424,47.2 GB,,
+Top level,Archive,/Users/runner/ClearanceSample/Archive,320004096,320 MB,38.2,3
+Top level,Photos,/Users/runner/ClearanceSample/Photos,270004224,270 MB,32.2,4
+Top level,Downloads,/Users/runner/ClearanceSample/Downloads,188030976,188 MB,22.4,41
+Top level,Music,/Users/runner/ClearanceSample/Music,60002304,60 MB,7.2,1
+Top level,Video,/Users/runner/ClearanceSample/Video,32768,33 KB,0.0,3
+Biggest folder,Archive,/Users/runner/ClearanceSample/Archive,320004096,320 MB,38.2,3
+Biggest folder,Downloads,/Users/runner/ClearanceSample/Downloads,188030976,188 MB,22.4,41
+Biggest folder,2025 Shoots,/Users/runner/ClearanceSample/Photos/2025 Shoots,180002816,180 MB,21.5,1
+Biggest folder,Old Sessions,/Users/runner/ClearanceSample/Archive/Old Sessions,140001280,140 MB,16.7,1
+Biggest folder,Selects,/Users/runner/ClearanceSample/Photos/Selects,90001408,90 MB,10.7,1
+Biggest folder,Music,/Users/runner/ClearanceSample/Music,60002304,60 MB,7.2,1
+Biggest folder,Exports,/Users/runner/ClearanceSample/Video/Exports,32768,33 KB,0.0,2
+Biggest file,Portrait set copy.zip,/Users/runner/ClearanceSample/Archive/Portrait set copy.zip,180002816,180 MB,21.5,
+Biggest file,Portrait set.zip,/Users/runner/ClearanceSample/Downloads/Portrait set.zip,180002816,180 MB,21.5,
+Biggest file,Portrait set.zip,/Users/runner/ClearanceSample/Photos/2025 Shoots/Portrait set.zip,180002816,180 MB,21.5,
+Biggest file,Session 14.zip,/Users/runner/ClearanceSample/Archive/Old Sessions/Session 14.zip,140001280,140 MB,16.7,
+Biggest file,Selects.zip,/Users/runner/ClearanceSample/Photos/Selects/Selects.zip,90001408,90 MB,10.7,
+Biggest file,Live set.wav,/Users/runner/ClearanceSample/Music/Live set.wav,60002304,60 MB,7.2,
+Biggest file,Reel final.mov,/Users/runner/ClearanceSample/Video/Exports/Reel final.mov,16384,16 KB,0.0,
+Biggest file,Reel v2.mov,/Users/runner/ClearanceSample/Video/Exports/Reel v2.mov,16384,16 KB,0.0,
+Duplicate copy,Portrait set.zip,/Users/runner/ClearanceSample/Downloads/Portrait set.zip,180002816,180 MB,,first
+Duplicate copy,Portrait set.zip,/Users/runner/ClearanceSample/Photos/2025 Shoots/Portrait set.zip,180002816,180 MB,,extra
+Duplicate copy,Portrait set copy.zip,/Users/runner/ClearanceSample/Archive/Portrait set copy.zip,180002816,180 MB,,extra
