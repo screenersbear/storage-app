@@ -62,17 +62,23 @@ private struct ReportSummary: View {
                     .font(Theme.display(28))
                     .monospacedDigit()
                     .foregroundStyle(Theme.pale)
-                Text(subline)
-                    .font(Theme.mono(11))
-                    .foregroundStyle(Theme.quietText)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
+                HStack(spacing: 0) {
+                    Text(report.scanRoot)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Text(subline)
+                        .lineLimit(1)
+                        .fixedSize()
+                }
+                .font(Theme.mono(11))
+                .foregroundStyle(Theme.quietText)
             }
             Spacer(minLength: 0)
             readout("Free", report.capacity.map { SizeFormat.string($0.free) } ?? "–",
                     report.capacity.map { "of \(SizeFormat.string($0.total))" } ?? "")
             readout("Extra copies", report.duplicates.isEmpty ? "–" : SizeFormat.string(report.duplicateWaste),
-                    report.duplicates.isEmpty ? "not found yet" : "\(report.duplicates.count) sets")
+                    report.duplicates.isEmpty ? "not found yet"
+                        : report.duplicates.count == 1 ? "1 set" : "\(report.duplicates.count) sets")
             readout("Growing", report.growth.isEmpty ? "0" : "\(report.growth.count)",
                     report.growth.isEmpty ? "nothing fast" : "folders this week")
             HStack(spacing: 0) {
@@ -85,11 +91,11 @@ private struct ReportSummary: View {
     }
 
     private var subline: String {
-        var parts = [report.scanRoot, SizeFormat.items(report.itemCount)]
+        var text = "  ·  " + SizeFormat.items(report.itemCount)
         if let date = report.scannedAt {
-            parts.append("scanned \(date.formatted(.relative(presentation: .named)))")
+            text += "  ·  scanned \(date.formatted(.relative(presentation: .named)))"
         }
-        return parts.joined(separator: "  ·  ")
+        return text
     }
 
     private func readout(_ title: String, _ value: String, _ note: String) -> some View {

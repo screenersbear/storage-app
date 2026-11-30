@@ -145,7 +145,7 @@ private struct PrintSummary: View {
                 readout("Free space", report.capacity.map { SizeFormat.string($0.free) } ?? "Unknown",
                         report.capacity.map { "of \(SizeFormat.string($0.total)) on this disk" } ?? "")
                 readout("Extra copies", report.duplicates.isEmpty ? "None found" : SizeFormat.string(report.duplicateWaste),
-                        report.duplicates.isEmpty ? "duplicates not checked or none" : "in \(report.duplicates.count) duplicate sets")
+                        report.duplicates.isEmpty ? "none found yet" : report.duplicates.count == 1 ? "in 1 duplicate set" : "in \(report.duplicates.count) duplicate sets")
                 readout("Growing fast", "\(report.growth.count)", report.growth.count == 1 ? "folder this week" : "folders this week")
             }
             .padding(.top, 16)
@@ -210,9 +210,7 @@ private struct PrintLine: View {
             row(rank: String(format: "%02d", rank), name: entry.name, path: entry.path,
                 value: SizeFormat.string(entry.bytes), share: entry.share)
         case .duplicate(let set):
-            row(rank: "×\(set.paths.count)", name: ((set.paths.first ?? "") as NSString).lastPathComponent,
-                path: "\(SizeFormat.string(set.allocatedEach)) each  ·  " + set.paths.joined(separator: "  ·  "),
-                value: "+" + SizeFormat.string(set.wasted), share: nil)
+            duplicate(set)
         case .growth(let flag):
             row(rank: "↑", name: (flag.path as NSString).lastPathComponent,
                 path: "\(flag.path)  ·  since \(flag.since.formatted(date: .abbreviated, time: .omitted)), now \(SizeFormat.string(flag.newSize))",
@@ -220,6 +218,30 @@ private struct PrintLine: View {
         case .nothing(let text):
             Text(text).font(Theme.caption(8.5)).italic().foregroundStyle(Paper.muted)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        }
+    }
+
+    private func duplicate(_ set: DuplicateSet) -> some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .top, spacing: 8) {
+                Text("×\(set.paths.count)").font(Theme.mono(7.5, weight: .semibold)).foregroundStyle(Paper.muted)
+                    .frame(width: 18, alignment: .leading)
+                VStack(alignment: .leading, spacing: 1.5) {
+                    Text("\(((set.paths.first ?? "") as NSString).lastPathComponent)  ·  \(SizeFormat.string(set.allocatedEach)) each")
+                        .font(Theme.caption(9.5, weight: .demiBold)).lineLimit(1)
+                    ForEach(Array(set.paths.prefix(4).enumerated()), id: \.offset) { index, path in
+                        Text(index == 3 && set.paths.count > 4 ? "and \(set.paths.count - 3) more copies" : path)
+                            .font(Theme.mono(6.5)).foregroundStyle(Paper.muted)
+                            .lineLimit(1).truncationMode(.middle)
+                    }
+                }
+                Spacer(minLength: 8)
+                Text("+" + SizeFormat.string(set.wasted)).font(Theme.mono(9, weight: .semibold)).monospacedDigit()
+                    .frame(width: 64, alignment: .trailing)
+            }
+            .padding(.top, 5)
+            .frame(maxHeight: .infinity, alignment: .top)
+            Rectangle().fill(Paper.rule).frame(height: 0.6)
         }
     }
 

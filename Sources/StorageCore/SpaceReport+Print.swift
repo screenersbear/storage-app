@@ -14,7 +14,8 @@ extension SpaceReport {
             switch self {
             case .section: return 40
             case .entry, .growth: return 27
-            case .duplicate: return 29
+            // A line for the file, then one small line per copy (up to four).
+            case .duplicate(let set): return 22 + 9 * Double(min(set.paths.count, 4))
             case .nothing: return 24
             }
         }
