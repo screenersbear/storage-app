@@ -35,6 +35,8 @@ screencapture -x build/screens/1-map.png
 # A second frame, to check the header wave moves.
 sleep 2
 screencapture -x build/screens/1-map-later.png
+defaults read com.apple.universalaccess reduceMotion || echo "reduceMotion not set"
+log show --last 2m --predicate 'process == "Clearance"' 2>/dev/null | grep "Clearance motion" || echo "no motion log"
 # Again with a folder picked, to show the lit tile and the connector to its row.
 pkill -x Clearance || true
 sleep 2

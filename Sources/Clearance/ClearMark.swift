@@ -159,5 +159,7 @@ struct LiveWave: View {
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+        .onAppear { NSLog("Clearance motion: reduce=\(reduceMotion) active=\(String(describing: activeState))") }
+        .onChange(of: activeState) { NSLog("Clearance motion: active=\(String(describing: $0))") }
     }
 }
