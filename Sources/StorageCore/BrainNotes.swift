@@ -98,9 +98,11 @@ public enum BrainLines {
     }
 }
 
-/// Writes the lines and keeps his switches, in her connected folder.
-public final class BrainNotes {
+/// Writes the lines and keeps his switches, in her connected folder. Safe to
+/// use from the background writer and Settings at once: one lock guards it.
+public final class BrainNotes: @unchecked Sendable {
     public static let recentCount = 6
+    private let lock = NSRecursiveLock()
     private let connected: URL
     private var folder: URL { connected.appendingPathComponent(BrainLines.appID) }
     private var off: Set<String>?
@@ -143,6 +145,7 @@ public final class BrainNotes {
 
     /// Every kind with his switch.
     public var kinds: [BrainKind] {
+        lock.lock(); defer { lock.unlock() }
         let off = offKinds()
         return BrainLines.kinds.map { BrainKind(id: $0.id, name: $0.name, says: $0.says, on: !off.contains($0.id)) }
     }
@@ -151,6 +154,7 @@ public final class BrainNotes {
     @discardableResult
     public func record(_ rows: [[String: Any]]) -> Bool {
         guard present else { return true }
+        lock.lock(); defer { lock.unlock() }
         do {
             let off = offKinds()
             for row in rows {
@@ -175,6 +179,7 @@ public final class BrainNotes {
     /// Turns one kind on or off.
     public func flip(_ kind: String, on: Bool) {
         guard present, BrainLines.kinds.contains(where: { $0.id == kind }) else { return }
+        lock.lock(); defer { lock.unlock() }
         var next = offKinds()
         if on { next.remove(kind) } else { next.insert(kind) }
         if (try? writeApp(next)) != nil { off = next }
@@ -182,6 +187,7 @@ public final class BrainNotes {
 
     /// The newest lines, newest first.
     public func recent(_ howMany: Int = BrainNotes.recentCount) -> [[String: Any]] {
+        lock.lock(); defer { lock.unlock() }
         guard present, let text = try? String(contentsOf: file("actions.jsonl"), encoding: .utf8) else { return [] }
         var rows: [[String: Any]] = []
         for one in text.split(separator: "\n").reversed() {

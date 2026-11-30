@@ -29,8 +29,9 @@ import StorageCore
         switcher.kept = suite
         let model = AppModel.shared
         let screen = window.screen?.visibleFrame ?? CGRect(x: 0, y: 0, width: 1440, height: 875)
-        let size = CGSize(width: min(WindowRules.normalSize.width, screen.width - 40),
-                          height: min(WindowRules.normalSize.height, screen.height - 40))
+        // Fits the screen, but never below the smallest normal window (GitHub's screen is short).
+        let size = CGSize(width: max(WindowRules.smallest.width, min(WindowRules.normalSize.width, screen.width - 40)),
+                          height: max(WindowRules.smallest.height, min(WindowRules.normalSize.height, screen.height - 40)))
         let normal = CGRect(origin: CGPoint(x: screen.minX + 20, y: screen.minY + 20), size: size)
 
         for frame in [CGRect(origin: normal.origin, size: WindowRules.smallest), normal] {      // (a)

@@ -14,7 +14,8 @@ extension AppModel {
 
     private func tellBrain(_ rows: [[String: Any]]) {
         guard !Self.quietRun, !rows.isEmpty else { return }
-        DispatchQueue.global(qos: .utility).async { Self.brain.record(rows) }
+        let brain = Self.brain
+        DispatchQueue.global(qos: .utility).async { brain.record(rows) }
     }
 
     /// Things just moved to the Trash. `copies`: they were picked on the Duplicates tab.
