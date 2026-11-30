@@ -29,6 +29,8 @@ for i in $(seq 1 40); do head -c 200000 /dev/urandom > "$SAMPLE/Downloads/scan_$
 
 defaults write app.clearance.storage scanWithoutAccess -bool true
 defaults write app.clearance.storage menuBarOn -bool false
+# The runner has Reduce Motion on; turn it off so the wave's motion can be checked.
+defaults write com.apple.universalaccess reduceMotion -bool false || echo "couldn't turn Reduce Motion off"
 open "$APP" --args -scanRoot "$SAMPLE"
 sleep 20
 screencapture -x build/screens/1-map.png
@@ -36,7 +38,6 @@ screencapture -x build/screens/1-map.png
 sleep 2
 screencapture -x build/screens/1-map-later.png
 defaults read com.apple.universalaccess reduceMotion || echo "reduceMotion not set"
-log show --last 2m --predicate 'process == "Clearance"' 2>/dev/null | grep "Clearance motion" || echo "no motion log"
 # Again with a folder picked, to show the lit tile and the connector to its row.
 pkill -x Clearance || true
 sleep 2
