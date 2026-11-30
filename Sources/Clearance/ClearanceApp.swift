@@ -13,13 +13,18 @@ struct ClearanceApp: App {
 
     var body: some Scene {
         Window("Clearance", id: "main") {
-            MainView()
+            // Its own frame out of full screen, the small badge when shrunk (WindowShell, docs/DESIGN.md).
+            WindowShell()
                 .environmentObject(model)
-                .frame(minWidth: 980, minHeight: 640)
         }
-        .defaultSize(width: 1180, height: 760)
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: WindowRules.normalSize.width, height: WindowRules.normalSize.height)
         .commands {
             CommandGroup(replacing: .newItem) {}
+            CommandGroup(after: .windowSize) {
+                Button("Small Window") { WindowSwitch.shared.compact() }
+                    .keyboardShortcut("s", modifiers: [.command, .option])
+            }
             CommandGroup(after: .toolbar) {
                 Button("Map") { model.tab = .map }.keyboardShortcut("1")
                 Button("Duplicates") { model.tab = .duplicates }.keyboardShortcut("2")
@@ -78,6 +83,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         Task { @MainActor in AppModel.shared.start() }
+        Task { @MainActor in WindowCheck.runIfAsked() }
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {

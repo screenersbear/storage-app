@@ -82,3 +82,27 @@ Nothing is deleted for good. Removal always goes through the Trash after a confi
 that shows the total. The scan root and its direct children, the home folder (and the
 folders above it), the home Library folder itself, and macOS system locations are
 protected: the Trash button stays dimmed for them.
+
+## Windowed mode (Starky, 2026-11-29)
+
+Out of full screen Clearance draws its own window, like every app of his: a HUD readout on the desk. The Mac's title
+bar, traffic-light dots and shadow are gone and the window is see-through; one 1.5 px phosphor line runs all the way
+round with the rings' soft glow, 16 px corners, reticle ticks at the two bottom corners, and a dark `#0A1C13` bar
+on top with a dim `#3F7A47` line under it. The bar holds the four ring buttons (close, hide, compact, full screen;
+filled phosphor with a dark glyph on hover, the word beside them), the disc mark and CLEARANCE in spaced monospaced
+capitals, and at the right the free space ("210 GB FREE"), with the LOW SPACE pill before it when space is tight.
+Drag by the bar; a double-click does what the Mac is set to. Compact is an arrow dropping into a small box (the same
+glyph in every app, picked 2026-11-29); full screen is corners out.
+
+Smaller than 984 by 680 (the page's own smallest, 980 by 640, with the frame round it: `WindowRules.smallest`) the
+window is the small form: a 300 by 300 badge with 22 px corners and the same edge. The header's ring gauge grows to
+fill it, its arc the free space, draining as the drive fills; the free space is the big number with "FREE OF 494 GB"
+under it. The bottom line says what needs him in words: the LOW SPACE (or ALMOST FULL) pill, "2 GROWING FAST", or
+"ALL CLEAR"; a click on it opens the normal window on Growing or the Map. No scanning, trashing or browsing happens
+there. The compact button (and Window > Small Window, ⌥⌘S) jumps there and back; each form keeps its own size and
+place. Full screen is the Mac's own, with no frame. The menu-bar disc stays as it was.
+
+Code: `WindowRules` (StorageCore, tested), `WindowSwitch` (the forms), `WindowFrame`, `WindowButtons`, `SmallBadge`,
+`WindowShell`. `Scripts/window-check.sh` runs the real window hidden and checks (a) the page keeps its full size below
+the bar, (b) shrinking and growing back keep the folder and tab, (c) compact there and back, (d) no frame in full
+screen, and saves a picture of each form in `build/screens`.

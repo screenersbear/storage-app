@@ -60,6 +60,16 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 - [ ] The header wave drifts slowly and stops when another app is in front; with Reduce
       Motion on, nothing moves. Activity Monitor shows little CPU while it drifts.
 
+## 3c. Its own window (windowed mode)
+
+- [ ] `Scripts/window-check.sh` says "WINDOW pass" and leaves window-normal, window-small and window-full
+      pictures in build/screens.
+- [ ] Out of full screen: no Mac title bar, dots or shadow; the phosphor edge, the bar and the bottom ticks.
+      Drag by the bar; double-click it; resize from every edge.
+- [ ] Drag the window small: it turns into the badge where it is, and back when dragged big. The compact
+      button (arrow into a box) does the same in one click and comes back to the same size and place.
+- [ ] The badge's bottom line opens the normal window on Growing (or the Map). Full screen shows no frame.
+
 ## 4. Safety
 
 - [ ] Move to Trash always asks first and shows the total. The item lands in the Trash

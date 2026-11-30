@@ -5,8 +5,6 @@ import SwiftUI
 /// Controls sit in their own rows and never cover the map or lists.
 struct MainView: View {
     @EnvironmentObject var model: AppModel
-    @Environment(\.openWindow) private var openWindow
-
     var body: some View {
         VStack(spacing: 0) {
             HeaderBar()
@@ -38,7 +36,6 @@ struct MainView: View {
         .foregroundStyle(Theme.text)
         .tint(Theme.phosphor)
         .preferredColorScheme(.dark)
-        .onAppear { OpenWindowBridge.open = { openWindow(id: "main") } }
         .alert(
             model.pendingTrash.map { model.trashQuestion($0) } ?? "",
             isPresented: Binding(get: { model.pendingTrash != nil },

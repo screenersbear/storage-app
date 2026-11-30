@@ -63,3 +63,5 @@ ls -la build/screens
 test -s build/screens/clearance-report-sample.pdf
 test -s build/screens/clearance-report-sample.csv
 pkill -x Clearance || true
+# The windowed mode: the normal window, the small form and full screen, from the real window (window-check.sh).
+Scripts/window-check.sh
