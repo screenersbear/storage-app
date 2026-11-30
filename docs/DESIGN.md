@@ -23,6 +23,12 @@ pick.").
   picked, a dashed curve joins its tile's node dot to its row in the list.
 - **Duplicates**: sets of identical files, biggest savings first. Nothing is picked for you.
 - **Growing**: folders that grew fast this week, with how much and since when.
+- **Report**: what's taking the most space right now, on one page: the total scanned,
+  free space, the top level, the biggest folders (skipping folders that only wrap one
+  bigger folder) and the biggest single files, each with its path and share, plus the
+  duplicate and growth highlights. Export PDF saves a print version of the look (dark
+  green ink on pale paper, Letter pages); Export CSV saves the raw list for a spreadsheet.
+  Both go through the standard save panel (File > Export Report, cmd-E / cmd-shift-E).
 
 ## The frame
 

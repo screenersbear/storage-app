@@ -48,6 +48,14 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 - [ ] After updating, the Dock and Finder show the new green ring icon (Setup.command
       restarts the Dock). If the old icon lingers, log out and back in once.
 
+## 3b. Report
+
+- [ ] The Report tab (cmd-4) lists the same biggest folders and files you'd expect from the
+      map, with sizes that match the info bar.
+- [ ] Export PDF opens the save panel; the PDF opens in Preview, reads well and prints
+      cleanly in black and white.
+- [ ] Export CSV opens in Numbers or Excel with one row per item and sizes in bytes.
+
 ## 4. Safety
 
 - [ ] Move to Trash always asks first and shows the total. The item lands in the Trash

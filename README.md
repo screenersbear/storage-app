@@ -5,6 +5,7 @@ A small, clean Mac app that shows what's filling your disk.
 - A map of every folder by size, one click from Finder.
 - Duplicate files found by content, so you can keep one copy.
 - A heads-up when a folder grows fast or space runs low.
+- A report of what takes the most space, exportable as a PDF or CSV.
 - Removal only ever moves things to the Trash, after you confirm.
 
 ## Install or update
