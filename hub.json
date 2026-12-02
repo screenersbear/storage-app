@@ -1,0 +1,41 @@
+{
+  "hub": 1,
+  "id": "clearance",
+  "name": "Clearance",
+  "code": "CL",
+  "color": "#5E6B2A",
+  "kind": "mac",
+  "blurb": "What fills the disk, and Trash for the clutter.",
+  "app": "/Applications/Clearance.app",
+  "install": "./Setup.command",
+  "version": {
+    "from": "count"
+  },
+  "parent": null,
+  "mother": [
+    {
+      "folder": "clearance",
+      "name": "What you clear and keep"
+    }
+  ],
+  "motherSettings": {
+    "open": null,
+    "where": "Settings, the part for shakusky’s mother at the bottom"
+  },
+  "makes": [
+    "disk-report"
+  ],
+  "uses": [
+    "footage",
+    "photos"
+  ],
+  "handoffs": [
+    "~/Developer/storage-app/HANDOFF.md",
+    "{drive}/storage-app-handoff.md"
+  ],
+  "scripts": [],
+  "runs": [
+    "mac"
+  ],
+  "phone": null
+}
