@@ -16,6 +16,21 @@ struct SettingsView: View {
     @State private var brainRecent = AppModel.brain.recent().map(BrainLines.words)
 
     var body: some View {
+        ScrollViewReader { proxy in
+            form
+                .onAppear { goTo(model.settingsPlace, proxy) }
+                .onChange(of: model.settingsPlace) { place in goTo(place, proxy) }
+        }
+    }
+
+    /// A clearance://settings/brain link: scroll to For the brain, once.
+    private func goTo(_ place: String?, _ proxy: ScrollViewProxy) {
+        guard let place else { return }
+        model.settingsPlace = nil
+        if place == "brain" { DispatchQueue.main.async { withAnimation { proxy.scrollTo("brain", anchor: .top) } } }
+    }
+
+    private var form: some View {
         Form {
             Section {
                 Toggle("Send notifications", isOn: $notificationsOn)
@@ -68,6 +83,7 @@ struct SettingsView: View {
                         .font(Theme.caption(11))
                         .foregroundStyle(Theme.quietText)
                 }
+                .id("brain")
             }
             if !note.isEmpty {
                 Text(note).font(Theme.caption(11, weight: .demiBold))

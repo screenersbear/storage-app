@@ -33,6 +33,8 @@ final class AppModel: ObservableObject {
 
     @Published var phase: Phase = .starting
     @Published var tab: Tab = .map
+    /// Where Settings should scroll to when it opens or is shown again (a clearance:// link, AppLink).
+    @Published var settingsPlace: String?
     @Published var root: Node?
     @Published var current: Node?
     @Published var selected: Node?

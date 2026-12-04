@@ -86,6 +86,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task { @MainActor in WindowCheck.runIfAsked() }
     }
 
+    /// A clearance:// link (App Hub's GO TO APP): Settings opens, at For the brain when the link says so.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard let place = urls.compactMap(AppLink.place).first else { return }
+        Task { @MainActor in
+            AppModel.shared.settingsPlace = place
+            NSApp.activate(ignoringOtherApps: true)
+            NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+        }
+    }
+
     func applicationDidBecomeActive(_ notification: Notification) {
         Task { @MainActor in AppModel.shared.recheckAccess() }
     }

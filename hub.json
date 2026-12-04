@@ -19,7 +19,7 @@
     }
   ],
   "motherSettings": {
-    "open": null,
+    "open": "clearance://settings/brain",
     "where": "Settings, the part for shakusky’s mother at the bottom"
   },
   "makes": [
