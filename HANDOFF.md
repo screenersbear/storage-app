@@ -19,9 +19,9 @@ compiled and screenshotted on a GitHub macOS runner on every push (see
 - `Sources/IconMaker`: draws the app icon; `Setup.command` turns it into an .icns.
 - `docs/DESIGN.md`: the look and why.
 
-## What to do first
+## How to work here
 
-1. Run `bash Setup.command` and go through `CHECKS.md`.
+1. Run `bash Setup.command` to build and install, and go through `CHECKS.md` after a change you can see.
 2. Fix what fails, keeping files under 300 lines and one job per file.
 3. Run `swift test` before pushing. Keep logic in StorageCore with tests where possible.
 
