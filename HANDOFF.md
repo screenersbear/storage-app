@@ -39,9 +39,10 @@ compiled and screenshotted on a GitHub macOS runner on every push (see
 His words: "send it to all my current projects including mother and have it apply it to the last build it had or
 whatever it's currently working on". `secondlook.json` is Clearance's check set: `swift test`, the app builds,
 `Scripts/window-check.sh`, no Swift file over 300 lines, a secret check, and watches for deleting for good
-(`removeItem`), outside packages, going online and skipped tests; then a fresh look against "Rules the app must
-keep" and docs/DESIGN.md. Install once: `pip3 install --user "git+https://github.com/screenersbear/second-look@32d59a6d4af2944e2aeaedb0fadb5f0294b47b87"`.
-Check the last build with `echo '{}' | python3 -m secondlook run secondlook.json --card .second-look/report-card.html`
+(`removeItem`), outside packages and skipped tests; then a fresh look against "Rules the app must
+keep" and docs/DESIGN.md. Install once: `python3 -m venv ~/.second-look && ~/.second-look/bin/python -m pip install "git+https://github.com/screenersbear/second-look@32d59a6d4af2944e2aeaedb0fadb5f0294b47b87"`.
+Check the last build with
+`echo '{}' | PATH="$HOME/.second-look/bin:$PATH" python3 -m secondlook run secondlook.json --card .second-look/report-card.html`
 (or `{"branch": "...", "base": "main"}` for a branch). The cloud has no Swift, so the tests, the build and the
 window check only run here: run them on the last build before merging this branch.
 

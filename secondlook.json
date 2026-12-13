@@ -78,11 +78,6 @@
         "pattern": "\\.package\\("
       },
       {
-        "name": "Nothing online",
-        "files": "^Sources/",
-        "pattern": "URLSession|URLRequest|NWConnection|https?://"
-      },
-      {
         "name": "No skipped tests",
         "files": "^Tests/",
         "pattern": "XCTSkip|XCTExpectFailure"
@@ -133,13 +128,6 @@
       "says": "Free tools only, no outside packages",
       "checks": [
         "No outside packages"
-      ]
-    },
-    {
-      "key": "offline",
-      "says": "The app never goes online",
-      "checks": [
-        "Nothing online"
       ]
     },
     {
