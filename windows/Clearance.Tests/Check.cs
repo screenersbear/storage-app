@@ -60,7 +60,7 @@ sealed class TestDisk : IDisposable
 
     public string File(string relative, int bytes, byte fill = 7)
     {
-        var path = Path.Combine(Root, relative);
+        var path = Path.Combine(Root, relative.Replace('/', Path.DirectorySeparatorChar));
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var data = new byte[bytes];
         Array.Fill(data, fill);
