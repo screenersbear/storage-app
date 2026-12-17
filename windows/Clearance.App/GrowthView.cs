@@ -45,7 +45,7 @@ sealed class GrowthView : Grid
         summary.Text = snaps.Count == 0 ? "No scans kept yet."
             : flags.Count == 0 && model.GrowthReadyOn is { } ready && ready > DateTime.Now
                 ? $"Clearance compares scans a week apart. First scan kept {Day(snaps[0].Date)}, so it can tell you from {Day(ready)}."
-                : $"Grew 1 GB or more (and a fifth of their size) since a week ago  \u00b7  {snaps.Count} scans kept";
+                : $"Grew 1 GB or more (and a fifth of their size) this week  \u00b7  {snaps.Count} scans kept";
         if (ReferenceEquals(flags, shown)) return;
         shown = flags;
         rows.Children.Clear();

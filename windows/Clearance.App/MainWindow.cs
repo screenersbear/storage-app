@@ -51,9 +51,14 @@ sealed class MainWindow : Window
         foreach (var tab in tabs) tabRow.Children.Add(tab.With(new Thickness(0, 0, 12, 0)));
         status = Ui.Mono("", 12);
         status.HorizontalAlignment = HorizontalAlignment.Right;
-        status.MaxWidth = 520;
+        status.VerticalAlignment = VerticalAlignment.Center;
+        status.Margin = new Thickness(12, 0, 2, 0);
+        status.TextAlignment = TextAlignment.Right;
         var tabLine = new Grid();
+        tabLine.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        tabLine.ColumnDefinitions.Add(new ColumnDefinition());
         tabLine.Children.Add(tabRow);
+        Grid.SetColumn(status, 1);
         tabLine.Children.Add(status);
 
         MapPage = new MapPage(model);
@@ -61,7 +66,7 @@ sealed class MainWindow : Window
         growth = new GrowthView(model);
         report = new ReportView(model);
         scanning = new ScanningView(model);
-        var pages = new Grid();
+        var pages = new PageHost();
         foreach (UIElement page in new UIElement[] { MapPage, duplicates, growth, report, scanning }) pages.Children.Add(page);
         info = new InfoBar(model);
 
@@ -134,6 +139,9 @@ sealed class MainWindow : Window
             case Tab.Growing: growth.Update(); break;
             default: report.Update(); break;
         }
+        // The path bar belongs to the map: on the other tabs it would show a path picked
+        // somewhere else, with Recycle still live, so it steps aside and gives them the room.
+        info.Visibility = !ready || model.Tab == Tab.Map ? Visibility.Visible : Visibility.Collapsed;
         info.Update();
         ShowStatus();
     }
@@ -166,5 +174,21 @@ sealed class MainWindow : Window
         else if (e.Key == Key.Enter && model.Picked is { } picked) { model.Open(picked); e.Handled = true; }
         else if (e.Key == Key.Delete && model.Picked != null) { model.TrashShown(); e.Handled = true; }
         else if (e.Key == Key.Escape) { model.Pick(null); e.Handled = true; }
+    }
+}
+
+/// <summary>
+/// Holds the pages. It takes whatever room is left after the header and the
+/// info bar and never asks for more, so a tall page scrolls or clips inside
+/// itself instead of pushing the info bar off the bottom of a short window.
+/// </summary>
+sealed class PageHost : Grid
+{
+    public PageHost() { ClipToBounds = true; }
+
+    protected override Size MeasureOverride(Size constraint)
+    {
+        base.MeasureOverride(constraint);
+        return new Size(0, 0);
     }
 }

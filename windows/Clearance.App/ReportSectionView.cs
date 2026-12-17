@@ -13,9 +13,15 @@ sealed class ReportSectionView : StackPanel
         this.model = model;
         Margin = new Thickness(0, 14, 0, 8);
         var head = new Grid { Margin = new Thickness(0, 0, 0, 8) };
+        head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        head.ColumnDefinitions.Add(new ColumnDefinition());
+        head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var noteText = Ui.Mono(note, 12);
-        noteText.Margin = new Thickness(10, 0, 70, 0);
-        head.Children.Add(Ui.Row(Ui.Pill(SpaceReport.Title(section)), noteText));
+        noteText.Margin = new Thickness(10, 0, 10, 0);
+        noteText.VerticalAlignment = VerticalAlignment.Center;
+        noteText.ToolTip = note;
+        head.Children.Add(Ui.Pill(SpaceReport.Title(section)));
+        Grid.SetColumn(noteText, 1); head.Children.Add(noteText);
         PillButton? copy = null;
         copy = new PillButton("Copy", () =>
         {
@@ -26,7 +32,7 @@ sealed class ReportSectionView : StackPanel
             timer.Start();
         }) { HorizontalAlignment = HorizontalAlignment.Right, Padding = new Thickness(12, 4, 12, 5) };
         System.Windows.Automation.AutomationProperties.SetName(copy, "Copy " + SpaceReport.Title(section));
-        head.Children.Add(copy);
+        Grid.SetColumn(copy, 2); head.Children.Add(copy);
         Children.Add(head);
 
         switch (section)
@@ -75,7 +81,7 @@ sealed class ReportSectionView : StackPanel
         grid.Children.Add(number);
         var title = Ui.Row(Ui.Icon(folder ? Ui.Icons.Folder : Ui.Icons.File, Theme.Phosphor, 16).With(new Thickness(0, 0, 6, 0)),
                            Ui.Text(name, 14, Theme.Text, FontWeights.SemiBold));
-        var where = Ui.Mono(Middle(detail, 52), 11.5);
+        var where = Ui.Mono(Short(detail), 11.5);
         where.ToolTip = detail;
         var words = Ui.Column(title, where);
         if (share > 0) words.Children.Add(Ui.Bar(share, 90).With(new Thickness(0, 5, 0, 0)));
@@ -104,11 +110,17 @@ sealed class ReportSectionView : StackPanel
         model.Flash($"Showing {node.Name} in the map");
     }
 
-    /// <summary>Shortens a long path in the middle, keeping the drive and the name.</summary>
-    static string Middle(string text, int max)
+    /// <summary>
+    /// A path as the folder it's in, counted from the scanned folder ("in Downloads\Installers"),
+    /// so the row says where it is without repeating the drive each time. Other text is kept as it is.
+    /// The full path is in the tooltip and in what Copy puts on the clipboard.
+    /// </summary>
+    string Short(string detail)
     {
-        if (text.Length <= max) return text;
-        var keep = (max - 1) / 2;
-        return text[..keep] + "\u2026" + text[^(max - 1 - keep)..];
+        var root = model.Root;
+        if (root == null || !detail.StartsWith(root, StringComparison.OrdinalIgnoreCase)) return detail;
+        var parent = Path.GetDirectoryName(detail) ?? root;
+        var inside = parent.Length > root.Length ? parent[root.Length..].TrimStart('\\', '/') : "";
+        return inside.Length > 0 ? $"in {inside}" : PathText.Name(root) is { Length: > 0 } name ? $"in {name}" : $"in {root}";
     }
 }

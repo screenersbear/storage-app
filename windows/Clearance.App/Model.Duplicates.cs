@@ -40,7 +40,7 @@ sealed partial class Model
                 PickedCopies.RemoveWhere(p => !sets.Any(s => s.Paths.Contains(p, StringComparer.OrdinalIgnoreCase)));
                 SaveDuplicates();
                 report = null;
-                if (!quiet) Flash(sets.Count == 0 ? "No duplicates found" : $"{sets.Count} sets, {SizeFormat.Text(DuplicateWaste)} in extra copies");
+                if (!quiet) Flash(sets.Count == 0 ? "No duplicates found" : $"Found {sets.Count} {(sets.Count == 1 ? "set" : "sets")}, {SizeFormat.Text(DuplicateWaste)} in extra copies");
                 NotifyNewDuplicates(sets);
                 Notify();
             });

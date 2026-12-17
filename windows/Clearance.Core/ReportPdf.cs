@@ -99,7 +99,7 @@ public static class ReportPdf
             page.RoundRect(Margin, y + 156, w, 7, 3.5, Track);
             page.RoundRect(Margin, y + 156, Math.Max(w * Math.Min(cap.UsedFraction, 1), 3), 7, 3.5, Bar);
             page.RoundRect(Margin, y + 156, w, 7, 3.5, Accent, 0.6);
-            page.Text(Margin, y + 174, $"{SizeFormat.Text(cap.Used)} used, {Math.Round(cap.UsedFraction * 100)}% of the drive", PdfFont.Mono, 7, Muted);
+            page.Text(Margin, y + 174, $"The whole drive: {SizeFormat.Text(cap.Used)} used of {SizeFormat.Text(cap.Total)} ({Math.Round(cap.UsedFraction * 100)}%)", PdfFont.Mono, 7, Muted);
         }
     }
 

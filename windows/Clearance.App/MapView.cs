@@ -32,6 +32,8 @@ sealed class MapView : FrameworkElement
         MouseLeave += (_, _) => { hover = null; InvalidateVisual(); };
         MouseLeftButtonDown += (_, e) => Click(e);
         MouseRightButtonUp += (_, e) => Menu(e);
+        MouseMove += (_, e) => Hint(e.GetPosition(this));
+        ToolTipService.SetInitialShowDelay(this, 250);
         Cursor = Cursors.Hand;
     }
 
@@ -89,6 +91,20 @@ sealed class MapView : FrameworkElement
         }
         else if (node != model.Picked) model.Pick(node);
         e.Handled = true;
+    }
+
+    string? hint;
+
+    /// <summary>A tooltip with the name and size of the tile under the pointer, so small tiles can still be read.</summary>
+    void Hint(Point p)
+    {
+        var node = HitNode(p, out var rest);
+        var text = rest ? "Everything else: items too small to show" : node == null ? null
+            : $"{(node.Kind == NodeKind.SmallFiles ? "Smaller files" : node.Name)}  \u00b7  {SizeFormat.Text(node.Allocated)}";
+        if (text == hint) return;
+        hint = text;
+        if (ToolTip is System.Windows.Controls.ToolTip open) open.IsOpen = false;
+        ToolTip = text == null ? null : new System.Windows.Controls.ToolTip { Content = text };
     }
 
     void Menu(MouseButtonEventArgs e)
@@ -156,7 +172,9 @@ sealed class MapView : FrameworkElement
         var size = SizeFormat.Text(node?.Allocated ?? restSize);
         var room = r.Width - 40;
         var title = Words(name, 13, picked ? Theme.OnPhosphor : Theme.Text, Theme.Caption, FontWeights.SemiBold, room);
-        var sub = Words(size, 11, picked ? Theme.OnPhosphor : Theme.Muted, Theme.Mono, FontWeights.Normal, room);
+        var sub = Words(size, 11, picked ? Theme.OnPhosphor : Theme.Muted, Theme.Mono, FontWeights.Normal);
+        // A label cut down to "Vi\u2026 / 33\u2026" says nothing: leave narrow tiles to the hover tip instead.
+        if (sub.Width > room || Words(name, 13, Theme.Text, Theme.Caption, FontWeights.SemiBold).Width > room * 1.8 && room < 90) return;
         var width = Math.Max(title.WidthIncludingTrailingWhitespace, sub.Width) + 14;
         var back = new Rect(r.X + 7, r.Y + 7, Math.Min(width, r.Width - 30), title.Height + sub.Height + 8);
         dc.DrawRoundedRectangle(picked ? Theme.Pale : Theme.Tile, null, back, 6, 6);

@@ -24,6 +24,7 @@ sealed class ReportView : Grid
         used = Ui.Display("", 38, Theme.Phosphor);
         used.Effect = new DropShadowEffect { Color = Theme.PhosphorColor, BlurRadius = 12, ShadowDepth = 0, Opacity = 0.35 };
         facts = Ui.Mono("", 12);
+        facts.TextTrimming = TextTrimming.None; facts.TextWrapping = TextWrapping.Wrap;
         (free, freeNote) = (Ui.Display("", 22), Ui.Mono("", 11.5));
         (copies, copiesNote) = (Ui.Display("", 22), Ui.Mono("", 11.5));
         (growing, growingNote) = (Ui.Display("", 22), Ui.Mono("", 11.5));
@@ -80,7 +81,7 @@ sealed class ReportView : Grid
         copies.Text = model.LastDuplicateRun == null ? "\u2013" : SizeFormat.Text(report.DuplicateWaste);
         copiesNote.Text = model.LastDuplicateRun == null ? "not checked yet" : $"{report.Duplicates.Count} set{(report.Duplicates.Count == 1 ? "" : "s")}";
         growing.Text = report.Growth.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        growingNote.Text = report.Growth.Count == 0 ? "nothing fast" : "folders this week";
+        growingNote.Text = report.Growth.Count == 0 ? "nothing fast" : report.Growth.Count == 1 ? "folder this week" : "folders this week";
 
         left.Children.Clear(); right.Children.Clear();
         left.Children.Add(new ReportSectionView(model, ReportSection.TopLevel, $"Inside {report.ScanRoot}", report));

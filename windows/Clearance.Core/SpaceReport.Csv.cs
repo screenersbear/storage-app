@@ -26,7 +26,7 @@ public sealed partial class SpaceReport
                 rows.Add(new[] { "Duplicate copy", PathText.Name(set.Paths[i]), set.Paths[i], set.AllocatedEach.ToString(us),
                                  SizeFormat.Text(set.AllocatedEach), "", i == 0 ? "first" : "extra" });
         foreach (var flag in Growth)
-            rows.Add(new[] { "Growing", PathText.Name(flag.Path), flag.Path, flag.Growth.ToString(us), SizeFormat.Growth(flag.Growth), "", "" });
+            rows.Add(new[] { "Growing", PathText.Name(flag.Path), flag.Path, flag.Growth.ToString(us), SizeFormat.Text(flag.Growth) + " more", "", "" });
         return string.Join("\r\n", rows.Select(r => string.Join(",", r.Select(CsvField)))) + "\r\n";
     }
 
