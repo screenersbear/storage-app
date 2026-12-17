@@ -18,6 +18,9 @@ compiled and screenshotted on a GitHub macOS runner on every push (see
   switch for each kind. Never a path or what's inside a folder.
 - `Sources/IconMaker`: draws the app icon; `Setup.command` turns it into an .icns.
 - `docs/DESIGN.md`: the look and why.
+- `windows/`: Clearance for Windows (see CLAUDE.md). `install.ps1` is the one-line install;
+  `Clearance.Start` keeps `Developer\clearance\versions\<id>` current from the `windows-latest` release
+  and opens the app; `ci/` holds the GitHub build's package, sample and walk-through scripts.
 
 ## How to work here
 
@@ -27,7 +30,8 @@ compiled and screenshotted on a GitHub macOS runner on every push (see
 
 ## Rules the app must keep
 
-- Nothing is ever deleted for good: removal only moves items to the Trash, after a
+- Nothing is ever deleted for good: removal only moves items to the Trash (Recycle Bin on Windows,
+  never on a network drive), after a
   confirmation that shows the total size.
 - Every click gives visible feedback. Controls never overlap content; control rows stay
   aligned even when a button is dimmed.
