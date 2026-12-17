@@ -53,7 +53,7 @@ sealed class FolderList : Border
         if (focus == null) { rows.Children.Clear(); rowFor.Clear(); shownFolder = null; return; }
         var isRoot = focus == model.Tree;
         ((System.Windows.Controls.TextBlock)scope.Child).Text = string.Join("\u2009", (isRoot ? "EVERYTHING SCANNED" : "INSIDE THIS FOLDER").ToCharArray());
-        path.Text = focus.Path;
+        path.Text = focus == model.Tree ? (PathText.Name(focus.Path) is { Length: > 0 } n ? n : focus.Path) : focus.Name;
         path.ToolTip = focus.Path;
         total.Inlines.Clear();
         total.Inlines.Add(new System.Windows.Documents.Run(SizeFormat.Text(focus.Allocated)));

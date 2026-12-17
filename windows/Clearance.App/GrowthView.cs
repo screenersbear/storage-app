@@ -62,7 +62,7 @@ sealed class GrowthView : Grid
 
     UIElement Row(GrowthFlag flag, double share)
     {
-        var grid = new Grid { Margin = new Thickness(6, 6, 6, 6), Background = Theme.Clear };
+        var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -82,8 +82,11 @@ sealed class GrowthView : Grid
             else { Native.Reveal(flag.Path); model.Flash("Not in the current scan, so it's shown in File Explorer"); }
         }, 32, showTitle: false) { VerticalAlignment = VerticalAlignment.Center };
         Grid.SetColumn(open, 2); grid.Children.Add(open);
-        grid.MouseEnter += (_, _) => grid.Background = Theme.GlowSoft;
-        grid.MouseLeave += (_, _) => grid.Background = Theme.Clear;
-        return Ui.Column(grid, Ui.Rule());
+        // The hover glow gets its own rounded inset, so the name never sits on the glow's edge.
+        var card = new Border { Child = grid, Padding = new Thickness(12, 8, 8, 8), Margin = new Thickness(2, 2, 2, 2),
+                                CornerRadius = new CornerRadius(10), Background = Theme.Clear };
+        card.MouseEnter += (_, _) => card.Background = Theme.GlowSoft;
+        card.MouseLeave += (_, _) => card.Background = Theme.Clear;
+        return Ui.Column(card, Ui.Rule());
     }
 }

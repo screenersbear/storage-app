@@ -25,7 +25,7 @@ sealed class ConfirmDialog : Window
         ShowInTaskbar = false;
         Title = title;
 
-        var column = new StackPanel { Width = 420 };
+        var column = new StackPanel { Width = 460 };
         column.Children.Add(new Border
         {
             Width = 34, Height = 34, CornerRadius = new CornerRadius(17), BorderBrush = Theme.Phosphor, BorderThickness = new Thickness(1.4),

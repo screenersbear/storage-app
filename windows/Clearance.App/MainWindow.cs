@@ -191,4 +191,13 @@ sealed class PageHost : Grid
         base.MeasureOverride(constraint);
         return new Size(0, 0);
     }
+
+    protected override Size ArrangeOverride(Size arrangeSize)
+    {
+        // The window's grid can measure this row before it knows the info bar's height, so the
+        // pages may have planned for more room than they get. Measure them again with the room
+        // they really have, so the map and the list shrink to fit instead of running past the bottom.
+        foreach (UIElement page in InternalChildren) page.Measure(arrangeSize);
+        return base.ArrangeOverride(arrangeSize);
+    }
 }
