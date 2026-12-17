@@ -35,7 +35,13 @@
   ],
   "scripts": [],
   "runs": [
-    "mac"
+    "mac",
+    "windows"
   ],
-  "phone": null
+  "phone": null,
+  "windows": {
+    "install": "irm https://raw.githubusercontent.com/screenersbear/storage-app/main/windows/install.ps1 | iex",
+    "app": "%USERPROFILE%\\Developer\\clearance\\Clearance.Start.exe",
+    "open": "clearance://"
+  }
 }
