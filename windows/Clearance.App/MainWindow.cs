@@ -70,18 +70,21 @@ sealed class MainWindow : Window
         foreach (UIElement page in new UIElement[] { MapPage, duplicates, growth, report, scanning }) pages.Children.Add(page);
         info = new InfoBar(model);
 
-        var layout = new Grid { Margin = new Thickness(22, 16, 22, 18) };
-        foreach (var height in new[] { GridLength.Auto, new GridLength(16), GridLength.Auto, new GridLength(14), new GridLength(1, GridUnitType.Star), new GridLength(14), GridLength.Auto })
-            layout.RowDefinitions.Add(new RowDefinition { Height = height });
+        // Stacked in order: header and tabs at the top, the info bar at the bottom, and the
+        // page takes what's left. A DockPanel measures the bars first, so the page is always
+        // given the room it really has and the info bar is never pushed off a short window.
+        var stack = new DockPanel { Margin = new Thickness(22, 16, 22, 18), LastChildFill = true };
+        DockPanel.SetDock(header, Dock.Top); stack.Children.Add(header);
+        tabLine.Margin = new Thickness(0, 16, 0, 14);
+        DockPanel.SetDock(tabLine, Dock.Top); stack.Children.Add(tabLine);
+        info.Margin = new Thickness(0, 14, 0, 0);
+        DockPanel.SetDock(info, Dock.Bottom); stack.Children.Add(info);
+        stack.Children.Add(pages);
         wave.Width = 760; wave.Height = 200;
         wave.HorizontalAlignment = HorizontalAlignment.Right; wave.VerticalAlignment = VerticalAlignment.Top;
-        wave.Margin = new Thickness(0, -16, -22, 0);
-        Grid.SetRowSpan(wave, 4);
+        var layout = new Grid();
         layout.Children.Add(wave);
-        layout.Children.Add(header);
-        Grid.SetRow(tabLine, 2); layout.Children.Add(tabLine);
-        Grid.SetRow(pages, 4); layout.Children.Add(pages);
-        Grid.SetRow(info, 6); layout.Children.Add(info);
+        layout.Children.Add(stack);
         Content = layout;
 
         model.Changed += Update;
@@ -180,7 +183,7 @@ sealed class MainWindow : Window
 /// <summary>
 /// Holds the pages. It takes whatever room is left after the header and the
 /// info bar and never asks for more, so a tall page scrolls or clips inside
-/// itself instead of pushing the info bar off the bottom of a short window.
+/// itself instead of growing the window's layout.
 /// </summary>
 sealed class PageHost : Grid
 {
@@ -192,12 +195,4 @@ sealed class PageHost : Grid
         return new Size(0, 0);
     }
 
-    protected override Size ArrangeOverride(Size arrangeSize)
-    {
-        // The window's grid can measure this row before it knows the info bar's height, so the
-        // pages may have planned for more room than they get. Measure them again with the room
-        // they really have, so the map and the list shrink to fit instead of running past the bottom.
-        foreach (UIElement page in InternalChildren) page.Measure(arrangeSize);
-        return base.ArrangeOverride(arrangeSize);
-    }
 }
