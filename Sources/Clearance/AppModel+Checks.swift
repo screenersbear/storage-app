@@ -66,6 +66,21 @@ extension AppModel {
         flash("Picked \(set.paths.count - 1) extra cop\(set.paths.count == 2 ? "y" : "ies")")
     }
 
+    /// Takes back the picks in one set.
+    func unpickCopies(in set: DuplicateSet) {
+        let gone = set.paths.filter { pickedCopies.remove($0) != nil }.count
+        flash(gone == 0 ? "Nothing picked in that set" : "Unpicked \(gone) cop\(gone == 1 ? "y" : "ies")")
+    }
+
+    /// Takes back every pick.
+    func unpickAllCopies() {
+        let count = pickedCopies.count
+        pickedCopies.removeAll()
+        flash(count == 0 ? "Nothing picked" : "Unpicked all \(count) cop\(count == 1 ? "y" : "ies")")
+    }
+
+    func hasPicks(in set: DuplicateSet) -> Bool { set.paths.contains { pickedCopies.contains($0) } }
+
     func togglePick(_ path: String) {
         if pickedCopies.contains(path) { pickedCopies.remove(path) } else { pickedCopies.insert(path) }
     }

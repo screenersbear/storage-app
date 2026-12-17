@@ -78,6 +78,8 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
       and can be put back.
 - [ ] The Trash ring is dimmed for /Applications, /Users, the home folder, ~/Library and
       anything under /System.
+- [ ] In Duplicates, "Unpick this set" (shown once a set has a pick) clears only that set; "Unpick all" clears
+      every pick and dims itself. Clicking a ticked copy still unpicks just that one.
 - [ ] In Duplicates, picking every copy of a file and pressing Trash picked refuses
       ("Keep at least one copy").
 

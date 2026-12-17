@@ -23,6 +23,7 @@ static class Ui
         public const string Folder = "M4,6 L8,6 L9.5,7.5 L16,7.5 L16,15 L4,15 Z";
         public const string File = "M6,4 L11.5,4 L14.5,7 L14.5,16 L6,16 Z M11.5,4 L11.5,7 L14.5,7";
         public const string Pick = "M4.5,4.5 L8.5,4.5 L8.5,8.5 L4.5,8.5 Z M11.5,4.5 L15.5,4.5 L15.5,8.5 L11.5,8.5 Z M4.5,11.5 L8.5,11.5 L8.5,15.5 L4.5,15.5 Z M11.5,11.5 L15.5,11.5 L15.5,15.5 L11.5,15.5 Z";
+        public const string Unpick = "M4.5,4.5 L15.5,4.5 L15.5,15.5 L4.5,15.5 Z M7.5,7.5 L12.5,12.5 M12.5,7.5 L7.5,12.5";
     }
 
     public static TextBlock Text(string text, double size = 13, Brush? color = null, FontWeight? weight = null,
