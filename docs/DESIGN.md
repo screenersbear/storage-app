@@ -106,3 +106,13 @@ Code: `WindowRules` (StorageCore, tested), `WindowSwitch` (the forms), `WindowFr
 `WindowShell`. `Scripts/window-check.sh` runs the real window hidden and checks (a) the page keeps its full size below
 the bar, (b) shrinking and growing back keep the folder and tab, (c) compact there and back, (d) no frame in full
 screen, and saves a picture of each form in `build/screens`.
+
+## Windows (2026-12-17)
+
+The same look in WPF: same palette, contour tiles, halftone files, hatched bundles, ring gauge,
+warped wire grid, pill tabs, ring buttons and the dashed line from a picked tile to its row.
+Type: Bahnschrift (wide, built into Windows) for the wordmark and big numbers, Segoe UI Variable for
+names, Cascadia Mono for paths and readouts. The title bar is tinted the ground green on Windows 11.
+Scroll bars, menus and tooltips are restyled so no grey or blue shows. Motion follows Windows'
+"Animation effects" setting. The tray icon replaces the menu-bar helper; closing the window keeps it
+running there. The window fits small screens (never bigger than the work area).

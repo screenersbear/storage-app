@@ -93,3 +93,23 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 The app is signed locally on each build, so macOS may treat each update as a new app and
 switch Full Disk Access off. Clearance notices and shows the access screen again; turning it
 off and on in System Settings fixes it.
+
+# Checks to run on the Windows PC
+
+GitHub's `windows` job already installs each build with the real install line, scans a sample
+folder, opens every tab, asks to move a file to the Recycle Bin (and answers Keep), exports the
+report, moves itself to a newer version, and presses the buttons through Windows' automation
+(pictures on the `ci-screens-windows` branch). These need the real PC:
+
+- [ ] The install line runs in PowerShell, installs the .NET 10 Desktop Runtime if missing, and opens
+      Clearance on C:. It's in the Start menu and on the desktop with the green disc icon.
+- [ ] Scanning C: finishes in a few minutes; the C: total is close to "Used space" in Properties.
+- [ ] The drive menu lists Z: (the NAS); scanning it works, and Recycle on Z: explains that network
+      drives have no Recycle Bin and offers File Explorer instead.
+- [ ] Recycle on a file in Downloads asks first with the size, and the file is then in the Recycle
+      Bin and can be restored.
+- [ ] Closing the window leaves the tray icon; its menu shows free space, Open, Scan again,
+      Notifications, Open at sign-in and Quit.
+- [ ] A low-space notification appears (Windows shows it as a toast) when a drive is under 15% free.
+- [ ] After a push to main, opening Clearance shows "Updating Clearance…" briefly and runs the new
+      version (`%LOCALAPPDATA%\Clearance\update.log` says "now on ...").
