@@ -18,6 +18,25 @@ static class Program
     [STAThread]
     static int Main(string[] args)
     {
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => Crash(e.ExceptionObject as Exception);
+        try { return Run(args); }
+        catch (Exception e) { Crash(e); throw; }
+    }
+
+    /// <summary>Writes what went wrong to %LOCALAPPDATA%\Clearance\crash.log, so the next fix knows where to look.</summary>
+    static void Crash(Exception? e)
+    {
+        try
+        {
+            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Clearance");
+            Directory.CreateDirectory(folder);
+            File.AppendAllText(Path.Combine(folder, "crash.log"), $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  {Places.Version}\r\n{e}\r\n\r\n");
+        }
+        catch (Exception) { }
+    }
+
+    static int Run(string[] args)
+    {
         var options = CiOptions.Parse(args);
         var name = options.IsTestRun ? "Local\\Clearance.App.Test" : "Local\\Clearance.App";
         using var single = new Mutex(true, name, out var first);
@@ -29,6 +48,12 @@ static class Program
         using var signal = new EventWaitHandle(false, EventResetMode.AutoReset, options.IsTestRun ? ShowSignal + ".Test" : ShowSignal);
 
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        app.DispatcherUnhandledException += (_, e) =>
+        {
+            // A slip in one view shouldn't close the app (and the tray's checks with it): note it and carry on.
+            Crash(e.Exception);
+            e.Handled = true;
+        };
         Styles.Load(app);
         var model = Model.Shared;
         var window = new MainWindow(model);

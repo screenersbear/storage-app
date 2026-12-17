@@ -10,7 +10,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Clearance.Start</AssemblyName>
     <ApplicationIcon>clearance.ico</ApplicationIcon>
-    <InvariantGlobalization>true</InvariantGlobalization>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 </Project>

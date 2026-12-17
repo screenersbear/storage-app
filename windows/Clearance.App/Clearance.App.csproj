@@ -13,7 +13,6 @@
     <RootNamespace>Clearance.App</RootNamespace>
     <ApplicationIcon>Assets\clearance.ico</ApplicationIcon>
     <StartupObject>Clearance.App.Program</StartupObject>
-    <InvariantGlobalization>true</InvariantGlobalization>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
   <ItemGroup>

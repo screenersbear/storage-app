@@ -98,5 +98,9 @@ else {
   [System.Windows.Forms.SendKeys]::SendWait("{ESC}")
 }
 Get-Process -Name "Clearance" -ErrorAction SilentlyContinue | Stop-Process -Force
-if ($failed) { Say "Some steps failed: see above."; exit 1 }
+$crash = Join-Path $env:LOCALAPPDATA "Clearance\crash.log"
+if (Test-Path $crash) { Copy-Item $crash $Out; Get-Content $crash | Select-Object -First 60 | ForEach-Object { Say "  crash.log: $_" } }
+if ($failed) {
+  Get-WinEvent -FilterHashtable @{ LogName = "Application"; Level = 2; StartTime = (Get-Date).AddMinutes(-30) } -MaxEvents 6 -ErrorAction SilentlyContinue |
+    ForEach-Object { Say "  event log: $($_.ProviderName): $($_.Message -replace "`r?`n", ' | ')" } Say "Some steps failed: see above."; exit 1 }
 Say "Every step worked."
