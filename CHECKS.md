@@ -55,6 +55,8 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 - [ ] Export PDF opens the save panel; the PDF opens in Preview, reads well and prints
       cleanly in black and white.
 - [ ] Export CSV opens in Numbers or Excel with one row per item and sizes in bytes.
+- [ ] Growing: Export saves a clearance-growth-<date>.md; it opens in TextEdit and reads as tables (flagged
+      folders, each check, biggest changes). Dimmed until there is a check on record.
 - [ ] Copy on a section (for example Biggest files) and paste into Notes: only that
       section, each line a name and size with its full path under it.
 - [ ] The header wave drifts slowly and stops when another app is in front; with Reduce
@@ -76,6 +78,8 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
       and can be put back.
 - [ ] The Trash ring is dimmed for /Applications, /Users, the home folder, ~/Library and
       anything under /System.
+- [ ] In Duplicates, "Unpick this set" (shown once a set has a pick) clears only that set; "Unpick all" clears
+      every pick and dims itself. Clicking a ticked copy still unpicks just that one.
 - [ ] In Duplicates, picking every copy of a file and pressing Trash picked refuses
       ("Keep at least one copy").
 

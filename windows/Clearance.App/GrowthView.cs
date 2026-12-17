@@ -13,6 +13,7 @@ sealed class GrowthView : Grid
 {
     readonly Model model;
     readonly TextBlock headline, summary;
+    readonly RingButton export;
     readonly StackPanel rows = new();
     List<GrowthFlag>? shown;
 
@@ -25,10 +26,13 @@ sealed class GrowthView : Grid
         headline = Ui.Display("", 40, Theme.Phosphor);
         headline.Effect = new DropShadowEffect { Color = Theme.PhosphorColor, BlurRadius = 12, ShadowDepth = 0, Opacity = 0.35 };
         summary = Ui.Mono("", 12);
-        var check = new RingButton(Ui.Icons.Rescan, "Check now", () => model.RunCheck(announce: true)) { HorizontalAlignment = HorizontalAlignment.Right };
+        var check = new RingButton(Ui.Icons.Rescan, "Check now", () => model.RunCheck(announce: true));
+        export = new RingButton(Ui.Icons.Export, "Export for Claude", () => model.ExportGrowth());
+        var buttons = Ui.Row(check.With(new Thickness(0, 0, 18, 0)), export);
+        buttons.HorizontalAlignment = HorizontalAlignment.Right;
         var top = new Grid { Margin = new Thickness(22, 16, 22, 16) };
         top.Children.Add(Ui.Column(Ui.Label("Growing fast"), headline, summary));
-        top.Children.Add(check);
+        top.Children.Add(buttons);
         Children.Add(Ui.Panel(top));
         var panel = Ui.Panel(new ScrollViewer { Content = rows, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }, new Thickness(14, 10, 8, 10));
         SetRow(panel, 2);
@@ -46,6 +50,7 @@ sealed class GrowthView : Grid
             : flags.Count == 0 && model.GrowthReadyOn is { } ready && ready > DateTime.Now
                 ? $"Clearance compares scans a week apart. First scan kept {Day(snaps[0].Date)}, so it can tell you from {Day(ready)}."
                 : $"Grew 1 GB or more (and a fifth of their size) this week  \u00b7  {snaps.Count} scans kept";
+        export.IsEnabled = snaps.Count > 0;
         if (ReferenceEquals(flags, shown)) return;
         shown = flags;
         rows.Children.Clear();
