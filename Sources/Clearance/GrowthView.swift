@@ -6,6 +6,35 @@ struct GrowthView: View {
     @EnvironmentObject var model: AppModel
 
     var body: some View {
+        VStack(spacing: 0) {
+            if model.isStartupDisk {
+                header
+                Rule()
+            }
+            content
+        }
+    }
+
+    /// What is recorded, and the export for Claude.
+    private var header: some View {
+        HStack(spacing: Theme.gap) {
+            VStack(alignment: .leading, spacing: 4) {
+                Theme.label("Growing")
+                Text(model.history.snapshots.count == 1 ? "1 check on record"
+                     : "\(model.history.snapshots.count) checks on record")
+                    .font(Theme.mono(11))
+                    .foregroundStyle(Theme.quietText)
+            }
+            Spacer()
+            RingButton(icon: "square.and.arrow.up", title: "Export",
+                       isEnabled: !model.history.snapshots.isEmpty) { model.exportGrowth() }
+                .help("Save folder growth as a Markdown file you can give to Claude")
+        }
+        .padding(.horizontal, 22)
+        .padding(.vertical, 14)
+    }
+
+    @ViewBuilder private var content: some View {
         if !model.isStartupDisk {
             message("Growth is watched on the startup disk.",
                     "Switch back to the startup disk to see folders that are filling up.")
