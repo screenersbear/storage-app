@@ -95,7 +95,7 @@ keychain, made by `Scripts/sign-app.sh` the first time), so Full Disk Access car
 updates. The first update after that certificate is made needs access turned on once more.
 
 - [ ] After a second `bash Setup.command`, Clearance opens straight to the map with no access screen.
-- [ ] `codesign -d -r- /Applications/Clearance.app` shows `certificate root = H"..."`, not `cdhash`.
+- [ ] `codesign -d -r- /Applications/Clearance.app` shows `certificate leaf = H"..."`, not `cdhash`.
 - [ ] If the access screen comes back anyway, Setup printed "one-off signature": the certificate
       couldn't be made or used. Keychain Access should show "Clearance Local Signing".
 
