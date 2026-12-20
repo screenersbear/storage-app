@@ -3,7 +3,7 @@
 A small, clean app for Mac and Windows that shows what's filling your disk.
 
 - A map of every folder by size, one click from Finder.
-- Duplicate files found by content, so you can keep one copy.
+- Duplicate files found by content, so you can keep one copy. Files that apps load are left out.
 - A heads-up when a folder grows fast or space runs low.
 - A report of what takes the most space, exportable as a PDF or CSV.
 - Removal only ever moves things to the Trash (the Recycle Bin on Windows), after you confirm.

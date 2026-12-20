@@ -10,6 +10,8 @@ sealed partial class Model
     /// <summary>Copies picked to go to the Recycle Bin.</summary>
     public HashSet<string> PickedCopies { get; } = new(StringComparer.OrdinalIgnoreCase);
     CancellationTokenSource? duplicateStop;
+    /// <summary>Files that apps load are never offered as spare copies.</summary>
+    readonly AppFiles appFiles = new(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
 
     public long DuplicateWaste => Duplicates.Sum(d => d.Wasted);
 
@@ -26,7 +28,7 @@ sealed partial class Model
         Task.Run(() =>
         {
             Thread.CurrentThread.Priority = ThreadPriority.BelowNormal;
-            var sets = DuplicateFinder.Find(candidates, (done, total) =>
+            var sets = DuplicateFinder.Find(appFiles.Own(candidates), (done, total) =>
             {
                 if (DateTime.Now - lastShown < TimeSpan.FromMilliseconds(150)) return;
                 lastShown = DateTime.Now;
@@ -76,7 +78,8 @@ sealed partial class Model
     void LoadDuplicates()
     {
         var saved = store.Load<SavedDuplicates>($"duplicates-{Key}.json");
-        Duplicates = saved.Sets
+        // Again through the app-file rule: lists saved before it still hold files that apps load.
+        Duplicates = appFiles.Own(saved.Sets)
             .Select(s => s with { Paths = s.Paths.Where(File.Exists).ToList() })
             .Where(s => s.Paths.Count > 1).ToList();
         LastDuplicateRun = saved.RanAt;

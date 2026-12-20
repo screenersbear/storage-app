@@ -56,7 +56,7 @@ sealed class DuplicatesView : Grid
             ? (model.SearchProgress.Total == 0 ? "Gathering files\u2026" : $"Comparing {model.SearchProgress.Done} of {model.SearchProgress.Total} groups of same-size files")
             : model.LastDuplicateRun is { } ran
                 ? $"{model.Duplicates.Count} set{(model.Duplicates.Count == 1 ? "" : "s")} of {minimum}  \u00b7  checked {Ui.Ago(ran)}" + (model.PickedCopies.Count > 0 ? $"  \u00b7  {model.PickedCopies.Count} picked, {SizeFormat.Text(model.PickedWaste)}" : "")
-                : $"Clearance compares {minimum} by their contents, not their names.";
+                : $"Clearance compares {minimum} by their contents, not their names. Files that apps load are left alone.";
         find.Visibility = searching ? Visibility.Collapsed : Visibility.Visible;
         stop.Visibility = searching ? Visibility.Visible : Visibility.Collapsed;
         find.IsEnabled = model.Phase == Phase.Ready;

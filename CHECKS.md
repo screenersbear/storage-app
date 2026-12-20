@@ -76,6 +76,8 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
       and can be put back.
 - [ ] The Trash ring is dimmed for /Applications, /Users, the home folder, ~/Library and
       anything under /System.
+- [ ] Duplicates lists only his own files: nothing inside an app, the Library (except iCloud Drive and other
+      cloud folders), a hidden folder, node_modules, a Python setup or a code project (`AppFiles.swift`).
 - [ ] In Duplicates, picking every copy of a file and pressing Trash picked refuses
       ("Keep at least one copy").
 

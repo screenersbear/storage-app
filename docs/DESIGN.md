@@ -21,7 +21,8 @@ pick.").
   them, so the map ranks at a glance without colour. Next to it, the same items as a list
   from biggest to smallest, each with a one-click Reveal in Finder ring. When a folder is
   picked, a dashed curve joins its tile's node dot to its row in the list.
-- **Duplicates**: sets of identical files, biggest savings first. Nothing is picked for you.
+- **Duplicates**: sets of identical files, biggest savings first. Nothing is picked for you, and files
+  that apps load are never listed.
 - **Growing**: folders that grew fast this week, with how much and since when.
 - **Report**: what's taking the most space right now, on one page: the total scanned,
   free space, the top level, the biggest folders (skipping folders that only wrap one
