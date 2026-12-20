@@ -27,7 +27,7 @@ cp "$BIN/Clearance" "$APP/Contents/MacOS/Clearance"
 iconutil -c icns build/Clearance.iconset -o "$APP/Contents/Resources/Clearance.icns"
 BUILD_NUMBER="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
 sed -e "s/__VERSION__/1.0.${BUILD_NUMBER}/" -e "s/__BUILD__/${BUILD_NUMBER}/" Support/Info.plist > "$APP/Contents/Info.plist"
-codesign --force --deep --sign - "$APP" >/dev/null
+bash Scripts/sign-app.sh "$APP"
 
 say "3/4  Installing"
 pkill -x Clearance 2>/dev/null && sleep 1 || true
@@ -48,5 +48,3 @@ killall Dock 2>/dev/null || true
 say "4/4  Opening Clearance"
 open "$DEST/Clearance.app"
 echo "Installed to $DEST/Clearance.app (version 1.0.${BUILD_NUMBER})."
-echo "If macOS asks for Full Disk Access again after an update, turn Clearance off and on in"
-echo "System Settings > Privacy & Security > Full Disk Access."

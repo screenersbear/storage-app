@@ -40,6 +40,9 @@ jobs:
         run: swift test
       - name: Bundle, launch and screenshot
         run: bash Scripts/ci-screenshots.sh
+      - name: Updates keep the same signature rule (Full Disk Access survives)
+        timeout-minutes: 5
+        run: bash Scripts/ci-signing-check.sh
       - name: Publish screenshots to the ci-screens branch
         if: github.event_name != 'pull_request'
         run: |
