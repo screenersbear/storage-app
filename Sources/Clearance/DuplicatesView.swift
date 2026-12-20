@@ -85,7 +85,7 @@ struct DuplicatesView: View {
             Text(model.duplicateState == .notRun ? "Two of everything?" : "No doubles on the shelf.")
                 .font(Theme.display(34))
             Text(model.duplicateState == .notRun
-                 ? "Find looks for files with the same content anywhere on the disk."
+                 ? "Find looks for files of yours with the same content. Files that apps load are left alone."
                  : "No duplicate files above the size limit. You can change the limit in Settings.")
                 .font(Theme.caption(14))
                 .foregroundStyle(Theme.quietText)

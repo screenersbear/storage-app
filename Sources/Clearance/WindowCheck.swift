@@ -32,7 +32,9 @@ import StorageCore
         // Fits the screen, but never below the smallest normal window (GitHub's screen is short).
         let size = CGSize(width: max(WindowRules.smallest.width, min(WindowRules.normalSize.width, screen.width - 40)),
                           height: max(WindowRules.smallest.height, min(WindowRules.normalSize.height, screen.height - 40)))
-        let normal = CGRect(origin: CGPoint(x: screen.minX + 20, y: screen.minY + 20), size: size)
+        // 20 points in from the corner, or less on a short screen: the Mac never leaves a window's top off it.
+        let low = max(screen.minY, min(screen.minY + 20, screen.maxY - size.height))
+        let normal = CGRect(origin: CGPoint(x: screen.minX + 20, y: low), size: size)
 
         for frame in [CGRect(origin: normal.origin, size: WindowRules.smallest), normal] {      // (a)
             window.setFrame(frame, display: true)
