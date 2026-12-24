@@ -21,7 +21,8 @@ pick.").
   them, so the map ranks at a glance without colour. Next to it, the same items as a list
   from biggest to smallest, each with a one-click Reveal in Finder ring. When a folder is
   picked, a dashed curve joins its tile's node dot to its row in the list.
-- **Duplicates**: sets of identical files, biggest savings first. Nothing is picked for you.
+- **Duplicates**: sets of identical files, biggest savings first. Nothing is picked for you, and files
+  that apps load are never listed.
 - **Growing**: folders that grew fast this week, with how much and since when.
 - **Report**: what's taking the most space right now, on one page: the total scanned,
   free space, the top level, the biggest folders (skipping folders that only wrap one
@@ -106,3 +107,13 @@ Code: `WindowRules` (StorageCore, tested), `WindowSwitch` (the forms), `WindowFr
 `WindowShell`. `Scripts/window-check.sh` runs the real window hidden and checks (a) the page keeps its full size below
 the bar, (b) shrinking and growing back keep the folder and tab, (c) compact there and back, (d) no frame in full
 screen, and saves a picture of each form in `build/screens`.
+
+## Windows (2026-12-17)
+
+The same look in WPF: same palette, contour tiles, halftone files, hatched bundles, ring gauge,
+warped wire grid, pill tabs, ring buttons and the dashed line from a picked tile to its row.
+Type: Bahnschrift (wide, built into Windows) for the wordmark and big numbers, Segoe UI Variable for
+names, Cascadia Mono for paths and readouts. The title bar is tinted the ground green on Windows 11.
+Scroll bars, menus and tooltips are restyled so no grey or blue shows. Motion follows Windows'
+"Animation effects" setting. The tray icon replaces the menu-bar helper; closing the window keeps it
+running there. The window fits small screens (never bigger than the work area).

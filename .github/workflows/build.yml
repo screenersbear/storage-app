@@ -54,6 +54,64 @@ jobs:
           name: screenshots
           path: build/screens/
 
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run the engine tests
+        run: dotnet run --project windows/Clearance.Tests -c Release
+      - name: Build the app and the launcher
+        shell: pwsh
+        run: ./windows/ci/package.ps1
+      - name: Install from this build with the same install line he uses
+        shell: pwsh
+        env:
+          CLEARANCE_FEED: ${{ github.workspace }}\build\feed
+          CLEARANCE_NO_OPEN: "1"
+        run: Get-Content windows/install.ps1 -Raw | Invoke-Expression
+      - name: Make the sample folder
+        shell: pwsh
+        run: ./windows/ci/sample.ps1 -Root "$env:RUNNER_TEMP\ClearanceSample"
+      - name: Walk through the app and take pictures
+        shell: pwsh
+        env:
+          CLEARANCE_FEED: ${{ github.workspace }}\build\feed
+        run: ./windows/ci/walkthrough.ps1 -Sample "$env:RUNNER_TEMP\ClearanceSample" -Out build/screens-windows
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-windows
+          path: build/screens-windows/
+      - name: Publish screenshots to the ci-screens-windows branch
+        if: always() && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          cd build/screens-windows || exit 0
+          git init -q -b ci-screens-windows
+          git add .
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Windows screenshots for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}" ci-screens-windows
+      - name: Publish the version the install line and the launcher download
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view windows-latest >/dev/null 2>&1 || gh release create windows-latest --target "$GITHUB_SHA" \
+            --title "Clearance for Windows" --latest=false \
+            --notes "What the Windows install line and Clearance's own updates download. It's replaced by every build of main."
+          # The version number goes up last, so nothing ever sees a new number before its files are there.
+          gh release upload windows-latest build/feed/Clearance-windows.zip build/feed/Clearance.Start.exe --clobber
+          gh release upload windows-latest build/feed/version.txt --clobber
+
   linux:
     runs-on: ubuntu-24.04
     container: swift:6.1-noble

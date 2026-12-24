@@ -36,6 +36,9 @@ enum StartupDisk {
         ProtectionRules(root: root, home: NSHomeDirectory())
     }
 
+    /// Which files belong to apps, so the duplicate search leaves them alone.
+    static let appFiles = AppFiles(home: NSHomeDirectory())
+
     /// How full the volume holding `path` is. Free space counts space macOS
     /// can clear on its own (purgeable), the way Finder shows it.
     static func capacity(for path: String = "/") -> CapacityStatus? {

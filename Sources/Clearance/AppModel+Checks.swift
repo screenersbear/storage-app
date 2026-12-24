@@ -37,7 +37,7 @@ extension AppModel {
         if !quiet { flash("Looking for duplicates") }
         Task {
             let sets = await Task.detached(priority: quiet ? .background : .userInitiated) {
-                DuplicateFinder.find(candidates, progress: { done, total in
+                DuplicateFinder.find(StartupDisk.appFiles.own(candidates), progress: { done, total in
                     Task { @MainActor in AppModel.shared.duplicateState = .running(done: done, total: total) }
                 }, isCancelled: { flag.isCancelled })
             }.value
@@ -86,7 +86,8 @@ extension AppModel {
 
     func loadSavedDuplicates() {
         guard let saved = Store.loadJSON(SavedDuplicates.self, from: Store.duplicatesFile) else { return }
-        duplicates = saved.sets.compactMap { set in
+        // Again through the app-file rule: lists saved before it still hold files that apps load.
+        duplicates = StartupDisk.appFiles.own(saved.sets).compactMap { set in
             var copy = set
             copy.paths.removeAll { !FileManager.default.fileExists(atPath: $0) }
             return copy.paths.count > 1 ? copy : nil
