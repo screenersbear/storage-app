@@ -88,6 +88,14 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 - [ ] Click a notification: Clearance opens on that folder (or on Duplicates).
 - [ ] Settings can turn off notifications and the menu-bar helper.
 
+## 5b. Links (App Hub's GO TO APP)
+
+- [ ] `open clearance://settings/brain` in Terminal: Clearance comes up with Settings open, scrolled to For the brain.
+- [ ] Same with Clearance closed first: it opens, then Settings at For the brain.
+- [ ] `open clearance://settings`: Settings opens at the top.
+- [ ] Close Settings, then open it by hand (Clearance menu, Settings…): it opens at the top, not at For the brain.
+- [ ] On a Mac without Mother (no For the brain section): the brain link still opens Settings, with no error.
+
 ## Known quirk
 
 The app is signed locally on each build, so macOS may treat each update as a new app and

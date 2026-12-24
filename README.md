@@ -8,6 +8,9 @@ A small, clean app for Mac and Windows that shows what's filling your disk.
 - A report of what takes the most space, exportable as a PDF or CSV.
 - Removal only ever moves things to the Trash (the Recycle Bin on Windows), after you confirm.
 
+Links open it at a place (App Hub's GO TO APP uses them): `clearance://settings` opens Settings, and
+`clearance://settings/brain` opens Settings at For the brain. From Terminal: `open clearance://settings/brain`.
+
 ## Install or update
 
 ```bash
