@@ -33,6 +33,9 @@ compiled and screenshotted on a GitHub macOS runner on every push (see
 - Nothing is ever deleted for good: removal only moves items to the Trash (Recycle Bin on Windows,
   never on a network drive), after a
   confirmation that shows the total size.
+- Duplicates never offers a file that an app, a tool or a code project loads (`AppFiles`, on both systems). The same
+  library in two apps isn't a spare copy: on 17 Dec 2026 clearing 54 of those broke a dozen apps. The map still lets
+  him clear a whole app or cache folder.
 - Every click gives visible feedback. Controls never overlap content; control rows stay
   aligned even when a button is dimmed.
 - Paths never go on the map; they go in the bottom info bar.
