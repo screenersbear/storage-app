@@ -40,3 +40,23 @@ compiled and screenshotted on a GitHub macOS runner on every push (see
   aligned even when a button is dimmed.
 - Paths never go on the map; they go in the bottom info bar.
 - Free tools only, small app, no outside packages.
+
+## Queued 2026-12-13: Second Look checks every build
+
+His words: "send it to all my current projects including mother and have it apply it to the last build it had or
+whatever it's currently working on". `secondlook.json` is Clearance's check set: `swift test`, the app builds,
+`Scripts/window-check.sh`, no Swift file over 300 lines, a secret check, and watches for deleting for good
+(`removeItem`), outside packages and skipped tests; then a fresh look against "Rules the app must
+keep" and docs/DESIGN.md. Install once: `python3 -m venv ~/.second-look && ~/.second-look/bin/python -m pip install "git+https://github.com/screenersbear/second-look@32d59a6d4af2944e2aeaedb0fadb5f0294b47b87"`.
+Check the last build with
+`echo '{}' | PATH="$HOME/.second-look/bin:$PATH" python3 -m secondlook run secondlook.json --card .second-look/report-card.html`
+(or `{"branch": "...", "base": "main"}` for a branch). The cloud has no Swift, so the tests, the build and the
+window check only run here: run them on the last build before merging this branch.
+
+A fresh look at the last build (clearance://settings/brain) found, to fix in a build of its own once he says yes:
+- No doc mentions `clearance://`, and CHECKS.md has no check that `open clearance://settings/brain` opens
+  Settings at For the brain.
+- `Sources/Clearance/ClearanceApp.swift` line 95 opens Settings with the `showSettingsWindow:` action, which
+  macOS 14 and later may ignore; then no window opens, and `settingsPlace` stays "brain" so the next Settings
+  opened by hand jumps there. Check it on the Mac first; if it fails, use `openSettings` or a hidden SettingsLink.
+- On a Mac without Mother there is no For the brain section, so the link opens Settings with no note saying why.

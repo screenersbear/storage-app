@@ -4,5 +4,9 @@ build/
 *.xcodeproj
 xcuserdata/
 .DS_Store
+
+# Second Look: its report card (never in git)
+.second-look/
+
 windows/**/bin/
 windows/**/obj/
