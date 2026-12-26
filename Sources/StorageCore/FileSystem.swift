@@ -45,8 +45,10 @@ public protocol FileSystemReading: Sendable {
     func info(at path: String) throws -> EntryInfo
 }
 
-/// Reads the real disk with `opendir`, `readdir` and `lstat`, which is fast
-/// and never follows symlinks, so nothing is counted twice through a link.
+/// Reads the real disk and never follows symlinks, so nothing is counted twice
+/// through a link. On the Mac a folder's files are read many at a time
+/// (BulkFolderReader.swift); elsewhere, or on a disk that can't do that, one by
+/// one with `opendir`, `readdir` and `lstat`.
 public struct POSIXFileSystem: FileSystemReading {
     public init() {}
 
@@ -60,6 +62,24 @@ public struct POSIXFileSystem: FileSystemReading {
     }
 
     public func entries(in path: String) throws -> [EntryInfo] {
+        #if canImport(Darwin)
+        if let found = try BulkFolderReader.read(path) {
+            let base = path.hasSuffix("/") ? path : path + "/"
+            return found.compactMap { one in
+                switch one {
+                case .file(let info): return info
+                case .askAbout(let name):
+                    var st = stat()
+                    return lstat(base + name, &st) == 0 ? Self.entry(name: name, st: st) : nil
+                }
+            }
+        }
+        #endif
+        return try entriesOneByOne(in: path)
+    }
+
+    /// The same list, asking about every entry on its own.
+    func entriesOneByOne(in path: String) throws -> [EntryInfo] {
         guard let dir = opendir(path) else {
             throw FileSystemError.cannotOpen(path: path, code: errno)
         }
