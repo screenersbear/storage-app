@@ -1,0 +1,73 @@
+installed version: 381ca8920f81fd9c617ee9ca5a9861b631448c97
+  app: scanned D:\a\_temp\ClearanceSample: 1.92 GB used, 60 items, 0 unreadable
+  app: free: 156 GB free of 161 GB
+  app: duplicates: 1 sets, 180 MB extra
+  app: 1-map: tab Map, status line 'Scanned 1.92 GB in 0.1 seconds'
+  app: 2-map-picked: tab Map, status line 'scanned 6 seconds ago'
+  app: picked D:\a\_temp\ClearanceSample\Downloads\Installers\Resolve.exe; info bar shows it; protected=False
+  app: recycle question: Move Resolve.exe to the Recycle Bin?
+  app: 4-after-saying-keep: tab Map, status line 'Nothing moved'
+  app: after Keep, still there: True; flash: Nothing moved
+  app: 5-duplicates: tab Duplicates, status line 'Picked 1 extra copy'
+  app: 6-growing: tab Growing, status line 'scanned 12 seconds ago'
+  app: 7-report: tab Report, status line 'scanned 14 seconds ago'
+  app: copied biggest files:
+  app: Biggest files in D:\a\_temp\ClearanceSample (Clearance, 2026-12-26)
+  app: 
+  app: 1. Resolve.exe, 640 MB
+  app:    D:\a\_temp\ClearanceSample\Downloads\Installers\Resolve.exe
+  app: 2. Capture One.exe, 420 MB
+  app:    D:\a\_temp\ClearanceSample\Downloads\Installers\Capture One.exe
+  app: 3. Portrait set copy.zip, 180 MB
+  app:    D:\a\_temp\ClearanceSample\Downloads\Portrait set copy.zip
+  app: 4. Portrait set.zip, 180 MB
+  app:    D:\a\_temp\ClearanceSample\Photos\Portrait set.zip
+  app: 5. Session 2019.zip, 140 MB
+  app:    D:\a\_temp\ClearanceSample\Archive\Session 2019.zip
+  app: 6. Session 2020.zip, 110 MB
+  app:    D:\a\_temp\ClearanceSample\Archive\Session 2020.zip
+  app: 7. Selects.zip, 91 MB
+  app:    D:\a\_temp\ClearanceSample\Photos\Selects\Selects.zip
+  app: 8. Wedding draft.mov, 70 MB
+  app:    D:\a\_temp\ClearanceSample\Archive\Old exports\Wedding draft.mov
+  app: 9. Live set.flac, 60 MB
+  app:    D:\a\_temp\ClearanceSample\Music\Live set.flac
+  app: 10. Trailer.mp4, 33 MB
+  app:    D:\a\_temp\ClearanceSample\Video\Trailer.mp4
+  app: 
+update: moved to update381ca8920f81fd9c617ee9ca5a9861b631448c97 by itself
+versions kept: 381ca8920f81fd9c617ee9ca5a9861b631448c97, update381ca8920f81fd9c617ee9ca5a9861b631448c97
+  update.log: 2026-12-26 04:28:50  now on 381ca8920f81fd9c617ee9ca5a9861b631448c97
+  update.log: 2026-12-26 04:29:09  now on update381ca8920f81fd9c617ee9ca5a9861b631448c97
+pressed Duplicates
+pressed Find duplicates
+pressed Growing
+pressed Report
+pressed Copy Biggest files
+clipboard after Copy:
+Biggest files in D:\a\_temp\ClearanceSample (Clearance, 2026-12-26)
+
+1. Resolve.exe, 640 MB
+   D:\a\_temp\ClearanceSample\Downloads\Installers\Resolve.exe
+2. Capture One.exe, 420 MB
+   D:\a\_temp\ClearanceSample\Downloads\Installers\Capture One.exe
+3. Portrait set copy.zip, 180 MB
+   D:\a\_temp\ClearanceSample\Downloads\Portrait set copy.zip
+4. Portrait set.zip, 180 MB
+   D:\a\_temp\ClearanceSample\Photos\Portrait set.zip
+5. Session 2019.zip, 140 MB
+   D:\a\_temp\ClearanceSample\Archive\Session 2019.zip
+6. Session 2020.zip, 110 MB
+   D:\a\_temp\ClearanceSample\Archive\Session 2020.zip
+7. Selects.zip, 91 MB
+   D:\a\_temp\ClearanceSample\Photos\Selects\Selects.zip
+8. Wedding draft.mov, 70 MB
+   D:\a\_temp\ClearanceSample\Archive\Old exports\Wedding draft.mov
+9. Live set.flac, 60 MB
+   D:\a\_temp\ClearanceSample\Music\Live set.flac
+10. Trailer.mp4, 33 MB
+   D:\a\_temp\ClearanceSample\Video\Trailer.mp4
+
+pressed Map
+pressed Choose drive
+Every step worked.

@@ -1,0 +1,29 @@
+﻿Section,Name,Path,Bytes on disk,Size,Share of scan (%),Items
+Scanned,D:\a\_temp\ClearanceSample,D:\a\_temp\ClearanceSample,1924022272,1.92 GB,100.0,60
+Free space,Disk,,155910569984,156 GB,,
+Top level,Downloads,D:\a\_temp\ClearanceSample\Downloads,1240006656,1.24 GB,64.4,4
+Top level,Archive,D:\a\_temp\ClearanceSample\Archive,320004096,320 MB,16.6,4
+Top level,Photos,D:\a\_temp\ClearanceSample\Photos,271003648,271 MB,14.1,44
+Top level,Music,D:\a\_temp\ClearanceSample\Music,60002304,60 MB,3.1,1
+Top level,Video,D:\a\_temp\ClearanceSample\Video,33001472,33 MB,1.7,1
+Top level,Smaller files,D:\a\_temp\ClearanceSample,4096,4 KB,0.0,
+Biggest folder,Installers,D:\a\_temp\ClearanceSample\Downloads\Installers,1060003840,1.06 GB,55.1,2
+Biggest folder,Archive,D:\a\_temp\ClearanceSample\Archive,320004096,320 MB,16.6,4
+Biggest folder,Photos,D:\a\_temp\ClearanceSample\Photos,271003648,271 MB,14.1,44
+Biggest folder,Selects,D:\a\_temp\ClearanceSample\Photos\Selects,91000832,91 MB,4.7,42
+Biggest folder,Old exports,D:\a\_temp\ClearanceSample\Archive\Old exports,70000640,70 MB,3.6,1
+Biggest folder,Music,D:\a\_temp\ClearanceSample\Music,60002304,60 MB,3.1,1
+Biggest folder,Video,D:\a\_temp\ClearanceSample\Video,33001472,33 MB,1.7,1
+Biggest file,Resolve.exe,D:\a\_temp\ClearanceSample\Downloads\Installers\Resolve.exe,640000000,640 MB,33.3,
+Biggest file,Capture One.exe,D:\a\_temp\ClearanceSample\Downloads\Installers\Capture One.exe,420003840,420 MB,21.8,
+Biggest file,Portrait set copy.zip,D:\a\_temp\ClearanceSample\Downloads\Portrait set copy.zip,180002816,180 MB,9.4,
+Biggest file,Portrait set.zip,D:\a\_temp\ClearanceSample\Photos\Portrait set.zip,180002816,180 MB,9.4,
+Biggest file,Session 2019.zip,D:\a\_temp\ClearanceSample\Archive\Session 2019.zip,140001280,140 MB,7.3,
+Biggest file,Session 2020.zip,D:\a\_temp\ClearanceSample\Archive\Session 2020.zip,110002176,110 MB,5.7,
+Biggest file,Selects.zip,D:\a\_temp\ClearanceSample\Photos\Selects\Selects.zip,91000832,91 MB,4.7,
+Biggest file,Wedding draft.mov,D:\a\_temp\ClearanceSample\Archive\Old exports\Wedding draft.mov,70000640,70 MB,3.6,
+Biggest file,Live set.flac,D:\a\_temp\ClearanceSample\Music\Live set.flac,60002304,60 MB,3.1,
+Biggest file,Trailer.mp4,D:\a\_temp\ClearanceSample\Video\Trailer.mp4,33001472,33 MB,1.7,
+Duplicate copy,Portrait set.zip,D:\a\_temp\ClearanceSample\Photos\Portrait set.zip,180002816,180 MB,,first
+Duplicate copy,Portrait set copy.zip,D:\a\_temp\ClearanceSample\Downloads\Portrait set copy.zip,180002816,180 MB,,extra
+Growing,Installers,D:\a\_temp\ClearanceSample\Downloads\Installers,1060003840,1.06 GB more,,

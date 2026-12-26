@@ -1,0 +1,36 @@
+scanned D:\a\_temp\ClearanceSample: 1.92 GB used, 60 items, 0 unreadable
+free: 156 GB free of 161 GB
+duplicates: 1 sets, 180 MB extra
+1-map: tab Map, status line 'Scanned 1.92 GB in 0.1 seconds'
+2-map-picked: tab Map, status line 'scanned 6 seconds ago'
+picked D:\a\_temp\ClearanceSample\Downloads\Installers\Resolve.exe; info bar shows it; protected=False
+recycle question: Move Resolve.exe to the Recycle Bin?
+4-after-saying-keep: tab Map, status line 'Nothing moved'
+after Keep, still there: True; flash: Nothing moved
+5-duplicates: tab Duplicates, status line 'Picked 1 extra copy'
+6-growing: tab Growing, status line 'scanned 12 seconds ago'
+7-report: tab Report, status line 'scanned 14 seconds ago'
+copied biggest files:
+Biggest files in D:\a\_temp\ClearanceSample (Clearance, 2026-12-26)
+
+1. Resolve.exe, 640 MB
+   D:\a\_temp\ClearanceSample\Downloads\Installers\Resolve.exe
+2. Capture One.exe, 420 MB
+   D:\a\_temp\ClearanceSample\Downloads\Installers\Capture One.exe
+3. Portrait set copy.zip, 180 MB
+   D:\a\_temp\ClearanceSample\Downloads\Portrait set copy.zip
+4. Portrait set.zip, 180 MB
+   D:\a\_temp\ClearanceSample\Photos\Portrait set.zip
+5. Session 2019.zip, 140 MB
+   D:\a\_temp\ClearanceSample\Archive\Session 2019.zip
+6. Session 2020.zip, 110 MB
+   D:\a\_temp\ClearanceSample\Archive\Session 2020.zip
+7. Selects.zip, 91 MB
+   D:\a\_temp\ClearanceSample\Photos\Selects\Selects.zip
+8. Wedding draft.mov, 70 MB
+   D:\a\_temp\ClearanceSample\Archive\Old exports\Wedding draft.mov
+9. Live set.flac, 60 MB
+   D:\a\_temp\ClearanceSample\Music\Live set.flac
+10. Trailer.mp4, 33 MB
+   D:\a\_temp\ClearanceSample\Video\Trailer.mp4
+
