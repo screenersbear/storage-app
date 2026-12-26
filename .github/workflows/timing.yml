@@ -1,0 +1,8 @@
+name: Time a scan both ways
+on: { push: { branches: [claude/scan-timing] } }
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test -c release -Xswiftc -enable-testing --filter testTimes
