@@ -98,9 +98,14 @@ Mac. Claude Code on the Mac can run them and fix anything that fails.
 
 ## Known quirk
 
-The app is signed locally on each build, so macOS may treat each update as a new app and
-switch Full Disk Access off. Clearance notices and shows the access screen again; turning it
-off and on in System Settings fixes it.
+Each build is signed with one local certificate ("Clearance Local Signing" in the login
+keychain, made by `Scripts/sign-app.sh` the first time), so Full Disk Access carries over to
+updates. The first update after that certificate is made needs access turned on once more.
+
+- [ ] After a second `bash Setup.command`, Clearance opens straight to the map with no access screen.
+- [ ] `codesign -d -r- /Applications/Clearance.app` shows `certificate leaf = H"..."`, not `cdhash`.
+- [ ] If the access screen comes back anyway, Setup printed "one-off signature": the certificate
+      couldn't be made or used. Keychain Access should show "Clearance Local Signing".
 
 # Checks to run on the Windows PC
 
