@@ -14,9 +14,10 @@ sealed class DuplicatesView : Grid
 {
     readonly Model model;
     readonly TextBlock waste, summary;
-    readonly RingButton find, stop, pickAll, trash;
+    readonly RingButton find, stop, pickAll, unpickAll, trash;
     readonly StackPanel sets = new();
     readonly Dictionary<string, Border> toggles = new(StringComparer.OrdinalIgnoreCase);
+    readonly List<(DuplicateSet Set, PillButton Pill)> setPills = new();
     List<DuplicateSet>? shown;
     bool wasSearching;
 
@@ -33,9 +34,11 @@ sealed class DuplicatesView : Grid
         find = new RingButton(Ui.Icons.Find, "Find duplicates", () => model.FindDuplicates());
         stop = new RingButton(Ui.Icons.Stop, "Stop", model.StopDuplicates);
         pickAll = new RingButton(Ui.Icons.Pick, "Pick extras", model.PickAllExtraCopies);
+        unpickAll = new RingButton(Ui.Icons.Unpick, "Unpick all", model.UnpickAllCopies);
         trash = new RingButton(Ui.Icons.Trash, "Recycle picked", model.TrashPickedCopies);
         var buttons = Ui.Row(find.With(new Thickness(0, 0, 18, 0)), stop.With(new Thickness(0, 0, 18, 0)),
-                             pickAll.With(new Thickness(0, 0, 18, 0)), trash);
+                             pickAll.With(new Thickness(0, 0, 18, 0)),
+                             unpickAll.With(new Thickness(0, 0, 18, 0)), trash);
         var top = new Grid { Margin = new Thickness(22, 16, 22, 16) };
         top.Children.Add(words);
         buttons.HorizontalAlignment = HorizontalAlignment.Right;
@@ -61,15 +64,17 @@ sealed class DuplicatesView : Grid
         stop.Visibility = searching ? Visibility.Visible : Visibility.Collapsed;
         find.IsEnabled = model.Phase == Phase.Ready;
         pickAll.IsEnabled = !searching && model.Duplicates.Count > 0;
+        unpickAll.IsEnabled = !searching && model.PickedCopies.Count > 0;
         trash.IsEnabled = !searching && model.PickedCopies.Count > 0;
         if (!ReferenceEquals(shown, model.Duplicates) || wasSearching != searching) Rebuild();
         foreach (var (path, toggle) in toggles) Paint(toggle, model.PickedCopies.Contains(path));
+        foreach (var (set, pill) in setPills) pill.Text = model.HasPicks(set) ? "Unpick" : "Pick extras";
     }
 
     void Rebuild()
     {
         shown = model.Duplicates; wasSearching = model.Searching;
-        sets.Children.Clear(); toggles.Clear();
+        sets.Children.Clear(); toggles.Clear(); setPills.Clear();
         if (model.Duplicates.Count == 0)
         {
             var note = model.Searching ? "Looking\u2026 this runs in the background, so you can use the other tabs meanwhile."
@@ -85,7 +90,10 @@ sealed class DuplicatesView : Grid
     {
         var name = Ui.Text(PathText.Name(set.Paths[0]), 15, Theme.Text, FontWeights.SemiBold);
         var facts = Ui.Mono($"{SizeFormat.Text(set.FileSize)} each  \u00b7  {set.Paths.Count} copies  \u00b7  {SizeFormat.Text(set.Wasted)} extra", 12);
-        var pick = new PillButton("Pick extras", () => model.PickExtraCopies(set)) { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+        // One pill per set: picks the extras, or takes this set's picks back once any are picked.
+        var pick = new PillButton("Pick extras", () => { if (model.HasPicks(set)) model.UnpickCopies(set); else model.PickExtraCopies(set); })
+            { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center, MinWidth = 120 };
+        setPills.Add((set, pick));
         var head = new Grid { Margin = new Thickness(8, 8, 8, 6) };
         head.Children.Add(Ui.Row(Ui.Icon(Ui.Icons.File, Theme.Phosphor, 18).With(new Thickness(0, 0, 8, 0)), Ui.Column(name, facts)));
         head.Children.Add(pick);

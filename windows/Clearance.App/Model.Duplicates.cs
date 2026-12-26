@@ -64,6 +64,23 @@ sealed partial class Model
         Flash($"Picked {PickedCopies.Count} extra copies, {SizeFormat.Text(PickedWaste)}");
     }
 
+    /// <summary>Takes back the picks in one set.</summary>
+    public void UnpickCopies(DuplicateSet set)
+    {
+        var count = set.Paths.Count(PickedCopies.Remove);
+        Flash(count == 0 ? "Nothing picked in that set" : $"Unpicked {count} {(count == 1 ? "copy" : "copies")}");
+    }
+
+    /// <summary>Takes back every pick.</summary>
+    public void UnpickAllCopies()
+    {
+        var count = PickedCopies.Count;
+        PickedCopies.Clear();
+        Flash(count == 0 ? "Nothing picked" : $"Unpicked all {count} {(count == 1 ? "copy" : "copies")}");
+    }
+
+    public bool HasPicks(DuplicateSet set) => set.Paths.Any(PickedCopies.Contains);
+
     public void TogglePick(string path)
     {
         if (!PickedCopies.Remove(path)) PickedCopies.Add(path);

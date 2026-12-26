@@ -54,4 +54,32 @@ sealed partial class Model
             Flash($"Couldn't save there: {e.Message}", problem: true);
         }
     }
+
+    /// <summary>The Growing tab saved as a Markdown file, made to be handed to Claude.</summary>
+    public void ExportGrowth(string? to = null)
+    {
+        if (history.Snapshots.Count == 0) { Flash("Nothing recorded yet: growth is noted after each scan", problem: true); return; }
+        var path = to;
+        if (path == null)
+        {
+            var dialog = new Microsoft.Win32.SaveFileDialog
+            {
+                FileName = GrowthExport.FileName(DateTime.Now) + ".md",
+                Filter = "Markdown (for Claude)|*.md",
+                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            };
+            if (dialog.ShowDialog(Owner) != true) { Flash("Not saved"); return; }
+            path = dialog.FileName;
+        }
+        try
+        {
+            File.WriteAllText(path, GrowthExport.Markdown(history, Growth), new System.Text.UTF8Encoding(false));
+            Flash($"Saved {Path.GetFileName(path)}");
+            if (to == null) Native.Reveal(path);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            Flash($"Couldn't save there: {e.Message}", problem: true);
+        }
+    }
 }

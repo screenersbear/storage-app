@@ -49,6 +49,9 @@ struct DuplicatesView: View {
                 } else {
                     RingButton(icon: "doc.on.doc", title: "Find") { model.findDuplicates() }
                 }
+                RingButton(icon: "xmark.square", title: "Unpick all", isEnabled: !model.pickedCopies.isEmpty) {
+                    model.unpickAllCopies()
+                }
                 RingButton(icon: "trash", title: "Trash picked", isEnabled: !model.pickedCopies.isEmpty) {
                     model.askToTrashPickedCopies()
                 }
@@ -111,7 +114,12 @@ struct DuplicateSetView: View {
                     .font(Theme.mono(11))
                     .foregroundStyle(Theme.quietText)
                 Spacer()
-                WordButton(title: "Pick all but the first") { model.pickExtraCopies(in: set) }
+                // Picks the extras, or takes this set's picks back once any are picked.
+                if model.hasPicks(in: set) {
+                    WordButton(title: "Unpick this set") { model.unpickCopies(in: set) }
+                } else {
+                    WordButton(title: "Pick all but the first") { model.pickExtraCopies(in: set) }
+                }
             }
             ForEach(Array(set.paths.enumerated()), id: \.element) { index, path in
                 CopyRow(path: path, isFirst: index == 0)
