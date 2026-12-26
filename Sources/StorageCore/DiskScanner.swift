@@ -100,9 +100,9 @@ public final class DiskScanner: @unchecked Sendable {
         var itemsHere: Int64 = 0, bytesHere: Int64 = 0
 
         for entry in entries {
-            let childPath = base + entry.name
             switch entry.type {
             case .directory:
+                let childPath = base + entry.name
                 if options.skipPaths.contains(childPath) || !devices.contains(entry.device) { continue }
                 if let kept = keep?(entry.name) {
                     children.append(kept)

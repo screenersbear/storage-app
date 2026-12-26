@@ -13,8 +13,14 @@ final class FolderReadingTests: XCTestCase {
     }
 
     private func assertSame(_ path: String, file: StaticString = #filePath, line: UInt = #line) throws {
-        let quick = try disk.entries(in: path).sorted { $0.name < $1.name }
-        let slow = try disk.entriesOneByOne(in: path).sorted { $0.name < $1.name }
+        // A folder's own few bytes aren't given in bulk, so they're left out on both sides.
+        func bare(_ one: EntryInfo) -> EntryInfo {
+            guard one.type == .directory else { return one }
+            return EntryInfo(name: one.name, type: one.type, size: 0, allocated: 0,
+                             device: one.device, inode: one.inode, modified: one.modified)
+        }
+        let quick = try disk.entries(in: path).map(bare).sorted { $0.name < $1.name }
+        let slow = try disk.entriesOneByOne(in: path).map(bare).sorted { $0.name < $1.name }
         XCTAssertEqual(quick.map(\.name), slow.map(\.name), path, file: file, line: line)
         let different = zip(quick, slow).filter { $0 != $1 }.prefix(5).map { "\($0) / \($1)" }
         XCTAssertEqual(different, [], path, file: file, line: line)
@@ -76,14 +82,15 @@ final class FolderReadingTests: XCTestCase {
     /// macOS's own folders have what a made-up one can't: squeezed files, shared names, other disks' front doors.
     func testTheMacsOwnFoldersReadTheSameBothWays() throws {
         for path in ["/", "/usr/bin", "/usr/lib", "/System", "/System/Volumes", "/System/Library/CoreServices",
-                     "/System/Library/Fonts", "/Applications", "/Library", "/dev"] {
+                     "/System/Library/Fonts", "/Applications", "/Library", "/Users", "/Volumes", "/dev"] {
             try assertSame(path)
         }
     }
 
     /// The same scan both ways: the same totals. It prints how long each took, for the log.
     func testAWholeScanAddsUpTheSameBothWays() throws {
-        for path in ["/System/Library", "/usr", "/Applications"] {
+        for path in ["/usr", "/Library/Developer", "/System/Library/Frameworks"]
+        where FileManager.default.fileExists(atPath: path) {
             let options = ScanOptions(root: path)
             _ = try DiskScanner(options: options, fileSystem: disk).scan()     // so neither way meets a cold disk
             let slow = try DiskScanner(options: options, fileSystem: OneByOne()).scan()

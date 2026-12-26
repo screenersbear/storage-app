@@ -39,7 +39,7 @@ public enum FileSystemError: Error, Equatable {
 
 /// The scanner reads the disk through this, so tests can hand it a fake disk.
 public protocol FileSystemReading: Sendable {
-    /// Everything directly inside a folder (not following symlinks).
+    /// Everything directly inside a folder (not following symlinks). A folder's own size may be left at 0.
     func entries(in path: String) throws -> [EntryInfo]
     /// Details about one path (not following symlinks).
     func info(at path: String) throws -> EntryInfo
@@ -67,7 +67,7 @@ public struct POSIXFileSystem: FileSystemReading {
             let base = path.hasSuffix("/") ? path : path + "/"
             return found.compactMap { one in
                 switch one {
-                case .file(let info): return info
+                case .known(let info): return info
                 case .askAbout(let name):
                     var st = stat()
                     return lstat(base + name, &st) == 0 ? Self.entry(name: name, st: st) : nil
